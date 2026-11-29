@@ -8,16 +8,21 @@
 
 ## Visão
 
-Plataforma onde **personal trainers montam treinos** e **alunos executam na academia**,
-registrando carga e repetições série por série. O valor está no histórico: o aluno vê a
-própria evolução por exercício, o personal vê o que o aluno de fato fez.
+**Desde 29/11/2026, uma rede social de treino de musculação** (referências: GymRats e
+Hevy). Quem treina posta o treino — a foto, os exercícios e as séries —, segue quem
+treina com ela, curte e comenta, e **ganha pontos** a cada dia treinado e postado. A
+estratégia: rede engajada → pontos trocados por produtos fitness ou desconto no
+**cartão Reps** (fintech que nasce da comunidade). Plano e milestones:
+`docs/plan/rede-social.md`.
 
-Dois produtos, um sistema, um projeto Next.js:
+**O produto anterior — personal monta treino, aluno executa — saiu** (decisão do
+Otávio, 29/11). Tudo o que está abaixo, em Decisões, com data até 09/10 descreve
+aquele produto: vale como histórico e como lição (policies, fuso, i18n, fotos), não
+como tela que existe.
 
-| Papel | Interface | Contexto de uso |
-|---|---|---|
-| Aluno | Web mobile-first (PWA) | Celular, na academia, entre séries, internet ruim |
-| Personal | Web desktop | Computador, sentado, montando treinos |
+| Interface | Contexto de uso |
+|---|---|
+| Web mobile-first (PWA) em `/app` | Celular, depois do treino ou entre séries |
 
 Interface em **português do Brasil**, que é o idioma de origem; inglês e espanhol desde
 05/10, escolhidos pelo usuário (cookie `reps_idioma`). Texto novo nasce nas três línguas.
@@ -74,7 +79,9 @@ Fatias verticais do `docs/plan/milestones.md`. Todo milestone é validável pelo
 | M1 | Fase 1 · Fatia vertical | Convite → treino → execução → histórico | **validado em campo** |
 | M2 | Fase 2 · Utilidade contínua | Macrotreino, PRs, progresso, painel completo | **validado em campo** |
 | M3 | Fase 3 · Social e reavaliação | Feed, fotos, reavaliação física, agenda | **validado em campo** |
-| M4 | Fase 4 · Pronto para o piloto | PWA, estados vazios/erro, e-mails, termos | **feito · piloto em curso** |
+| M4 | Fase 4 · Pronto para o piloto | PWA, estados vazios/erro, e-mails, termos | **feito · piloto encerrado no pivô** |
+| M5 | Rede social · 1º corte | Cadastro aberto, perfil, seguir, postar treino, feed, pontos, Hevy | **código pronto · migration 0055 pendente** |
+| M6–M10 | Rede social | Garmin, app nativo, desafios, loja de pontos, cartão | planejado (`docs/plan/rede-social.md`) |
 
 > **O M3 foi validado em campo em 15-16/09/2026**, em duas rodadas: 106 de 115 passos
 > na primeira e 27 de 27 no reteste. Os dois defeitos reais estavam em **caminho que
@@ -94,7 +101,7 @@ Hex solto em componente reprova na revisão.
 - **Tokens:** `app/globals.css`, bloco `@theme`. Marca, tema claro, tema escuro
   (execução do treino), semânticas, tipografia, raios, sombras.
 - **Componentes base:** `components/ui/` — Button, Input, Card, Badge, Dialog,
-  EscolhaCards. Exportados por `components/ui/index.ts`.
+  EscolhaCards. Exportados por `components/ui/index.ts`. Os da rede em `components/rede/`.
 - **Utilitário `eyebrow`:** label mono maiúsculo, definido em `globals.css`.
 - **Tipografia:** Inter na interface toda; JetBrains Mono só em eyebrow, label, badge e timer.
 - **Referência visual:** `docs/design/` — o handoff original, com os specs das 12 telas do
@@ -113,15 +120,15 @@ Hex solto em componente reprova na revisão.
   isso é como duas cópias de um texto aprovado saem de sincronia.
 - **Acesso a dado fica em `lib/queries/`**, tipado, com `import "server-only"`.
 - **Nada de N+1.** Buscar em lote e agrupar em memória, mesmo com poucos registros.
-- **Autorização de verdade mora no layout** (`requireTrainer()`, `requireStudent()`),
-  não no `proxy.ts` — o proxy é otimista, só evita render à toa.
+- **Autorização de verdade mora no layout** (`exigirPerfil()`, desde a rede; antes
+  `requireTrainer()`/`requireStudent()`), não no `proxy.ts` — o proxy é otimista.
 - **Policy de escrita confere o relacionamento, não só o dono da linha — e no
   `UPDATE` também.** Foi o mesmo furo três vezes (migrations 0007, 0009, 0010).
   Toda coluna que aponta para o relacionamento (`student_id`, `workout_id`,
   `trainer_id`) precisa estar no `with check` do insert **e** do update: um
   `insert` bem trancado não vale nada se o update reescreve a mesma coluna.
 - **Nunca confiar em metadado de usuário para papel.** Metadado é editável pelo próprio
-  usuário; a checagem é a existência da linha em `trainers` / `students`.
+  usuário; a checagem é a existência da linha em `perfis`.
 - **Helper de RLS vive no schema `private`.** O PostgREST publica como RPC toda função de
   `public`; helper de autorização exposto é superfície de ataque sem ganho.
 - **Server Action valida com zod** e devolve `errosPorCampo` para o formulário. Todo
@@ -170,6 +177,72 @@ Provar que funciona sem o Otávio ler código:
 `docs/plan/<milestone>-brief.md`. Etiquetas: `junior`, `pleno`, `senior`.
 
 ## Decisões de arquitetura
+
+- **[2026-11-29, decisão do Otávio]** **Pivô: o Reps Club virou uma rede social de
+  treino, no mesmo repositório, domínio e banco.** Saíram o painel do personal, o
+  convite, a carteira, a agenda, a reavaliação, o macrotreino e a execução série a série
+  (≈220 arquivos). Ficaram a autenticação, o i18n, os documentos legais (reescritos), o
+  design system e o que servia à rede: foto reduzida no aparelho, avatar, curtir e
+  comentar. Endereços antigos (`/painel/*`, `/convite/*`, `/acesso`, `/app/feed`…)
+  viram **redirect** em `next.config.ts` — há link salvo e WhatsApp apontando para eles.
+  As decisões do Otávio que moldam o plano: **substituir no mesmo lugar**, **web primeiro
+  com integração pela nuvem** (Hevy agora; Apple Watch e Health Connect só com app nativo,
+  M7) e **pontos já no primeiro corte**. Strava fica fora: o acordo de API dele proíbe
+  mostrar os dados de um atleta a outros, que é o que um feed faz.
+- **[2026-11-29]** **Migration 0055, não destrutiva: tabelas novas em português ao lado
+  das antigas** (`perfis`, `seguidores`, `publicacoes`, `publicacao_exercicios`,
+  `publicacao_series`, `curtidas`, `comentarios`, `pontos`, `integracoes`, bucket
+  `publicacoes`). Os nomes não colidem com `workouts`/`posts` do produto que sai, e as
+  tabelas antigas ficam sem tela até os dados do piloto serem exportados — o `drop` vem
+  numa migration própria. Perfil nasce para toda conta que já existia (nome e foto
+  aproveitados, @ tirado do e-mail). **`types/database.ts` foi editado à mão** com as
+  tabelas novas, no formato do gerador, porque o MCP do Supabase passou a recusar a senha
+  (28P01) nesta sessão: **regerar quando o acesso voltar.**
+- **[2026-11-29]** **Publicar é uma porta só, e o banco calcula os pontos**
+  (`publicar_treino`, security definer). Não há policy de insert em `publicacoes`: a
+  função confere que a foto **subiu de verdade** para a pasta de quem publica (consulta
+  `storage.objects`), grava publicação, exercícios e séries numa transação e lança os
+  pontos. Ponto calculado pela tela seria ponto que a tela inventa; `lib/domain/pontos.ts`
+  só **explica** a regra. **Regra:** 10 pela primeira publicação com foto do dia (fuso de
+  SP) e +5 se lista exercício; um dia pontua uma vez (índice parcial `(perfil_id, dia)
+  where pontos_ganhos > 0` — dois cliques não pontuam duas vezes). Curtir e comentar não
+  pontuam. **Sem edição de publicação no M5**: editar depois de pontuar reabriria a conta.
+- **[2026-11-29]** **Pontos são extrato, não saldo.** `pontos` só cresce: ganhar é uma
+  linha, apagar a publicação lança o **estorno** (gatilho). Nenhuma policy de escrita.
+  É o formato que loja e cartão vão exigir de auditoria. O saldo é visível **só ao dono**:
+  quando ponto virar produto, ele é dado financeiro; o perfil público mostra treinos.
+  **Antes da loja, a pontuação precisa depender de dado verificável** (relógio, Hevy
+  conferido no servidor): hoje "via Hevy" é declarado pela tela e por isso não rende bônus.
+- **[2026-11-29]** **Tudo é visível a quem está logado** (o padrão do Hevy): perfil,
+  publicações, curtidas, comentários e quem segue quem. Conta privada e bloqueio ficam
+  para depois, e a política diz isso com todas as letras. A foto continua em bucket
+  privado com URL assinada: a leitura exige que **exista uma publicação** apontando para
+  ela (foto apagada ou nunca publicada não se lê), e `foto_path` é preso à pasta do autor
+  por `check` — a lição da 0054.
+- **[2026-11-29]** **A chave do Hevy é cifrada no servidor do app** (AES-256-GCM,
+  `lib/integracoes/cifra.ts`, segredo `REPS_CHAVE_INTEGRACOES` só na Vercel) antes de ir
+  ao banco, e é conferida no Hevy antes de ser guardada. Um vazamento do banco não entrega
+  a conta de ninguém no Hevy. Sem o segredo, a tela diz que a integração não está ligada.
+  Importar não posta sozinho: o treino chega pronto em `/app/publicar?hevy=<id>` e falta
+  a foto, que é da pessoa. O aquecimento sai (não é o treino).
+- **[2026-11-29]** **O @usuario é o endereço da pessoa** (`/app/u/<usuario>`), único e
+  minúsculo, com a mesma regra no `check` do banco e em `lib/domain/usuario.ts`. O
+  cadastro pergunta `usuario_disponivel` antes; se mesmo assim o @ estiver ocupado (corrida
+  ou conta antiga), a conta nasce sem perfil e `/bem-vindo` pede outro — melhor que
+  recusar o cadastro com erro opaco. `/bem-vindo` fica fora do layout de `/app` porque o
+  layout exige perfil e mandaria de volta para lá.
+- **[2026-11-29]** **Termos e política reescritos, versão `2026-11-29`**: todo mundo passa
+  pelo portão de re-aceite. Três pontos sem rodeio: o que se posta é visível à rede; o
+  Reps Club não orienta treino; **ponto não é dinheiro** (não se compra, vende nem
+  transfere; troca virá com regulamento próprio). A landing ganhou a proposta nova e
+  perdeu as capturas (eram do painel que saiu) e o campo da lista — o cadastro é aberto;
+  `entrar_na_lista` perdeu o `execute` (porta pública sem tela, a regra da 0044).
+- **[2026-11-29]** **Conferido sem banco:** typecheck, lint e build limpos; testes das
+  funções puras (conversão do Hevy, resumo de séries, regra do @, pontos previstos, cifra
+  com adulteração e segredo trocado); telas numa rota descartável com dados fixos a 390px
+  e na landing a 1366px, em português e inglês, sem erro no console. **Não conferido:** a
+  0055 aplicada, as provas de burla dela e qualquer fluxo com sessão real — esperam o
+  acesso ao banco.
 
 - **[2026-08-23]** Um projeto Next.js serve as duas interfaces, com route groups
   `(marketing)`, `(auth)`, `(personal)`, `(aluno)`. Não são dois apps.

@@ -299,6 +299,326 @@ export type Database = {
           },
         ]
       }
+      comentarios: {
+        Row: {
+          autor_id: string
+          created_at: string
+          id: string
+          publicacao_id: string
+          texto: string
+        }
+        Insert: {
+          autor_id: string
+          created_at?: string
+          id?: string
+          publicacao_id: string
+          texto: string
+        }
+        Update: {
+          autor_id?: string
+          created_at?: string
+          id?: string
+          publicacao_id?: string
+          texto?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comentarios_autor_id_fkey"
+            columns: ["autor_id"]
+            isOneToOne: false
+            referencedRelation: "perfis"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comentarios_publicacao_id_fkey"
+            columns: ["publicacao_id"]
+            isOneToOne: false
+            referencedRelation: "publicacoes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      curtidas: {
+        Row: {
+          created_at: string
+          perfil_id: string
+          publicacao_id: string
+        }
+        Insert: {
+          created_at?: string
+          perfil_id: string
+          publicacao_id: string
+        }
+        Update: {
+          created_at?: string
+          perfil_id?: string
+          publicacao_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "curtidas_perfil_id_fkey"
+            columns: ["perfil_id"]
+            isOneToOne: false
+            referencedRelation: "perfis"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "curtidas_publicacao_id_fkey"
+            columns: ["publicacao_id"]
+            isOneToOne: false
+            referencedRelation: "publicacoes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      integracoes: {
+        Row: {
+          chave_cifrada: string
+          conectado_em: string
+          perfil_id: string
+          provedor: string
+        }
+        Insert: {
+          chave_cifrada: string
+          conectado_em?: string
+          perfil_id: string
+          provedor: string
+        }
+        Update: {
+          chave_cifrada?: string
+          conectado_em?: string
+          perfil_id?: string
+          provedor?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "integracoes_perfil_id_fkey"
+            columns: ["perfil_id"]
+            isOneToOne: false
+            referencedRelation: "perfis"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      perfis: {
+        Row: {
+          avatar_path: string | null
+          bio: string | null
+          created_at: string
+          id: string
+          nome: string
+          usuario: string
+        }
+        Insert: {
+          avatar_path?: string | null
+          bio?: string | null
+          created_at?: string
+          id: string
+          nome: string
+          usuario: string
+        }
+        Update: {
+          avatar_path?: string | null
+          bio?: string | null
+          created_at?: string
+          id?: string
+          nome?: string
+          usuario?: string
+        }
+        Relationships: []
+      }
+      pontos: {
+        Row: {
+          created_at: string
+          id: string
+          motivo: string
+          perfil_id: string
+          publicacao_id: string | null
+          quantidade: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          motivo: string
+          perfil_id: string
+          publicacao_id?: string | null
+          quantidade: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          motivo?: string
+          perfil_id?: string
+          publicacao_id?: string | null
+          quantidade?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pontos_perfil_id_fkey"
+            columns: ["perfil_id"]
+            isOneToOne: false
+            referencedRelation: "perfis"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      publicacao_exercicios: {
+        Row: {
+          catalogo_id: string | null
+          id: string
+          nome: string
+          posicao: number
+          publicacao_id: string
+        }
+        Insert: {
+          catalogo_id?: string | null
+          id?: string
+          nome: string
+          posicao: number
+          publicacao_id: string
+        }
+        Update: {
+          catalogo_id?: string | null
+          id?: string
+          nome?: string
+          posicao?: number
+          publicacao_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "publicacao_exercicios_catalogo_id_fkey"
+            columns: ["catalogo_id"]
+            isOneToOne: false
+            referencedRelation: "exercises_catalog"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "publicacao_exercicios_publicacao_id_fkey"
+            columns: ["publicacao_id"]
+            isOneToOne: false
+            referencedRelation: "publicacoes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      publicacao_series: {
+        Row: {
+          carga_kg: number | null
+          exercicio_id: string
+          id: string
+          posicao: number
+          repeticoes: number | null
+        }
+        Insert: {
+          carga_kg?: number | null
+          exercicio_id: string
+          id?: string
+          posicao: number
+          repeticoes?: number | null
+        }
+        Update: {
+          carga_kg?: number | null
+          exercicio_id?: string
+          id?: string
+          posicao?: number
+          repeticoes?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "publicacao_series_exercicio_id_fkey"
+            columns: ["exercicio_id"]
+            isOneToOne: false
+            referencedRelation: "publicacao_exercicios"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      publicacoes: {
+        Row: {
+          created_at: string
+          dia: string
+          duracao_min: number | null
+          externo_id: string | null
+          fonte: string
+          foto_path: string | null
+          id: string
+          iniciado_em: string | null
+          legenda: string | null
+          perfil_id: string
+          pontos_ganhos: number
+          titulo: string
+        }
+        Insert: {
+          created_at?: string
+          dia: string
+          duracao_min?: number | null
+          externo_id?: string | null
+          fonte?: string
+          foto_path?: string | null
+          id?: string
+          iniciado_em?: string | null
+          legenda?: string | null
+          perfil_id: string
+          pontos_ganhos?: number
+          titulo: string
+        }
+        Update: {
+          created_at?: string
+          dia?: string
+          duracao_min?: number | null
+          externo_id?: string | null
+          fonte?: string
+          foto_path?: string | null
+          id?: string
+          iniciado_em?: string | null
+          legenda?: string | null
+          perfil_id?: string
+          pontos_ganhos?: number
+          titulo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "publicacoes_perfil_id_fkey"
+            columns: ["perfil_id"]
+            isOneToOne: false
+            referencedRelation: "perfis"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      seguidores: {
+        Row: {
+          created_at: string
+          seguido_id: string
+          seguidor_id: string
+        }
+        Insert: {
+          created_at?: string
+          seguido_id: string
+          seguidor_id: string
+        }
+        Update: {
+          created_at?: string
+          seguido_id?: string
+          seguidor_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "seguidores_seguido_id_fkey"
+            columns: ["seguido_id"]
+            isOneToOne: false
+            referencedRelation: "perfis"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "seguidores_seguidor_id_fkey"
+            columns: ["seguidor_id"]
+            isOneToOne: false
+            referencedRelation: "perfis"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lista_de_espera: {
         Row: {
           created_at: string
@@ -868,6 +1188,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      publicar_treino: {
+        Args: { p: Json }
+        Returns: Json
+      }
+      usuario_disponivel: {
+        Args: { p_usuario: string }
+        Returns: boolean
+      }
       alunos_por_mes: {
         Args: { p_meses?: number }
         Returns: {

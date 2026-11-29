@@ -1,0 +1,150 @@
+import { MessageCircle } from "lucide-react";
+import Link from "next/link";
+
+import { Avatar } from "@/components/avatar";
+import { iniciaisDe } from "@/lib/domain/nome";
+import { resumoDasSeries, totalDeSeries } from "@/lib/domain/publicacao";
+import type { Formatos } from "@/lib/i18n/formatos";
+import type { TextosDaRede } from "@/lib/i18n/rede";
+import { plural, preencher } from "@/lib/i18n/texto";
+import type { CartaoDaPublicacao as Dados } from "@/lib/queries/rede";
+
+import { BotaoCurtir } from "./botao-curtir";
+
+/** Quantos exercícios o cartão do feed mostra antes do "+N". O detalhe mostra todos. */
+const EXERCICIOS_NO_CARTAO = 3;
+
+/**
+ * Uma publicação no feed, no perfil e no explorar. Componente servidor: só o
+ * coração é cliente.
+ *
+ * O que faz este feed ser diferente de qualquer outro está no meio do cartão:
+ * **o treino**, exercício por exercício, com a série mais pesada. A foto é o
+ * que pontua; o treino é o que se compara.
+ */
+export function CartaoDaPublicacao({
+  p,
+  t,
+  f,
+  completo = false,
+}: {
+  p: Dados;
+  t: TextosDaRede;
+  f: Formatos;
+  /** Na página da publicação: todos os exercícios e todas as séries. */
+  completo?: boolean;
+}) {
+  const exercicios = completo ? p.exercicios : p.exercicios.slice(0, EXERCICIOS_NO_CARTAO);
+  const resto = p.exercicios.length - exercicios.length;
+  const series = totalDeSeries(p.exercicios);
+  // A linha de baixo do título leva a origem: no cabeçalho, ao lado do nome e
+  // do horário, ela empurrava a hora para fora da tela num celular estreito.
+  const meta = [
+    p.duracaoMin ? f.duracao(p.duracaoMin) : null,
+    p.exercicios.length ? plural(p.exercicios.length, t.publicacao.exercicios) : null,
+    series ? plural(series, t.publicacao.series) : null,
+    p.fonte === "hevy" ? t.publicacao.viaHevy : null,
+  ].filter(Boolean);
+
+  return (
+    <article className="overflow-hidden rounded-card border border-border-soft bg-surface shadow-cartao">
+      <header className="flex items-center gap-3 px-4 pt-4">
+        <Link href={`/app/u/${p.autor.usuario}`} className="flex min-w-0 flex-1 items-center gap-3">
+          <Avatar
+            foto={p.autor.foto}
+            iniciais={iniciaisDe(p.autor.nome)}
+            className="size-10 bg-brand-soft text-[13px] font-bold text-brand"
+          />
+          <span className="min-w-0">
+            <span className="block truncate text-[14.5px] font-bold text-ink">{p.autor.nome}</span>
+            <span className="block truncate text-[12.5px] text-ink-3">
+              @{p.autor.usuario} · {f.quando(p.criadaEm)}
+            </span>
+          </span>
+        </Link>
+      </header>
+
+      <Link href={`/app/p/${p.id}`} className="block px-4 pt-3 pb-3">
+        <div className="flex items-start justify-between gap-3">
+          <h2 className="min-w-0 text-[17px] font-extrabold tracking-[-0.01em] text-ink">{p.titulo}</h2>
+          {p.pontos ? (
+            <span className="mt-0.5 shrink-0 rounded-pill bg-brand-soft px-2.5 py-1 font-mono text-[11px] font-bold tracking-[0.04em] text-brand">
+              {preencher(t.publicacao.rendeu, { n: p.pontos })}
+            </span>
+          ) : null}
+        </div>
+        {meta.length ? <p className="mt-0.5 text-[13px] text-ink-3">{meta.join(" · ")}</p> : null}
+      </Link>
+
+      {p.fotoUrl ? (
+        <Link href={`/app/p/${p.id}`} className="block bg-canvas-sunken">
+          {/* eslint-disable-next-line @next/next/no-img-element -- URL assinada de bucket privado */}
+          <img src={p.fotoUrl} alt="" className="aspect-[4/5] w-full object-cover" loading="lazy" />
+        </Link>
+      ) : null}
+
+      {exercicios.length ? (
+        <ul className="divide-y divide-border-soft px-4 pt-1">
+          {exercicios.map((e, i) => {
+            const r = resumoDasSeries(e.series);
+            return (
+              <li key={i} className="py-2.5">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="min-w-0 truncate text-[14px] font-semibold text-ink">{e.nome}</span>
+                  <span className="shrink-0 text-[13px] text-ink-3 tabular-nums">
+                    {[
+                      r.series ? plural(r.series, t.publicacao.series) : null,
+                      r.maiorCarga != null
+                        ? `${f.carga(r.maiorCarga)}${r.repsDaMaior != null ? ` × ${r.repsDaMaior}` : ""}`
+                        : null,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </span>
+                </div>
+                {completo && e.series.length ? (
+                  <ol className="mt-1.5 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-[13px] text-ink-2 tabular-nums">
+                    {e.series.map((s, j) => (
+                      <li key={j} className="contents">
+                        <span className="text-ink-4">
+                          {t.publicacao.serie} {j + 1}
+                        </span>
+                        <span>
+                          {[s.cargaKg != null ? f.carga(s.cargaKg) : null, s.repeticoes != null ? `${s.repeticoes} ${t.publicacao.reps}` : null]
+                            .filter(Boolean)
+                            .join(" × ") || "—"}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                ) : null}
+              </li>
+            );
+          })}
+          {resto > 0 ? (
+            <li className="py-2.5">
+              <Link href={`/app/p/${p.id}`} className="text-[13px] font-semibold text-ink-3 hover:text-ink">
+                +{plural(resto, t.publicacao.exercicios)}
+              </Link>
+            </li>
+          ) : null}
+        </ul>
+      ) : null}
+
+      {p.legenda ? (
+        <p className="px-4 pt-2 text-[14px] leading-relaxed whitespace-pre-line text-ink-2">{p.legenda}</p>
+      ) : null}
+
+      <footer className="flex items-center gap-4 px-4 pt-1 pb-2">
+        <BotaoCurtir publicacaoId={p.id} curtiEu={p.curtiEu} curtidas={p.curtidas} />
+        <Link
+          href={`/app/p/${p.id}#comentarios`}
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-[13.5px] font-semibold text-ink-2 transition hover:bg-canvas-sunken"
+        >
+          <MessageCircle aria-hidden size={20} className="text-ink-3" />
+          <span className="tabular-nums">{plural(p.comentarios, t.publicacao.comentarios)}</span>
+        </Link>
+      </footer>
+    </article>
+  );
+}

@@ -42,17 +42,6 @@ export function langDe(idioma: Idioma): string {
   return IDIOMAS.find((i) => i.valor === idioma)?.lang ?? "pt-BR";
 }
 
-export type PerfilDaLanding = "personal" | "aluno";
-
-/**
- * O endereço da landing com o perfil. O idioma não vai junto: ele já está no
- * cookie, e um `?lang=` em todo link só serviria para a URL mentir quando a
- * pessoa trocasse de idioma numa outra aba.
- */
-export function enderecoDaLanding(perfil: PerfilDaLanding): string {
-  return perfil === "aluno" ? "/?para=alunos" : "/";
-}
-
 /**
  * O endereço atual com outro idioma: é o que o seletor PT · EN · ES monta. O
  * `lang` vai explícito, inclusive o `pt` — é ele que sobrescreve o cookie.

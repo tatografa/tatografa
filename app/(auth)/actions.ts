@@ -6,6 +6,7 @@ import { z } from "zod";
 import { destinoSeguro } from "@/lib/domain/destino";
 import type { Idioma } from "@/lib/domain/idioma";
 import { erroDaSenha } from "@/lib/domain/senha";
+import { normalizarUsuario, usuarioValido } from "@/lib/domain/usuario";
 import { TEXTOS_DA_AUTENTICACAO } from "@/lib/i18n/autenticacao";
 import { idiomaAtual } from "@/lib/i18n/idioma-atual";
 import { VERSAO_DOS_DOCUMENTOS } from "@/lib/legal/documentos";
@@ -22,8 +23,8 @@ import { createClient } from "@/lib/supabase/server";
  */
 export type EstadoAuth = {
   erro?: string;
-  errosPorCampo?: Partial<Record<"nome" | "email" | "senha" | "termos", string>>;
-  campos?: { nome?: string; email?: string };
+  errosPorCampo?: Partial<Record<"nome" | "usuario" | "email" | "senha" | "termos", string>>;
+  campos?: { nome?: string; usuario?: string; email?: string };
   sucesso?: "confirme-email" | "link-enviado";
 };
 
@@ -57,12 +58,14 @@ function esquemas(idioma: Idioma) {
   return {
     login: z.object({ email, senha: z.string().min(1, v.senhaVazia) }),
     cadastro: z.object({
-      nome: z.string().trim().min(2, v.nome),
+      nome: z.string().trim().min(1, v.nome).max(60, v.nome),
+      // A mesma regra do `check` de `perfis.usuario` (0055), em lib/domain/usuario.ts.
+      usuario: z
+        .string()
+        .transform(normalizarUsuario)
+        .refine(usuarioValido, v.usuario),
       email,
       senha,
-      // O personal também aceita os documentos (decisão do Otávio, 17/09). Os
-      // termos falam dele em cada seção — "o que é responsabilidade sua e do
-      // seu personal" — e até aqui nenhum personal tinha linha de aceite.
       termos: z.literal("on", { error: v.termos }),
     }),
     email: z.object({ email }),
@@ -76,6 +79,7 @@ function errosDe(erro: z.ZodError): EstadoAuth["errosPorCampo"] {
   for (const problema of erro.issues) {
     const campo = problema.path[0] as
       | "nome"
+      | "usuario"
       | "email"
       | "senha"
       | "termos"
@@ -118,11 +122,12 @@ export async function cadastrar(
 ): Promise<EstadoAuth> {
   const bruto = {
     nome: String(formData.get("nome") ?? ""),
+    usuario: String(formData.get("usuario") ?? ""),
     email: String(formData.get("email") ?? ""),
     senha: String(formData.get("senha") ?? ""),
     termos: formData.get("termos") ?? "",
   };
-  const campos = { nome: bruto.nome, email: bruto.email };
+  const campos = { nome: bruto.nome, usuario: bruto.usuario, email: bruto.email };
   const idioma = await idiomaAtual();
 
   const analise = esquemas(idioma).cadastro.safeParse(bruto);
@@ -133,15 +138,31 @@ export async function cadastrar(
   const supabase = await createClient();
   const origem = await getSiteOrigin();
 
+  /*
+   * O @ é conferido antes de criar a conta: o gatilho cria o perfil só se o @
+   * estiver livre, e quem pegasse um ocupado cairia em `/bem-vindo` para
+   * escolher outro. Perguntar aqui evita esse desvio no caso comum; a corrida
+   * entre dois cadastros com o mesmo @ é o que o `/bem-vindo` cobre.
+   */
+  const { data: livre } = await supabase.rpc("usuario_disponivel", {
+    p_usuario: analise.data.usuario,
+  });
+  if (livre === false) {
+    return {
+      errosPorCampo: { usuario: TEXTOS_DA_AUTENTICACAO[idioma].validacao.usuarioOcupado },
+      campos,
+    };
+  }
+
   const { data, error } = await supabase.auth.signUp({
     email: analise.data.email,
     password: analise.data.senha,
     options: {
-      // `role: personal` é o que faz o gatilho do banco criar a linha em
-      // `trainers` (migration 0003). Sem isso, a conta nasce sem perfil.
+      // `name` e `usuario` são o que o gatilho do banco usa para criar o perfil
+      // na rede (migration 0055). Metadado não decide papel nenhum: só nomeia.
       data: {
-        role: "personal",
         name: analise.data.nome,
+        usuario: analise.data.usuario,
         /*
          * A versão do texto aceito, para o gatilho gravar em
          * `term_acceptances` (migration 0032, que subiu esse bloco para antes
@@ -151,14 +172,14 @@ export async function cadastrar(
          */
         termos_versao: VERSAO_DOS_DOCUMENTOS,
       },
-      emailRedirectTo: `${origem}/auth/confirmar?proximo=/painel`,
+      emailRedirectTo: `${origem}/auth/confirmar?proximo=/app`,
     },
   });
 
   if (error) return { erro: traduzErro(error.message, idioma), campos };
 
   // Confirmação de e-mail desligada: o Supabase já devolve sessão pronta.
-  if (data.session) redirect("/painel");
+  if (data.session) redirect("/app");
 
   // E-mail já cadastrado: o Supabase devolve usuário sem identidades em vez de
   // erro, de propósito, para não revelar quem tem conta. Mostramos a mesma tela.
@@ -238,5 +259,5 @@ export async function definirNovaSenha(
 
   if (error) return { erro: traduzErro(error.message, idioma) };
 
-  redirect("/painel");
+  redirect("/app");
 }

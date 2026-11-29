@@ -5,8 +5,8 @@
  *
  * **Nenhuma resposta de navegação entra no cache. Nunca.**
  *
- * Toda página deste app é autenticada e pessoal: `/app` mostra o treino de um
- * aluno, `/painel` mostra a carteira de um personal. HTML cacheado é HTML que
+ * Toda página deste app é autenticada e pessoal: `/app` mostra o feed e o
+ * perfil de quem está logado. HTML cacheado é HTML que
  * pode ser servido para a próxima pessoa que abrir o app no mesmo aparelho —
  * celular emprestado na academia é caso real aqui. Um erro nesta linha mostra o
  * treino de um aluno para outro, e nenhuma policy do banco pega isso: o RLS
@@ -21,10 +21,8 @@
  * - App instalado abre sem barra de navegador e com ícone próprio.
  * - Sem sinal, a navegação cai numa página que explica, em vez de no erro do
  *   navegador.
- * - Com o app **já aberto**, a execução continua registrando série offline —
- *   isso já funcionava antes deste arquivo, porque a fila é local.
  *
- * O que ele NÃO entrega, de propósito: abrir o treino do zero sem sinal. Isso
+ * O que ele NÃO entrega, de propósito: abrir o feed do zero sem sinal. Isso
  * exigiria cachear página autenticada.
  */
 

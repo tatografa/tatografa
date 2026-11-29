@@ -8,9 +8,9 @@
  * inteiro (`/apple` não é `/app`), e `\` ou caractere de controle derrubam o
  * valor inteiro, em vez de tentar limpá-lo.
  */
-const RAIZES = ["/painel", "/app", "/recuperar/nova-senha"];
+const RAIZES = ["/app", "/bem-vindo", "/recuperar/nova-senha"];
 
-export function destinoSeguro(valor: unknown, padrao = "/painel"): string {
+export function destinoSeguro(valor: unknown, padrao = "/app"): string {
   if (typeof valor !== "string" || /[\\\u0000-\u001f\u007f]/.test(valor)) {
     return padrao;
   }

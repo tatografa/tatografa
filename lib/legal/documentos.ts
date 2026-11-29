@@ -17,51 +17,28 @@
  * Corrigir uma vírgula não é mudar a versão. Mudar o que se coleta, com quem
  * se compartilha ou por quanto tempo se guarda, é.
  */
-export const VERSAO_DOS_DOCUMENTOS = "2026-09-18";
+export const VERSAO_DOS_DOCUMENTOS = "2026-11-29";
 
 /**
  * O que mudou nesta versão, em uma frase, para o portão de re-aceite.
  *
  * Fica junto da versão porque é a mesma decisão: quem sobe a data escreve a
  * frase. Portão que diz "atualizamos os documentos" e mais nada faz o usuário
- * clicar sem ler, o que é o contrário de consentimento.
+ * clicar sem ler, o que é o contrário de consentimento. Com o pivô para a rede
+ * (29/11) não há mais dois papéis, e a frase é uma só.
  */
-export const O_QUE_MUDOU = {
-  aluno:
-    "Seu perfil ganhou quatro campos opcionais: telefone, cidade, uma meta de peso e se você usa alguma terapia hormonal. Os quatro começam em branco e continuam em branco se você não quiser preencher — nada no app deixa de funcionar. A informação sobre terapia hormonal é dado de saúde: ela é só sua e do seu personal, quem escreve é você, e dá para voltar para “não informado” quando quiser. A política de privacidade explica cada um.",
-  /*
-   * A mesma mudança, lida do outro lado. Para o aluno é "guardam algo sobre
-   * mim"; para o personal é "o que eu escrevo fica registrado, e ele pode
-   * pedir". Descrever a dele com a frase do aluno faria o texto falar do
-   * personal na terceira pessoa para o próprio personal.
-   */
-  personal:
-    "A ficha do aluno passa a mostrar telefone, cidade, meta de peso e perfil biológico (natural, reposição ou hormonizado), quando ele preencher. Quem preenche é o aluno, não você: o banco recusa a sua escrita nos dois últimos, de propósito: perfil biológico é dado de saúde, e registrar sozinho uma suposição sobre o corpo de alguém é o tipo de coisa que não se desfaz. O aluno foi avisado no app de que você vê esses campos.",
-} as const;
+export const O_QUE_MUDOU =
+  "O Reps Club virou uma rede social de treino. Seu perfil (nome, @, bio e foto) e o que você postar passam a ser vistos por qualquer pessoa com conta no Reps Club, e chegam os seguidores, os pontos e a conexão com o Hevy. Ponto não é dinheiro: hoje ele registra a sua constância. Os termos e a política explicam cada coisa.";
 
-/**
- * O que **não** muda, por papel — a frase que o portão de re-aceite mostra
- * abaixo de `O_QUE_MUDOU`.
- *
- * São duas porque o medo é outro de cada lado: o aluno pensa no histórico que
- * levou meses para construir, o personal nos treinos que montou e na carteira.
- * Uma frase só falaria com um e soaria estranha para o outro — e uma frase que
- * soa estranha é uma frase que faz clicar sem ler.
- */
-export const O_QUE_NAO_MUDA = {
-  aluno:
-    "Seu treino, seu histórico e seus recordes continuam exatamente como estavam. Para seguir usando o app, confirme que você leu o texto novo.",
-  personal:
-    "Seus alunos, seus treinos e tudo o que você montou continuam exatamente como estavam. Para seguir usando o painel, confirme que você leu o texto novo.",
-} as const;
+/** O que **não** muda — a frase que o portão mostra abaixo de `O_QUE_MUDOU`. */
+export const O_QUE_NAO_MUDA =
+  "Sua conta, seu e-mail e sua senha continuam os mesmos. Para entrar na rede, confirme que você leu o texto novo.";
 
 /**
  * Quem responde pelo dado.
  *
  * **Isto é rascunho e precisa da confirmação do Otávio.** Na LGPD, controlador
- * é quem decide o que se faz com o dado. Aqui há dois, e a política diz isso:
- * quem opera o Reps Club decide sobre a plataforma; o personal decide sobre o
- * treino que prescreve e o histórico que lê do próprio aluno.
+ * é quem decide o que se faz com o dado — na rede, só quem opera o Reps Club.
  *
  * Se o Reps Club virar empresa, trocar por razão social e CNPJ.
  */

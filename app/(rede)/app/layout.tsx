@@ -1,0 +1,54 @@
+import { AvisoDeOffline } from "@/components/rede/aviso-de-offline";
+import { BottomNav } from "@/components/rede/bottom-nav";
+import { ProvedorDaRede } from "@/components/rede/provedor";
+import { PortaoDeAceite } from "@/components/portao-de-aceite";
+
+import { aceitarAtualizacao } from "../acoes-de-aceite";
+import { exigirPerfil } from "@/lib/auth/session";
+import { langDe } from "@/lib/domain/idioma";
+import { textosDaRede } from "@/lib/i18n/rede-servidor";
+import { O_QUE_MUDOU, O_QUE_NAO_MUDA, VERSAO_DOS_DOCUMENTOS } from "@/lib/legal/documentos";
+import { oQueMudouNoIdioma } from "@/lib/legal/por-idioma";
+import { aceiteEstaEmDia } from "@/lib/queries/aceite";
+
+/**
+ * Moldura do app da rede (celular, mobile-first).
+ *
+ * A autorização de verdade mora aqui: `exigirPerfil()` confere a linha em
+ * `perfis`. O portão de re-aceite também — é o único lugar por onde toda tela
+ * passa; numa página seria contornável por uma URL digitada. `/termos` e
+ * `/privacidade` ficam fora deste grupo: ler o que se aceita não depende de
+ * aceitar.
+ */
+export default async function LayoutDaRede({ children }: Readonly<{ children: React.ReactNode }>) {
+  const perfil = await exigirPerfil();
+  const { idioma, t } = await textosDaRede();
+
+  if (!(await aceiteEstaEmDia(perfil.id))) {
+    const traducao = oQueMudouNoIdioma(idioma);
+    return (
+      <div lang={langDe(idioma)} className="min-h-dvh bg-canvas">
+        <PortaoDeAceite
+          versao={VERSAO_DOS_DOCUMENTOS}
+          oQueMudou={traducao?.oQueMudou ?? O_QUE_MUDOU}
+          oQueNaoMuda={traducao?.oQueNaoMuda ?? O_QUE_NAO_MUDA}
+          aoAceitar={aceitarAtualizacao}
+          textos={t.portao}
+        />
+      </div>
+    );
+  }
+
+  return (
+    <ProvedorDaRede idioma={idioma} textos={t}>
+      <div lang={langDe(idioma)} className="min-h-dvh bg-canvas">
+        <AvisoDeOffline />
+        {/* 104px embaixo: a pílula do menu (64), a distância dela à borda (24) e folga. */}
+        <div className="mx-auto min-h-dvh max-w-[480px] px-4 pt-4 pb-[calc(104px+env(safe-area-inset-bottom))]">
+          {children}
+        </div>
+        <BottomNav usuario={perfil.usuario} />
+      </div>
+    </ProvedorDaRede>
+  );
+}

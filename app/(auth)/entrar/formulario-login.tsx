@@ -12,42 +12,26 @@ import { entrar, type EstadoAuth } from "../actions";
 const INICIAL: EstadoAuth = {};
 
 /**
- * O que muda entre a porta do personal (`/entrar`) e a do aluno (`/acesso`):
- * só as palavras e para onde se vai depois. O formulário é um só — duas cópias
- * de um login divergem no primeiro ajuste de validação ou de erro.
- *
- * O destino padrão do aluno é `/app`. Se quem entrar por uma porta for do outro
- * papel, o layout de lá desvia (`requireStudent()` manda o personal ao painel,
- * `requireTrainer()` manda o aluno ao app), então errar de porta não prende
- * ninguém.
+ * O login da rede. Uma porta só desde o pivô (29/11): não há mais papel, e
+ * quem entra vai para `/app` — ou para o `?proximo=` que o `proxy.ts` manda
+ * quando alguém abre um link do app sem sessão.
  */
-/** Para onde vai quem entra por esta porta, se a URL não disser outra coisa. */
-const DESTINO_PADRAO = { personal: undefined, aluno: "/app" } as const;
-
 export function FormularioLogin({
-  para = "personal",
   proximo,
   aviso,
   textos: t,
 }: {
-  para?: "personal" | "aluno";
   proximo?: string;
   aviso?: string;
   textos: TextosDaAutenticacao["login"];
 }) {
   const [estado, acao, enviando] = useActionState(entrar, INICIAL);
-  const textos = t[para];
-  const destino = proximo ?? DESTINO_PADRAO[para];
+  const textos = t;
+  const destino = proximo ?? "/app";
 
   return (
     <form action={acao} noValidate className="space-y-7">
       <header className="space-y-2">
-        {/*
-          Não é só do personal: o aluno define senha no onboarding, e esta é a
-          tela que a usa. Chamar de "entrar como personal" mandava o aluno
-          embora da única porta que funcionava sem esperar e-mail — foi o que
-          travou o primeiro teste de campo.
-        */}
         <h1 className="text-[25px] font-extrabold tracking-[-0.02em] text-ink">
           {textos.titulo}
         </h1>
@@ -106,22 +90,12 @@ export function FormularioLogin({
         </Button>
       </div>
 
-      {para === "aluno" ? (
-        // O aluno não cria conta sozinho: ela nasce do convite do personal.
-        <p className="text-center text-[13.5px] font-medium text-ink-3">
-          {t.alunoSemConta}
-        </p>
-      ) : (
-        <p className="text-center text-[13.5px] font-medium text-ink-3">
-          {t.semConta}{" "}
-          <Link
-            href="/cadastro"
-            className="font-semibold text-brand transition hover:text-brand-hover"
-          >
-            {t.criarConta}
-          </Link>
-        </p>
-      )}
+      <p className="text-center text-[13.5px] font-medium text-ink-3">
+        {t.semConta}{" "}
+        <Link href="/cadastro" className="font-semibold text-brand transition hover:text-brand-hover">
+          {t.criarConta}
+        </Link>
+      </p>
     </form>
   );
 }

@@ -71,6 +71,21 @@ export function FormularioCadastro({
         />
 
         <Input
+          label={t.usuario}
+          name="usuario"
+          autoComplete="username"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          maxLength={21}
+          placeholder="seu.usuario"
+          hint={t.usuarioAjuda}
+          defaultValue={estado.campos?.usuario}
+          error={estado.errosPorCampo?.usuario}
+          required
+        />
+
+        <Input
           label={t.email}
           name="email"
           type="email"

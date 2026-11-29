@@ -67,6 +67,28 @@ const nextConfig: NextConfig = {
     },
   },
 
+  /*
+   * Endereços do produto antigo (personal + aluno), que saiu no pivô para a
+   * rede (29/11). Há link salvo e mensagem de WhatsApp apontando para eles:
+   * melhor cair no lugar certo da rede que num 404. Temporários (307) — se um
+   * dia `/painel` voltar a existir, nenhum navegador terá guardado o desvio.
+   */
+  async redirects() {
+    return [
+      { source: "/painel", destination: "/app", permanent: false },
+      { source: "/painel/:caminho*", destination: "/app", permanent: false },
+      { source: "/convite/:caminho*", destination: "/cadastro", permanent: false },
+      { source: "/acesso", destination: "/entrar", permanent: false },
+      { source: "/app/feed", destination: "/app", permanent: false },
+      { source: "/app/feed/:caminho*", destination: "/app", permanent: false },
+      { source: "/app/treinos/:caminho*", destination: "/app", permanent: false },
+      { source: "/app/executar/:caminho*", destination: "/app", permanent: false },
+      { source: "/app/historico/:caminho*", destination: "/app", permanent: false },
+      { source: "/app/progresso", destination: "/app/pontos", permanent: false },
+      { source: "/app/reavaliacao", destination: "/app", permanent: false },
+    ];
+  },
+
   async headers() {
     return [
       {

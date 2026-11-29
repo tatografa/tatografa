@@ -11,12 +11,9 @@ import { ChamadaDaMoldura } from "./chamada-da-moldura";
 import { VoltarAoInicio } from "./voltar-ao-inicio";
 
 /**
- * Moldura das telas de entrada — as do personal e `/acesso`, a do aluno.
- *
- * Duas colunas no desktop, como no protótipo `Fluxo do Personal - Login`:
- * painel escuro da marca à esquerda, formulário à direita. No celular o painel
- * escuro vira só um cabeçalho — o personal usa desktop, mas a tela não pode
- * quebrar se ele abrir no celular.
+ * Moldura das telas de entrada. Duas colunas no desktop — painel escuro da
+ * marca à esquerda, formulário à direita —; no celular, que é onde a rede
+ * vive, o painel escuro vira só o cabeçalho com o logo.
  */
 export default async function AuthLayout({
   children,

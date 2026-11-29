@@ -7,7 +7,7 @@ import { Logo } from "@/components/logo";
  * no cache do navegador, e o cache é do aparelho, não da pessoa. Qualquer coisa
  * pessoal aqui seria mostrada para quem pegasse o celular depois.
  *
- * Também precisa ser estática — sem `requireStudent()`, sem consulta. Ela é
+ * Também precisa ser estática — sem `exigirPerfil()`, sem consulta. Ela é
  * servida justamente quando não há rede para consultar nada.
  */
 export default function Offline() {
@@ -24,16 +24,6 @@ export default function Offline() {
         recarregar.
       </p>
 
-      <div className="mt-7 max-w-[320px] rounded-card border border-border-soft bg-surface px-4 py-3.5">
-        <p className="text-[13px] leading-relaxed text-ink-2">
-          <span className="font-semibold text-ink">
-            Se você estava treinando:
-          </span>{" "}
-          as séries que você confirmou estão guardadas no aparelho e vão para o
-          histórico assim que houver sinal. Volte para o treino e continue —
-          registrar série não depende de internet.
-        </p>
-      </div>
     </div>
   );
 }

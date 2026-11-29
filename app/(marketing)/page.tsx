@@ -1,122 +1,63 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 
-import { UserRound } from "lucide-react";
+import { Camera, CreditCard, Gift, Heart, MessageCircle, Plug, Trophy, Users } from "lucide-react";
 
-import {
-  AvisoDeCookies,
-  PreferenciasDeCookies,
-} from "@/components/landing/aviso-de-cookies";
-import { EntrarNaLista } from "@/components/landing/entrar-na-lista";
+import { AvisoDeCookies, PreferenciasDeCookies } from "@/components/landing/aviso-de-cookies";
 import { Logo } from "@/components/logo";
 import { SeletorDeIdioma } from "@/components/seletor-de-idioma";
-import {
-  enderecoDaLanding,
-  langDe,
-  type PerfilDaLanding,
-} from "@/lib/domain/idioma";
+import { classesDeBotao } from "@/components/ui";
+import { langDe } from "@/lib/domain/idioma";
 import { idiomaAtual } from "@/lib/i18n/idioma-atual";
 import { TEXTOS_DA_LANDING, type TextosDaLanding } from "@/lib/landing/textos";
-import { cn } from "@/lib/utils";
 
-import capturaAlunos from "@/public/landing/alunos.png";
-import capturaAppExecucao from "@/public/landing/app-execucao.png";
-import capturaAppHome from "@/public/landing/app-home.png";
-import capturaAppProgresso from "@/public/landing/app-progresso.png";
-import capturaPainel from "@/public/landing/painel.png";
-import capturaPerfil from "@/public/landing/perfil-do-aluno.png";
-import capturaTreinos from "@/public/landing/treinos.png";
-
-type Busca = { para?: string; lang?: string };
+type Busca = { lang?: string };
 
 /** O nome da aba é o do site todo ("Reps Club"); muda só a descrição, por idioma. */
-export async function generateMetadata({
-  searchParams,
-}: {
-  searchParams: Promise<Busca>;
-}): Promise<Metadata> {
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Busca> }): Promise<Metadata> {
   const { lang } = await searchParams;
   return { description: TEXTOS_DA_LANDING[await idiomaAtual(lang)].descricao };
 }
 
-type Perfil = PerfilDaLanding;
+const ICONES_DOS_PASSOS = [Camera, Users, Trophy];
 
 /**
- * A landing (protótipo `Landing Page.dc.html`, pedido do Otávio em 01/10).
+ * A landing da rede (pivô de 29/11). Uma página só — não há mais "para
+ * personais" e "para alunos" —, toda servidor; o único pedaço cliente é o
+ * aviso de cookies.
  *
- * **Duas páginas numa só, e o perfil vai na URL** (`/?para=alunos`), não em
- * estado: o link "para alunos" é o que o personal cola no WhatsApp para quem
- * ele treina, e um botão que só troca estado na tela não sobrevive a um link.
- * Por isso o seletor do topo é feito de links, e a página inteira é servidor —
- * o único pedaço cliente é o campo de "Entrar na lista".
+ * **O celular do herói é desenhado, não capturado**: a publicação de exemplo é
+ * montada com os mesmos tokens do app e diz no `aria-label` que é exemplo. As
+ * capturas antigas (`public/landing/`) mostravam o painel do personal, que saiu
+ * — e captura de produto que não existe mais é anúncio falso.
  *
- * **As capturas são do produto, não do protótipo.** As imagens que vieram com
- * o protótipo mostram receita mensal, churn, ticket médio, plano, vencimento,
- * busca global e modo escuro — tudo o que este produto decidiu não ter (18/09 e
- * 27/09). Numa página pública isso é anunciar o que não existe. As de
- * `public/landing/` são as telas reais, com dados de demonstração.
- *
- * **Três idiomas** (`?lang=en`, `?lang=es`, ou o cookie que a escolha deixa;
- * pedido do Otávio, 05/10): o texto mora em `lib/landing/textos.ts`, e a
- * página só escolhe qual. O
- * `lang` vai no contêiner, para o leitor de tela pronunciar em inglês o que
- * está em inglês — o `<html>` continua `pt-BR`, porque o resto do site é.
- *
- * **O que não entrou:** "Instagram" e "LinkedIn" no rodapé — o protótipo tem
- * `href="#"`, e não há endereço para eles; link que não leva a lugar nenhum é
- * pior que link nenhum. Volta quando houver o endereço.
+ * O que não existe ainda — loja de pontos, cartão Reps, Garmin, relógios —
+ * aparece como "em breve", nunca como pronto.
  */
-export default async function LandingPage({
-  searchParams,
-}: {
-  searchParams: Promise<Busca>;
-}) {
-  const { para, lang } = await searchParams;
-  const perfil: Perfil = para === "alunos" ? "aluno" : "personal";
+export default async function LandingPage({ searchParams }: { searchParams: Promise<Busca> }) {
+  const { lang } = await searchParams;
   const idioma = await idiomaAtual(lang);
   const t = TEXTOS_DA_LANDING[idioma];
-  const texto = t.porPerfil[perfil];
-  const entrarHref = ENTRAR[perfil];
 
   return (
-    <div
-      lang={langDe(idioma)}
-      className="bg-surface px-3 pt-3 pb-3 text-ink sm:px-6 sm:pt-6"
-    >
+    <div lang={langDe(idioma)} className="bg-surface px-3 pt-3 pb-3 text-ink sm:px-6 sm:pt-6">
       <main>
         {/* ------------------------------------------------------- herói --- */}
         <section className="relative overflow-hidden rounded-[28px] bg-dark-bg">
           <nav
             aria-label={t.navegacao.principal}
-            className="relative z-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-5 py-5 sm:px-9"
+            className="relative z-10 flex items-center justify-between gap-4 px-5 py-5 sm:px-9"
           >
-            <Link
-              href={enderecoDaLanding("personal")}
-              className="text-dark-text"
-              aria-label={t.navegacao.inicio}
-            >
+            <span className="text-dark-text">
               <Logo size={28} />
-            </Link>
-
-            <SeletorDePerfil perfil={perfil} rotulos={t.perfis} />
-
+            </span>
             <div className="flex items-center gap-2">
-              <SeletorDeIdioma
-                idioma={idioma}
-                rotulo={t.navegacao.idioma}
-                tom="escuro"
-              />
-              {/* Branco (pedido do Otávio, 05/10): o mesmo branco da pílula
-                  do perfil escolhido, para o botão de entrar não sumir no
-                  fundo escuro. */}
+              <SeletorDeIdioma idioma={idioma} rotulo={t.navegacao.idioma} tom="escuro" />
               <Link
-                href={entrarHref}
-                aria-label={texto.entrar.rotulo}
-                title={texto.entrar.rotulo}
-                className="flex size-10 items-center justify-center rounded-full bg-surface text-ink transition hover:-translate-y-px hover:bg-dark-text-2"
+                href="/entrar"
+                className="inline-flex h-10 items-center rounded-full bg-surface px-4 text-[13.5px] font-bold text-ink transition hover:-translate-y-px hover:bg-dark-text-2"
               >
-                <UserRound size={17} aria-hidden />
+                {t.entrar}
               </Link>
             </div>
           </nav>
@@ -126,95 +67,118 @@ export default async function LandingPage({
             className="lp-brilho pointer-events-none absolute -bottom-[30%] left-1/2 h-[600px] w-[900px] max-w-[160%] -translate-x-1/2"
           />
 
-          <div className="relative z-[1] px-5 pt-10 text-center sm:px-8 sm:pt-14">
-            <p className="mb-6 inline-flex rounded-full bg-surface px-4 py-[7px] text-[12px] font-semibold text-ink">
-              {texto.selo}
-            </p>
-            <h1 className="mx-auto mb-5 max-w-[760px] text-[40px] leading-[1.04] font-black tracking-[-0.03em] text-dark-text sm:text-[56px] lg:text-[66px] lg:leading-[1.02]">
-              {texto.titulo}
-            </h1>
-            <p className="mx-auto mb-8 max-w-[560px] text-[15.5px] leading-[1.7] text-dark-muted">
-              {texto.apoio}
-            </p>
-            <Chamada perfil={perfil} textos={t.lista} />
+          <div className="relative z-[1] grid items-center gap-10 px-5 pt-8 pb-0 sm:px-9 lg:grid-cols-[1.1fr_1fr] lg:gap-6 lg:pt-12">
+            <div className="text-center lg:pb-16 lg:text-left">
+              <p className="mb-6 inline-flex rounded-full bg-surface px-4 py-[7px] text-[12px] font-semibold text-ink">
+                {t.heroi.selo}
+              </p>
+              <h1 className="mb-5 text-[44px] leading-[1.02] font-black tracking-[-0.03em] text-dark-text sm:text-[60px] lg:text-[72px]">
+                {t.heroi.titulo}
+              </h1>
+              <p className="mx-auto mb-8 max-w-[520px] text-[16px] leading-[1.7] text-dark-muted lg:mx-0">{t.heroi.apoio}</p>
+              <div className="flex flex-wrap justify-center gap-3 lg:justify-start">
+                <Link href="/cadastro" className={classesDeBotao({ size: "lg" })}>
+                  {t.criarConta}
+                </Link>
+              </div>
+            </div>
+            <CelularDeExemplo t={t} />
           </div>
-
-          {perfil === "personal" ? (
-            <NavegadorDoPainel alt={t.capturas.painel} />
-          ) : (
-            <CelularesDoAluno capturas={t.capturas} />
-          )}
         </section>
 
-        {/* ------------------------------------------- demonstração --- */}
-        {perfil === "personal" ? (
-          <section
-            id="demonstracao"
-            aria-labelledby="titulo-demonstracao"
-            className="mx-auto max-w-[1160px] px-3 pt-20 sm:px-6 sm:pt-24"
-          >
-            <p className="eyebrow mb-3.5 text-ink-4">
-              {t.demonstracao.eyebrow}
-            </p>
-            <h2
-              id="titulo-demonstracao"
-              className="max-w-[760px] text-[32px] leading-[1.08] font-black tracking-[-0.02em] sm:text-[44px]"
-            >
-              {t.demonstracao.titulo}
-            </h2>
+        {/* ------------------------------------------------ como funciona --- */}
+        <section aria-labelledby="titulo-como" className="mx-auto max-w-[1160px] px-3 pt-20 sm:px-6 sm:pt-24">
+          <p className="eyebrow mb-3.5 text-ink-4">{t.comoFunciona.selo}</p>
+          <h2 id="titulo-como" className="max-w-[760px] text-[32px] leading-[1.08] font-black tracking-[-0.02em] sm:text-[44px]">
+            {t.comoFunciona.titulo}
+          </h2>
+          <ol className="mt-10 grid gap-4 md:grid-cols-3">
+            {t.comoFunciona.passos.map((passo, i) => {
+              const Icone = ICONES_DOS_PASSOS[i] ?? Camera;
+              return (
+                <li key={passo.titulo} className="lp-surge rounded-[24px] bg-canvas p-6">
+                  <span className="mb-5 flex size-11 items-center justify-center rounded-full bg-brand-soft text-brand">
+                    <Icone aria-hidden size={20} />
+                  </span>
+                  <h3 className="mb-2 text-[20px] font-black tracking-[-0.01em]">{passo.titulo}</h3>
+                  <p className="text-[15px] leading-[1.65] text-ink-3">{passo.texto}</p>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
 
-            <Pilar {...t.demonstracao.pilares[0]} imagem={capturaAlunos} />
-            <Pilar
-              {...t.demonstracao.pilares[1]}
-              imagem={capturaTreinos}
-              invertido
-            />
-            <Pilar
-              {...t.demonstracao.pilares[2]}
-              imagem={capturaPerfil}
-              ultimo
-            />
-          </section>
-        ) : (
-          <div className="pt-10" />
-        )}
+        {/* ------------------------------------------------------ pontos --- */}
+        <section aria-labelledby="titulo-pontos" className="mx-auto max-w-[1160px] px-0 pt-16 sm:px-6">
+          <div className="grid gap-8 rounded-[28px] bg-dark-bg px-6 py-12 text-dark-text sm:px-11 md:grid-cols-2 md:items-center">
+            <div>
+              <p className="eyebrow mb-3.5 text-brand-on-dark">{t.pontos.selo}</p>
+              <h2 id="titulo-pontos" className="mb-3.5 text-[32px] leading-[1.08] font-black tracking-[-0.02em] sm:text-[42px]">
+                {t.pontos.titulo}
+              </h2>
+              <p className="text-[15px] leading-[1.7] text-dark-muted">{t.pontos.texto}</p>
+            </div>
+            <ul className="space-y-3">
+              {t.pontos.regras.map((regra) => (
+                <li key={regra} className="flex items-center gap-3 rounded-[16px] bg-dark-surface px-5 py-4 text-[15.5px] font-semibold">
+                  <Trophy aria-hidden size={18} className="shrink-0 text-brand-on-dark" />
+                  {regra}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ------------------------------------------- integrações e futuro --- */}
+        <section className="mx-auto grid max-w-[1160px] gap-4 px-3 pt-16 sm:px-6 md:grid-cols-2">
+          <article aria-labelledby="titulo-integracoes" className="lp-surge rounded-[24px] bg-canvas p-7">
+            <Plug aria-hidden size={22} className="mb-5 text-brand" />
+            <p className="eyebrow mb-2.5 text-ink-4">{t.integracoes.selo}</p>
+            <h2 id="titulo-integracoes" className="mb-3 text-[26px] leading-[1.15] font-black tracking-[-0.02em]">
+              {t.integracoes.titulo}
+            </h2>
+            <p className="mb-5 text-[15px] leading-[1.7] text-ink-3">{t.integracoes.texto}</p>
+            <ul className="space-y-2 text-[14px] font-semibold">
+              <li className="rounded-pill bg-success-soft px-4 py-2 text-success-dark">{t.integracoes.agora}</li>
+              <li className="rounded-pill bg-surface px-4 py-2 text-ink-3">{t.integracoes.emBreve}</li>
+            </ul>
+          </article>
+          <article aria-labelledby="titulo-futuro" className="lp-surge rounded-[24px] bg-canvas p-7">
+            <span aria-hidden className="mb-5 flex gap-2 text-brand">
+              <Gift size={22} />
+              <CreditCard size={22} />
+            </span>
+            <p className="eyebrow mb-2.5 text-ink-4">{t.futuro.selo}</p>
+            <h2 id="titulo-futuro" className="mb-3 text-[26px] leading-[1.15] font-black tracking-[-0.02em]">
+              {t.futuro.titulo}
+            </h2>
+            <p className="text-[15px] leading-[1.7] text-ink-3">{t.futuro.texto}</p>
+          </article>
+        </section>
 
         {/* ------------------------------------------------ fechamento --- */}
-        <section
-          aria-labelledby="titulo-fechamento"
-          className="mx-auto mb-3.5 max-w-[1160px] px-0 pt-6 sm:px-6"
-        >
+        <section aria-labelledby="titulo-fechamento" className="mx-auto mb-3.5 max-w-[1160px] px-0 pt-16 sm:px-6">
           <div className="relative overflow-hidden rounded-[28px] bg-dark-bg px-6 py-16 text-center sm:px-8 sm:py-20">
             <h2
               id="titulo-fechamento"
               className="mx-auto mb-3.5 max-w-[640px] text-[34px] leading-[1.05] font-black tracking-[-0.02em] text-dark-text sm:text-[48px]"
             >
-              {texto.fechamento}
+              {t.fechamento.titulo}
             </h2>
-            <p className="mb-8 text-[15px] text-dark-muted">
-              {texto.fechamentoApoio}
-            </p>
-            <Chamada perfil={perfil} textos={t.lista} />
+            <p className="mb-8 text-[15px] text-dark-muted">{t.fechamento.texto}</p>
+            <Link href="/cadastro" className={classesDeBotao({ size: "lg" })}>
+              {t.criarConta}
+            </Link>
           </div>
         </section>
       </main>
 
-      {/* ----------------------------------------------------- rodapé --- */}
       <footer className="mx-auto max-w-[1160px] px-0 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-5 rounded-[28px] bg-dark-bg px-7 py-8 sm:px-11">
           <span className="text-dark-text">
             <Logo size={26} />
           </span>
-          <nav
-            aria-label={t.navegacao.rodape}
-            className="flex flex-wrap items-center gap-x-6 gap-y-2.5"
-          >
-            {perfil === "personal" ? (
-              <LinkDoRodape href="#demonstracao">
-                {t.rodape.demonstracao}
-              </LinkDoRodape>
-            ) : null}
-            <LinkDoRodape href={entrarHref}>{texto.entrar.curto}</LinkDoRodape>
+          <nav aria-label={t.navegacao.rodape} className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <LinkDoRodape href="/termos">{t.rodape.termos}</LinkDoRodape>
             <LinkDoRodape href="/privacidade">{t.rodape.privacidade}</LinkDoRodape>
             <PreferenciasDeCookies
@@ -231,235 +195,61 @@ export default async function LandingPage({
   );
 }
 
-/** Login e app só existem em português: o destino não muda com o idioma. */
-const ENTRAR: Record<Perfil, string> = { personal: "/entrar", aluno: "/acesso" };
-
 /**
- * A chamada do herói e do fechamento: o e-mail e "Entrar na lista", nas duas
- * versões (pedidos do Otávio, 02/10). O "Quero começar" e o "Entrar em
- * contato" do protótipo abriam um formulário inteiro, e a lista pede só o que
- * é preciso para avisar. A lista guarda de qual versão o e-mail veio.
+ * Um celular com uma publicação de exemplo, desenhado com os tokens do app.
+ * É uma imagem para quem lê a tela (`role="img"` e a frase em `aria-label`): os
+ * textos de dentro são ilustração, não conteúdo da página.
  */
-function Chamada({
-  perfil,
-  textos,
-}: {
-  perfil: Perfil;
-  textos: TextosDaLanding["lista"];
-}) {
-  return <EntrarNaLista perfil={perfil} textos={textos} />;
-}
-
-/**
- * "Para Personais" e "Para Alunos". Links, e não botões: cada um é um
- * endereço que se cola numa conversa. `aria-current` diz qual está aberta.
- */
-function SeletorDePerfil({
-  perfil,
-  rotulos,
-}: {
-  perfil: Perfil;
-  rotulos: TextosDaLanding["perfis"];
-}) {
-  const opcoes: { valor: Perfil; rotulo: string; href: string }[] = [
-    { valor: "personal", rotulo: rotulos.personal, href: enderecoDaLanding("personal") },
-    { valor: "aluno", rotulo: rotulos.aluno, href: enderecoDaLanding("aluno") },
-  ];
+function CelularDeExemplo({ t }: { t: TextosDaLanding }) {
+  const e = t.exemplo;
   return (
-    <div className="order-last flex w-full justify-center sm:order-none sm:w-auto">
-      <div className="flex items-center gap-1 rounded-full border border-dark-border bg-dark-surface p-1">
-        {opcoes.map((o) => (
-          <Link
-            key={o.valor}
-            href={o.href}
-            scroll={false}
-            aria-current={perfil === o.valor ? "page" : undefined}
-            className={cn(
-              "rounded-full px-[18px] py-[9px] text-[12.5px] font-semibold transition",
-              perfil === o.valor
-                ? "bg-surface text-ink"
-                : "text-dark-text-2 hover:text-dark-text",
-            )}
-          >
-            {o.rotulo}
-          </Link>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function NavegadorDoPainel({ alt }: { alt: string }) {
-  return (
-    <div className="relative z-[1] flex justify-center px-4 pt-12 sm:px-6 sm:pt-14">
-      <div className="w-full max-w-[980px] overflow-hidden rounded-t-[14px] border border-b-0 border-dark-border bg-dark-surface shadow-vitrine">
-        <div className="flex items-center gap-3 border-b border-dark-border px-3.5 py-2.5">
-          <Pontos escuro />
-          <p className="mx-auto w-full max-w-[360px] truncate rounded-[7px] bg-dark-surface-2 px-3 py-[5px] text-center text-[11px] font-medium text-dark-muted">
-            repsclub.com.br/painel
-          </p>
-          <span className="w-[42px] shrink-0" />
-        </div>
-        <Image
-          src={capturaPainel}
-          alt={alt}
-          sizes="(min-width: 1040px) 980px, 100vw"
-          priority
-          placeholder="blur"
-          className="block h-auto w-full"
-        />
-      </div>
-    </div>
-  );
-}
-
-/**
- * Três celulares: a execução e o progresso inclinados atrás, a home na frente.
- * Os laterais encolhem antes do do meio (`flex` com base própria), e é por
- * isso que a cena cabe num celular sem virar uma pilha.
- */
-function CelularesDoAluno({
-  capturas,
-}: {
-  capturas: TextosDaLanding["capturas"];
-}) {
-  return (
-    <div className="relative z-[1] flex items-end justify-center px-4 pt-12 sm:px-6 sm:pt-14">
-      <Celular
-        imagem={capturaAppExecucao}
-        alt={capturas.execucao}
-        className="-mr-6 w-[250px] flex-[0_1_250px] translate-y-[46px] -rotate-[8deg] sm:mr-0"
-      />
-      <Celular
-        imagem={capturaAppHome}
-        alt={capturas.home}
-        className="z-[2] w-[300px] flex-[0_1_300px] -translate-y-[14px]"
-        frente
-      />
-      <Celular
-        imagem={capturaAppProgresso}
-        alt={capturas.progresso}
-        className="-ml-6 w-[250px] flex-[0_1_250px] translate-y-[46px] rotate-[8deg] sm:ml-0"
-      />
-    </div>
-  );
-}
-
-function Celular({
-  imagem,
-  alt,
-  className,
-  frente = false,
-}: {
-  imagem: typeof capturaAppHome;
-  alt: string;
-  className?: string;
-  frente?: boolean;
-}) {
-  return (
-    <div
-      className={cn(
-        "relative min-w-0 origin-bottom border border-b-0 border-dark-border bg-dark-surface shadow-celular",
-        frente
-          ? "rounded-t-[34px] px-3.5 pt-3.5"
-          : "rounded-t-[28px] px-3 pt-3",
-        className,
-      )}
-    >
-      <Image
-        src={imagem}
-        alt={alt}
-        sizes="300px"
-        priority={frente}
-        placeholder="blur"
-        className={cn(
-          "block h-auto w-full",
-          frente ? "rounded-t-[20px]" : "rounded-t-[18px]",
-        )}
-      />
-    </div>
-  );
-}
-
-function Pilar({
-  eyebrow,
-  titulo,
-  texto,
-  imagem,
-  alt,
-  invertido = false,
-  ultimo = false,
-}: {
-  eyebrow: string;
-  titulo: string;
-  texto: string;
-  imagem: typeof capturaAlunos;
-  alt: string;
-  invertido?: boolean;
-  ultimo?: boolean;
-}) {
-  return (
-    <div
-      className={cn(
-        "lp-surge grid items-center gap-10 py-12 md:grid-cols-2 md:gap-16 md:py-14",
-        ultimo && "md:pb-[72px]",
-      )}
-    >
-      <div
-        className={cn(
-          "rounded-[24px] bg-canvas p-4 sm:p-8",
-          invertido && "md:order-2",
-        )}
-      >
-        <div className="overflow-hidden rounded-[12px] border border-border bg-surface shadow-captura">
-          <div className="flex gap-[5px] border-b border-border-soft px-2.5 py-2">
-            <Pontos />
+    <div role="img" aria-label={t.heroi.demonstracao} className="mx-auto w-full max-w-[340px] lg:mr-6">
+      <div aria-hidden className="rounded-t-[44px] border-[10px] border-b-0 border-dark-surface-2 bg-canvas px-3.5 pt-5 shadow-celular">
+        <div className="overflow-hidden rounded-[20px] border border-border-soft bg-surface">
+          <div className="flex items-center gap-2.5 px-3.5 pt-3.5">
+            <span className="flex size-9 items-center justify-center rounded-full bg-brand-soft text-[12px] font-bold text-brand">MA</span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[13px] font-bold text-ink">{e.nome}</span>
+              <span className="block text-[11px] text-ink-3">
+                {e.usuario} · {e.quando}
+              </span>
+            </span>
           </div>
-          <Image
-            src={imagem}
-            alt={alt}
-            sizes="(min-width: 1160px) 500px, (min-width: 768px) 45vw, 100vw"
-            placeholder="blur"
-            className="block h-auto w-full"
-          />
+          <div className="px-3.5 pt-2.5 pb-2.5">
+            <p className="flex items-start justify-between gap-2">
+              <span className="text-[15px] font-extrabold text-ink">{e.titulo}</span>
+              <span className="mt-0.5 shrink-0 rounded-pill bg-brand-soft px-2 py-0.5 font-mono text-[10px] font-bold text-brand">{e.pontos}</span>
+            </p>
+            <p className="text-[11.5px] text-ink-3">{e.meta}</p>
+          </div>
+          <div className="flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-dark-surface-2 via-dark-bg to-dark-surface text-dark-muted">
+            <Camera size={34} />
+          </div>
+          <ul className="divide-y divide-border-soft px-3.5">
+            {e.exercicios.map(([nome, resumo]) => (
+              <li key={nome} className="flex items-baseline justify-between gap-2 py-2">
+                <span className="truncate text-[12.5px] font-semibold text-ink">{nome}</span>
+                <span className="shrink-0 text-[11.5px] text-ink-3 tabular-nums">{resumo}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="flex items-center gap-4 px-3.5 pt-1 pb-3 text-[12px] font-semibold text-ink-2">
+            <span className="flex items-center gap-1">
+              <Heart size={15} className="fill-brand text-brand" /> {e.curtidas}
+            </span>
+            <span className="flex items-center gap-1">
+              <MessageCircle size={15} className="text-ink-3" /> 3
+            </span>
+          </div>
         </div>
-      </div>
-      <div className={cn(invertido && "md:order-1")}>
-        <p className="eyebrow mb-3.5 text-ink-4">{eyebrow}</p>
-        <h3 className="mb-3.5 text-[28px] leading-[1.15] font-black tracking-[-0.02em] sm:text-[34px]">
-          {titulo}
-        </h3>
-        <p className="text-[15px] leading-[1.7] text-ink-3">{texto}</p>
       </div>
     </div>
   );
 }
 
-/** Os três pontos da janela. Decoração: o leitor de tela não os lê. */
-function Pontos({ escuro = false }: { escuro?: boolean }) {
-  const cor = escuro ? "bg-dark-border-2" : "bg-border";
-  const tamanho = escuro ? "size-2.5" : "size-2";
+function LinkDoRodape({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <span aria-hidden className="flex shrink-0 gap-1.5">
-      <span className={cn("rounded-full", cor, tamanho)} />
-      <span className={cn("rounded-full", cor, tamanho)} />
-      <span className={cn("rounded-full", cor, tamanho)} />
-    </span>
-  );
-}
-
-function LinkDoRodape({
-  href,
-  children,
-}: {
-  href: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <Link
-      href={href}
-      className="text-[13px] font-medium text-dark-text-2 transition hover:text-dark-text"
-    >
+    <Link href={href} className="text-[13px] font-medium text-dark-text-2 transition hover:text-dark-text">
       {children}
     </Link>
   );

@@ -1,51 +1,28 @@
-import type { Idioma, PerfilDaLanding } from "@/lib/domain/idioma";
-import type { ErroDaLista } from "@/lib/domain/lista-de-espera";
+import type { Idioma } from "@/lib/domain/idioma";
 
 /**
- * Todo o texto da landing, nos três idiomas (pedido do Otávio, 05/10).
+ * Todo o texto da landing da rede (pivô de 29/11), nos três idiomas. Neutro: a
+ * página (servidor) e o aviso de cookies (cliente) leem daqui.
  *
- * Um arquivo só, e neutro: a página (servidor), o campo da lista e o aviso de
- * cookies (clientes) leem daqui. Texto espalhado em três componentes é como
- * uma frase muda em português e fica velha em inglês.
- *
- * Login, cadastro, convite, termos e política também falam os três idiomas
- * (etapa 1 da tradução). Termos e política em inglês e espanhol são
- * **referência**: a própria página avisa que a versão que vale é a em
- * português. As capturas de tela continuam sendo do produto em português. "Aluno" vira "client" em inglês, a
- * palavra de quem trabalha com personal, e "alumno" em espanhol.
+ * **O que ela promete é o que existe hoje**, e o que ainda não existe vem dito
+ * como "em breve": a loja de pontos, o cartão Reps, o Garmin e os relógios do
+ * app nativo. Anunciar como pronto o que não está é a mesma mentira das
+ * capturas do protótipo (01/10).
  */
 export type TextosDaLanding = {
   descricao: string;
-  navegacao: { principal: string; inicio: string; rodape: string; idioma: string };
-  perfis: Record<PerfilDaLanding, string>;
-  porPerfil: Record<
-    PerfilDaLanding,
-    {
-      selo: string;
-      titulo: string;
-      apoio: string;
-      fechamento: string;
-      fechamentoApoio: string;
-      entrar: { rotulo: string; curto: string };
-    }
-  >;
-  demonstracao: {
-    eyebrow: string;
-    titulo: string;
-    pilares: [Pilar, Pilar, Pilar];
-  };
-  capturas: { painel: string; execucao: string; home: string; progresso: string };
-  rodape: { demonstracao: string; termos: string; privacidade: string; cookies: string };
-  lista: {
-    rotulo: string;
-    botao: string;
-    enviando: string;
-    sucessoAntes: string;
-    sucessoDepois: string;
-    apoio: string;
-    privacidade: string;
-    erros: Record<ErroDaLista, string>;
-  };
+  navegacao: { principal: string; rodape: string; idioma: string };
+  entrar: string;
+  criarConta: string;
+  heroi: { selo: string; titulo: string; apoio: string; demonstracao: string };
+  comoFunciona: { selo: string; titulo: string; passos: { titulo: string; texto: string }[] };
+  pontos: { selo: string; titulo: string; texto: string; regras: string[] };
+  integracoes: { selo: string; titulo: string; texto: string; agora: string; emBreve: string };
+  futuro: { selo: string; titulo: string; texto: string };
+  fechamento: { titulo: string; texto: string };
+  rodape: { termos: string; privacidade: string; cookies: string };
+  /** O treino de exemplo do celular do herói. Ilustração, não pessoa real. */
+  exemplo: { nome: string; usuario: string; quando: string; titulo: string; meta: string; exercicios: [string, string][]; pontos: string; curtidas: string };
   cookies: {
     regiao: string;
     titulo: string;
@@ -56,93 +33,63 @@ export type TextosDaLanding = {
   };
 };
 
-type Pilar = { eyebrow: string; titulo: string; texto: string; alt: string };
-
 const pt: TextosDaLanding = {
-  descricao:
-    "Personal trainers montam os treinos, acompanham cada série e a evolução de cada aluno. Alunos recebem o treino no celular e registram carga e repetições na academia.",
-  navegacao: {
-    principal: "Principal",
-    inicio: "Reps Club, página inicial",
-    rodape: "Rodapé",
-    idioma: "Idioma",
+  descricao: "A rede social de quem treina musculação: poste o treino, siga quem treina com você e junte pontos.",
+  navegacao: { principal: "Navegação principal", rodape: "Rodapé", idioma: "Idioma" },
+  entrar: "Entrar",
+  criarConta: "Criar conta grátis",
+  heroi: {
+    selo: "Rede social de treino",
+    titulo: "Treinou? Posta. Pontua.",
+    apoio: "Poste a foto e os exercícios do treino, siga quem treina com você e junte pontos a cada dia de academia.",
+    demonstracao: "Exemplo de publicação no Reps Club: um treino de peito e tríceps com foto, exercícios e pontos.",
   },
-  perfis: { personal: "Para Personais", aluno: "Para Alunos" },
-  porPerfil: {
-    personal: {
-      selo: "Para personal trainers",
-      titulo: "A plataforma completa para gerenciar seus alunos.",
-      apoio:
-        "Crie treinos, cadastre exercícios, veja cada série que seus alunos registram e acompanhe a evolução de cada um em um só lugar.",
-      fechamento: "Gerencie seus alunos com o Reps Club.",
-      fechamentoApoio: "Deixe seu e-mail e a gente fala com você.",
-      entrar: { rotulo: "Entrar no painel", curto: "Entrar" },
-    },
-    aluno: {
-      selo: "Para alunos",
-      titulo: "Seu treino, sua evolução, no seu bolso.",
-      apoio:
-        "Receba os treinos que seu personal monta, veja como fazer cada exercício, registre carga e repetições na academia e acompanhe sua evolução.",
-      fechamento: "Treine com acompanhamento real, direto no seu bolso.",
-      fechamentoApoio: "Deixe seu e-mail e a gente fala com você.",
-      entrar: { rotulo: "Entrar no app", curto: "Entrar" },
-    },
-  },
-  demonstracao: {
-    eyebrow: "Demonstração da plataforma",
-    titulo: "Tudo que você precisa para gerenciar seus alunos.",
-    pilares: [
-      {
-        eyebrow: "Gestão de alunos",
-        titulo: "Todos os seus alunos, em um só painel",
-        texto:
-          "Acompanhe aderência, último treino e status de cada aluno sem precisar de planilhas soltas ou grupos de WhatsApp.",
-        alt: "A tela de alunos do painel: indicadores da carteira e uma tabela com programa, perfil biológico, status, último treino e aderência de cada aluno",
-      },
-      {
-        eyebrow: "Treinos e exercícios",
-        titulo: "Crie treinos e cadastre exercícios em minutos",
-        texto:
-          "Monte a divisão de treino do aluno com séries, repetições e RIR, a partir de uma biblioteca de exercícios própria, e envie direto para o app dele.",
-        alt: "O editor de divisão de treino: o aluno, o objetivo e a frequência à esquerda, e um cartão por treino com os exercícios prescritos",
-      },
-      {
-        eyebrow: "Acompanhamento de cada treino",
-        titulo: "Veja a execução e a evolução de cada aluno",
-        texto:
-          "Cada série que o aluno registra chega ao perfil dele, com carga e repetições. Acompanhe a evolução das cargas, a frequência e as reavaliações.",
-        alt: "O perfil do aluno: dados e sessões à esquerda, os treinos registrados no meio e o programa atual à direita",
-      },
+  comoFunciona: {
+    selo: "Como funciona",
+    titulo: "Seu treino merece plateia.",
+    passos: [
+      { titulo: "Poste o treino", texto: "A foto da academia, o nome do treino e os exercícios — com as séries, se quiser. Ou importe do Hevy." },
+      { titulo: "Siga a sua turma", texto: "Quem treina com você aparece no seu feed. Curta, comente, cobre quem sumiu." },
+      { titulo: "Junte pontos", texto: "Cada dia treinado e postado com foto vale pontos. A constância vira saldo." },
     ],
   },
-  capturas: {
-    painel:
-      "O painel do personal: alunos ativos, treinos na semana, aderência média, reavaliações, quem precisa de atenção, a evolução da carteira e o top 10 de progressões",
-    execucao:
-      "A execução do treino: o exercício, a última vez que foi feito, o RIR em palavras e as séries com carga e repetições",
-    home: "A home do aluno: dias seguidos, sessões totais, o programa ativo e o próximo treino",
-    progresso: "O progresso do aluno: a evolução da carga no supino nas últimas seis sessões",
+  pontos: {
+    selo: "Pontos",
+    titulo: "Constância vira saldo.",
+    texto: "Os pontos registram o que você fez, dia após dia. Regra simples, a mesma para todo mundo:",
+    regras: [
+      "+10 por dia treinado, postado com foto",
+      "+5 quando a publicação lista os exercícios",
+      "Conta uma publicação por dia",
+    ],
   },
-  rodape: {
-    demonstracao: "Demonstração",
-    termos: "Termos",
-    privacidade: "Privacidade",
-    cookies: "Cookies",
+  integracoes: {
+    selo: "Relógio e apps",
+    titulo: "Traga o treino que você já registra.",
+    texto: "Conecte o app onde você anota o treino e poste com exercícios, séries e carga já preenchidos.",
+    agora: "Hevy · já funciona",
+    emBreve: "Garmin, Apple Watch e Android · em breve",
   },
-  lista: {
-    rotulo: "Seu e-mail",
-    botao: "Entrar na lista",
-    enviando: "Enviando…",
-    sucessoAntes: "Você está na lista. Vamos escrever para",
-    sucessoDepois: ".",
-    apoio: "Só o e-mail, e só para avisar você.",
-    privacidade: "Privacidade",
-    erros: {
-      vazio: "Digite seu e-mail.",
-      longo: "E-mail muito longo.",
-      invalido: "Esse e-mail não parece certo.",
-      falha: "Não conseguimos registrar agora. Tente de novo em instantes.",
-    },
+  futuro: {
+    selo: "Em breve",
+    titulo: "Pontos que viram produto. E desconto no cartão Reps.",
+    texto: "Os pontos que você junta agora vão poder ser trocados por produtos fitness e por desconto no cartão Reps, o cartão da comunidade.",
+  },
+  fechamento: { titulo: "O próximo treino já conta.", texto: "Crie a conta em menos de um minuto." },
+  rodape: { termos: "Termos", privacidade: "Privacidade", cookies: "Cookies" },
+  exemplo: {
+    nome: "Marina Alves",
+    usuario: "@marina.treina",
+    quando: "Hoje · 19h40",
+    titulo: "Peito e tríceps",
+    meta: "1h05 · 5 exercícios · 18 séries",
+    exercicios: [
+      ["Supino reto", "4 séries · 45 kg × 8"],
+      ["Crucifixo inclinado", "3 séries · 14 kg × 12"],
+      ["Tríceps na polia", "4 séries · 25 kg × 12"],
+    ],
+    pontos: "+15 pontos",
+    curtidas: "24 curtidas",
   },
   cookies: {
     regiao: "Aviso de cookies",
@@ -156,96 +103,68 @@ const pt: TextosDaLanding = {
 };
 
 const en: TextosDaLanding = {
-  descricao:
-    "Personal trainers build the workouts and follow every set and each client's progress. Clients get their workout on their phone and log weight and reps at the gym.",
-  navegacao: {
-    principal: "Main",
-    inicio: "Reps Club, home page",
-    rodape: "Footer",
-    idioma: "Language",
+  descricao: "The social network for people who lift: post your workout, follow the people you train with and earn points.",
+  navegacao: { principal: "Main navigation", rodape: "Footer", idioma: "Language" },
+  entrar: "Sign in",
+  criarConta: "Create a free account",
+  heroi: {
+    selo: "Social network for training",
+    titulo: "Trained? Post it. Score.",
+    apoio: "Post your workout photo and exercises, follow the people you train with and earn points for every gym day.",
+    demonstracao: "Example of a Reps Club post: a chest and triceps workout with a photo, exercises and points.",
   },
-  perfis: { personal: "For Trainers", aluno: "For Clients" },
-  porPerfil: {
-    personal: {
-      selo: "For personal trainers",
-      titulo: "The complete platform to manage your clients.",
-      apoio:
-        "Build workouts, add exercises, see every set your clients log and follow each one's progress in one place.",
-      fechamento: "Manage your clients with Reps Club.",
-      fechamentoApoio: "Leave your email and we'll get in touch.",
-      entrar: { rotulo: "Sign in to the dashboard", curto: "Sign in" },
-    },
-    aluno: {
-      selo: "For clients",
-      titulo: "Your workout, your progress, in your pocket.",
-      apoio:
-        "Get the workouts your trainer builds, see how to do each exercise, log weight and reps at the gym and follow your progress.",
-      fechamento: "Train with real coaching, right in your pocket.",
-      fechamentoApoio: "Leave your email and we'll get in touch.",
-      entrar: { rotulo: "Sign in to the app", curto: "Sign in" },
-    },
-  },
-  demonstracao: {
-    eyebrow: "Platform demo",
-    titulo: "Everything you need to manage your clients.",
-    pilares: [
-      {
-        eyebrow: "Client management",
-        titulo: "All your clients, in one dashboard",
-        texto:
-          "Track adherence, last workout and status for each client — no scattered spreadsheets or WhatsApp groups.",
-        alt: "The clients screen of the dashboard: roster indicators and a table with each client's program, biological profile, status, last workout and adherence",
-      },
-      {
-        eyebrow: "Workouts and exercises",
-        titulo: "Build workouts and add exercises in minutes",
-        texto:
-          "Set up the client's training split with sets, reps and RIR, from your own exercise library, and send it straight to their app.",
-        alt: "The training split editor: the client, goal and frequency on the left, and one card per workout with the prescribed exercises",
-      },
-      {
-        eyebrow: "Every workout, followed",
-        titulo: "See each client's sessions and progress",
-        texto:
-          "Every set a client logs reaches their profile, with weight and reps. Follow load progression, frequency and reassessments.",
-        alt: "The client profile: details and sessions on the left, logged workouts in the middle and the current program on the right",
-      },
+  comoFunciona: {
+    selo: "How it works",
+    titulo: "Your workout deserves an audience.",
+    passos: [
+      { titulo: "Post the workout", texto: "Your gym photo, the workout name and the exercises — with sets, if you like. Or import it from Hevy." },
+      { titulo: "Follow your crew", texto: "The people you train with show up in your feed. Like, comment, nudge whoever went missing." },
+      { titulo: "Earn points", texto: "Every day you train and post with a photo earns points. Consistency becomes a balance." },
     ],
   },
-  capturas: {
-    painel:
-      "The trainer dashboard: active clients, workouts this week, average adherence, reassessments, who needs attention, roster growth and the top 10 progressions",
-    execucao:
-      "A workout in progress: the exercise, the last time it was done, the RIR in words and the sets with weight and reps",
-    home: "The client's home screen: day streak, total sessions, the active program and the next workout",
-    progresso: "The client's progress: bench press load over the last six sessions",
+  pontos: {
+    selo: "Points",
+    titulo: "Consistency becomes a balance.",
+    texto: "Points record what you did, day after day. A simple rule, the same for everyone:",
+    regras: [
+      "+10 for each day you train and post with a photo",
+      "+5 when the post lists the exercises",
+      "One post counts per day",
+    ],
   },
-  rodape: {
-    demonstracao: "Demo",
-    termos: "Terms",
-    privacidade: "Privacy",
-    cookies: "Cookies",
+  integracoes: {
+    selo: "Watch and apps",
+    titulo: "Bring in the workout you already log.",
+    texto: "Connect the app where you log your training and post with exercises, sets and weights already filled in.",
+    agora: "Hevy · works today",
+    emBreve: "Garmin, Apple Watch and Android · coming soon",
   },
-  lista: {
-    rotulo: "Your email",
-    botao: "Join the list",
-    enviando: "Sending…",
-    sucessoAntes: "You're on the list. We'll write to",
-    sucessoDepois: ".",
-    apoio: "Just your email, and only to let you know.",
-    privacidade: "Privacy",
-    erros: {
-      vazio: "Enter your email.",
-      longo: "That email is too long.",
-      invalido: "That email doesn't look right.",
-      falha: "We couldn't sign you up right now. Try again in a moment.",
-    },
+  futuro: {
+    selo: "Coming soon",
+    titulo: "Points that turn into products. And discounts on the Reps card.",
+    texto: "The points you earn now will be redeemable for fitness products and for discounts on the Reps card, the community's card.",
+  },
+  fechamento: { titulo: "Your next workout already counts.", texto: "Create your account in under a minute." },
+  rodape: { termos: "Terms", privacidade: "Privacy", cookies: "Cookies" },
+  exemplo: {
+    nome: "Marina Alves",
+    usuario: "@marina.treina",
+    quando: "Today · 19:40",
+    titulo: "Chest and triceps",
+    meta: "1h05 · 5 exercises · 18 sets",
+    exercicios: [
+      ["Bench press", "4 sets · 45 kg × 8"],
+      ["Incline fly", "3 sets · 14 kg × 12"],
+      ["Cable triceps", "4 sets · 25 kg × 12"],
+    ],
+    pontos: "+15 points",
+    curtidas: "24 likes",
   },
   cookies: {
     regiao: "Cookie notice",
     titulo: "Cookies",
     texto:
-      "We use essential cookies to make the site work and keep you signed in. Usage-measurement cookies are only used if you accept — and we never use advertising cookies.",
+      "We use essential cookies to keep the site working and keep you signed in. Usage-measurement cookies only come in if you accept — and we never use advertising cookies.",
     saibaMais: "Learn more",
     recusar: "Decline",
     aceitar: "Accept",
@@ -253,96 +172,68 @@ const en: TextosDaLanding = {
 };
 
 const es: TextosDaLanding = {
-  descricao:
-    "Los entrenadores personales arman los entrenamientos y siguen cada serie y la evolución de cada alumno. Los alumnos reciben el entrenamiento en el celular y anotan peso y repeticiones en el gimnasio.",
-  navegacao: {
-    principal: "Principal",
-    inicio: "Reps Club, página de inicio",
-    rodape: "Pie de página",
-    idioma: "Idioma",
+  descricao: "La red social de quienes entrenan musculación: publica tu entrenamiento, sigue a quien entrena contigo y junta puntos.",
+  navegacao: { principal: "Navegación principal", rodape: "Pie de página", idioma: "Idioma" },
+  entrar: "Entrar",
+  criarConta: "Crear cuenta gratis",
+  heroi: {
+    selo: "Red social de entrenamiento",
+    titulo: "¿Entrenaste? Publica. Suma.",
+    apoio: "Publica la foto y los ejercicios del entrenamiento, sigue a quien entrena contigo y junta puntos cada día de gimnasio.",
+    demonstracao: "Ejemplo de publicación en Reps Club: un entrenamiento de pecho y tríceps con foto, ejercicios y puntos.",
   },
-  perfis: { personal: "Para Entrenadores", aluno: "Para Alumnos" },
-  porPerfil: {
-    personal: {
-      selo: "Para entrenadores personales",
-      titulo: "La plataforma completa para gestionar a tus alumnos.",
-      apoio:
-        "Crea entrenamientos, registra ejercicios, mira cada serie que anotan tus alumnos y sigue la evolución de cada uno en un solo lugar.",
-      fechamento: "Gestiona a tus alumnos con Reps Club.",
-      fechamentoApoio: "Déjanos tu correo y te escribimos.",
-      entrar: { rotulo: "Entrar al panel", curto: "Entrar" },
-    },
-    aluno: {
-      selo: "Para alumnos",
-      titulo: "Tu entrenamiento, tu evolución, en tu bolsillo.",
-      apoio:
-        "Recibe los entrenamientos que arma tu entrenador, mira cómo hacer cada ejercicio, anota peso y repeticiones en el gimnasio y sigue tu evolución.",
-      fechamento: "Entrena con acompañamiento real, directo en tu bolsillo.",
-      fechamentoApoio: "Déjanos tu correo y te escribimos.",
-      entrar: { rotulo: "Entrar a la app", curto: "Entrar" },
-    },
-  },
-  demonstracao: {
-    eyebrow: "Demostración de la plataforma",
-    titulo: "Todo lo que necesitas para gestionar a tus alumnos.",
-    pilares: [
-      {
-        eyebrow: "Gestión de alumnos",
-        titulo: "Todos tus alumnos, en un solo panel",
-        texto:
-          "Sigue la adherencia, el último entrenamiento y el estado de cada alumno sin planillas sueltas ni grupos de WhatsApp.",
-        alt: "La pantalla de alumnos del panel: indicadores de la cartera y una tabla con el programa, el perfil biológico, el estado, el último entrenamiento y la adherencia de cada alumno",
-      },
-      {
-        eyebrow: "Entrenamientos y ejercicios",
-        titulo: "Crea entrenamientos y registra ejercicios en minutos",
-        texto:
-          "Arma la división de entrenamiento del alumno con series, repeticiones y RIR, a partir de tu propia biblioteca de ejercicios, y envíala directo a su app.",
-        alt: "El editor de división de entrenamiento: el alumno, el objetivo y la frecuencia a la izquierda, y una tarjeta por entrenamiento con los ejercicios prescritos",
-      },
-      {
-        eyebrow: "Seguimiento de cada entrenamiento",
-        titulo: "Mira la ejecución y la evolución de cada alumno",
-        texto:
-          "Cada serie que anota el alumno llega a su perfil, con peso y repeticiones. Sigue la evolución de las cargas, la frecuencia y las reevaluaciones.",
-        alt: "El perfil del alumno: datos y sesiones a la izquierda, los entrenamientos registrados en el medio y el programa actual a la derecha",
-      },
+  comoFunciona: {
+    selo: "Cómo funciona",
+    titulo: "Tu entrenamiento merece público.",
+    passos: [
+      { titulo: "Publica el entrenamiento", texto: "La foto del gimnasio, el nombre del entrenamiento y los ejercicios — con las series, si quieres. O impórtalo de Hevy." },
+      { titulo: "Sigue a tu grupo", texto: "Quien entrena contigo aparece en tu feed. Da me gusta, comenta, reclama a quien desapareció." },
+      { titulo: "Junta puntos", texto: "Cada día entrenado y publicado con foto suma puntos. La constancia se vuelve saldo." },
     ],
   },
-  capturas: {
-    painel:
-      "El panel del entrenador: alumnos activos, entrenamientos de la semana, adherencia media, reevaluaciones, quién necesita atención, la evolución de la cartera y el top 10 de progresiones",
-    execucao:
-      "La ejecución del entrenamiento: el ejercicio, la última vez que se hizo, el RIR en palabras y las series con peso y repeticiones",
-    home: "El inicio del alumno: días seguidos, sesiones totales, el programa activo y el próximo entrenamiento",
-    progresso: "El progreso del alumno: la evolución de la carga en press de banca en las últimas seis sesiones",
+  pontos: {
+    selo: "Puntos",
+    titulo: "La constancia se vuelve saldo.",
+    texto: "Los puntos registran lo que hiciste, día tras día. Una regla simple, la misma para todos:",
+    regras: [
+      "+10 por cada día entrenado y publicado con foto",
+      "+5 cuando la publicación lista los ejercicios",
+      "Cuenta una publicación por día",
+    ],
   },
-  rodape: {
-    demonstracao: "Demostración",
-    termos: "Términos",
-    privacidade: "Privacidad",
-    cookies: "Cookies",
+  integracoes: {
+    selo: "Reloj y apps",
+    titulo: "Trae el entrenamiento que ya registras.",
+    texto: "Conecta la app donde anotas tu entrenamiento y publica con ejercicios, series y peso ya completos.",
+    agora: "Hevy · ya funciona",
+    emBreve: "Garmin, Apple Watch y Android · próximamente",
   },
-  lista: {
-    rotulo: "Tu correo",
-    botao: "Unirme a la lista",
-    enviando: "Enviando…",
-    sucessoAntes: "Ya estás en la lista. Te escribiremos a",
-    sucessoDepois: ".",
-    apoio: "Solo tu correo, y solo para avisarte.",
-    privacidade: "Privacidad",
-    erros: {
-      vazio: "Escribe tu correo.",
-      longo: "Ese correo es demasiado largo.",
-      invalido: "Ese correo no parece correcto.",
-      falha: "No pudimos registrarte ahora. Inténtalo de nuevo en un momento.",
-    },
+  futuro: {
+    selo: "Próximamente",
+    titulo: "Puntos que se vuelven productos. Y descuentos en la tarjeta Reps.",
+    texto: "Los puntos que juntas ahora podrán canjearse por productos fitness y por descuentos en la tarjeta Reps, la tarjeta de la comunidad.",
+  },
+  fechamento: { titulo: "Tu próximo entrenamiento ya cuenta.", texto: "Crea tu cuenta en menos de un minuto." },
+  rodape: { termos: "Términos", privacidade: "Privacidad", cookies: "Cookies" },
+  exemplo: {
+    nome: "Marina Alves",
+    usuario: "@marina.treina",
+    quando: "Hoy · 19:40",
+    titulo: "Pecho y tríceps",
+    meta: "1h05 · 5 ejercicios · 18 series",
+    exercicios: [
+      ["Press de banca", "4 series · 45 kg × 8"],
+      ["Aperturas inclinadas", "3 series · 14 kg × 12"],
+      ["Tríceps en polea", "4 series · 25 kg × 12"],
+    ],
+    pontos: "+15 puntos",
+    curtidas: "24 me gusta",
   },
   cookies: {
     regiao: "Aviso de cookies",
     titulo: "Cookies",
     texto:
-      "Usamos cookies esenciales para que el sitio funcione y para mantener tu sesión iniciada. Las cookies de medición de uso solo se activan si aceptas — y nunca usamos cookies de publicidad.",
+      "Usamos cookies esenciales para que el sitio funcione y mantenerte conectado. Las cookies de medición de uso solo entran si aceptas — y nunca usamos cookies de publicidad.",
     saibaMais: "Más información",
     recusar: "Rechazar",
     aceitar: "Aceptar",

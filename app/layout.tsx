@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   // define título próprio. Uma página que voltar a definir troca o nome da aba.
   title: "Reps Club",
   description:
-    "Personal trainers montam os treinos. Alunos executam e registram carga e repetições, série por série.",
+    "A rede social de quem treina musculação: poste o treino, siga quem treina com você e junte pontos.",
   // O iOS não lê o manifest: o nome da tela inicial sai daqui, e o ícone de
   // `app/apple-icon.png`. Os ícones são todos por convenção de arquivo
   // (`favicon.ico`, `icon.svg`, `apple-icon.png`): um `icons` aqui **substitui**
@@ -39,8 +39,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#0a0a0a",
-  // O app do aluno roda em tela cheia no celular; a bottom nav respeita a
-  // safe-area do iPhone. Definir aqui desde já evita retrabalho na fase 4.
+  // O app roda em tela cheia no celular; o menu de baixo respeita a
+  // safe-area do iPhone.
   viewportFit: "cover",
 };
 

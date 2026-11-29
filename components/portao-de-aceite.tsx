@@ -7,8 +7,8 @@ import { useActionState } from "react";
 import { Logo } from "@/components/logo";
 import { Button, Card } from "@/components/ui";
 
-import type { EstadoDoAceite } from "@/app/(aluno)/acoes-de-aceite";
-import { COMUM, type TextosComuns } from "@/lib/i18n/app/comum";
+import type { EstadoDoAceite } from "@/app/(rede)/acoes-de-aceite";
+import { TEXTOS_DA_REDE, type TextosDaRede } from "@/lib/i18n/rede";
 
 const INICIAL: EstadoDoAceite = {};
 
@@ -35,7 +35,7 @@ export function PortaoDeAceite({
   oQueMudou,
   oQueNaoMuda,
   aoAceitar,
-  textos = COMUM.pt.portao,
+  textos = TEXTOS_DA_REDE.pt.portao,
 }: {
   versao: string;
   oQueMudou: string;
@@ -49,7 +49,7 @@ export function PortaoDeAceite({
     anterior: EstadoDoAceite,
   ) => Promise<EstadoDoAceite>;
   /** O texto da moldura, no idioma do app ou do painel. */
-  textos?: TextosComuns["portao"];
+  textos?: TextosDaRede["portao"];
 }) {
   const [estado, acao, enviando] = useActionState(aoAceitar, INICIAL);
 

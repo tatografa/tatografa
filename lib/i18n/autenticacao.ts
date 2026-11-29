@@ -1,37 +1,32 @@
 import type { Idioma } from "@/lib/domain/idioma";
 
 /**
- * O texto das telas de entrada — entrar, acesso do aluno, cadastro do personal,
- * recuperar e criar nova senha — e da moldura em volta delas, nos três
- * idiomas (etapa 1 da tradução, 05/10).
+ * O texto das telas de entrada — entrar, cadastro, recuperar e criar nova
+ * senha — e da moldura em volta delas, nos três idiomas. Desde o pivô para a
+ * rede (29/11) há uma porta só: qualquer pessoa cria a própria conta.
  *
  * Neutro: o layout e as páginas (servidor) escolhem o idioma e passam o pedaço
  * certo aos formulários (cliente); as Server Actions leem daqui as mensagens de
- * validação. "Personal" vira *trainer* em inglês e *entrenador* em espanhol, e
- * "aluno", *client* e *alumno* — as mesmas escolhas da landing.
+ * validação.
  */
 export type TextosDaAutenticacao = {
-  moldura: {
-    personal: { selo: string; titulo: string; apoio: string };
-    aluno: { selo: string; titulo: string; apoio: string };
-  };
+  moldura: { selo: string; titulo: string; apoio: string };
   idioma: string;
   voltar: string;
   rodapeLegal: { termos: string; privacidade: string; versao: string };
   login: {
-    personal: { titulo: string; apoio: string; placeholder: string; botao: string };
-    aluno: { titulo: string; apoio: string; placeholder: string; botao: string };
+    titulo: string;
+    apoio: string;
+    placeholder: string;
+    botao: string;
     email: string;
     senha: string;
     esqueci: string;
     entrando: string;
     semConta: string;
     criarConta: string;
-    alunoSemConta: string;
   };
   avisos: {
-    semPerfilPersonal: string;
-    semPerfilAluno: string;
     linkInvalido: string;
     sessaoEncerrada: string;
   };
@@ -40,6 +35,8 @@ export type TextosDaAutenticacao = {
     apoio: string;
     nome: string;
     nomePlaceholder: string;
+    usuario: string;
+    usuarioAjuda: string;
     email: string;
     emailPlaceholder: string;
     senha: string;
@@ -78,6 +75,8 @@ export type TextosDaAutenticacao = {
     emailInvalido: string;
     senhaVazia: string;
     nome: string;
+    usuario: string;
+    usuarioOcupado: string;
     termos: string;
     senhasDiferentes: string;
     linkExpirado: string;
@@ -86,57 +85,38 @@ export type TextosDaAutenticacao = {
 
 const pt: TextosDaAutenticacao = {
   moldura: {
-    personal: {
-      selo: "Área do personal trainer",
-      titulo: "Seus alunos, seus treinos, um só painel.",
-      apoio:
-        "Monte os treinos, acompanhe as execuções e veja a evolução de cada aluno série por série.",
-    },
-    aluno: {
-      selo: "Área do aluno",
-      titulo: "Seu treino, sua evolução, no seu bolso.",
-      apoio:
-        "Veja o treino que seu personal montou, registre carga e repetições na academia e acompanhe sua evolução.",
-    },
+    selo: "Rede social de treino",
+    titulo: "Treinou? Posta. Pontua.",
+    apoio: "Poste a foto e os exercícios do treino, siga quem treina com você e junte pontos a cada dia treinado.",
   },
   idioma: "Idioma",
   voltar: "Voltar",
   rodapeLegal: { termos: "Termos de uso", privacidade: "Privacidade", versao: "Versão" },
   login: {
-    personal: {
-      titulo: "Entrar com senha",
-      apoio: "Vale para personal e para aluno. Use o e-mail da sua conta.",
-      placeholder: "voce@assessoria.com",
-      botao: "Entrar no painel",
-    },
-    aluno: {
-      titulo: "Entrar",
-      apoio: "Use o e-mail e a senha que você criou quando aceitou o convite.",
-      placeholder: "voce@email.com",
-      botao: "Entrar no app",
-    },
+    titulo: "Entrar",
+    apoio: "Use o e-mail e a senha da sua conta.",
+    placeholder: "voce@email.com",
+    botao: "Entrar",
     email: "E-mail",
     senha: "Senha",
     esqueci: "Esqueci minha senha",
     entrando: "Entrando…",
     semConta: "Ainda não tem conta?",
-    criarConta: "Criar conta de personal",
-    alunoSemConta: "Ainda não tem conta? Peça o convite ao seu personal.",
+    criarConta: "Criar conta",
   },
   avisos: {
-    semPerfilPersonal:
-      "Sua conta existe, mas não está ligada a um perfil de personal. Fale com quem te cadastrou.",
-    semPerfilAluno: "Sua conta não está ligada a nenhum personal. Peça um convite.",
     linkInvalido: "Esse link expirou ou já foi usado. Peça outro.",
     sessaoEncerrada: "Sua sessão expirou. Entre de novo.",
   },
   cadastro: {
-    titulo: "Criar conta de personal",
-    apoio: "Leva menos de um minuto. Depois é só convidar seus alunos.",
+    titulo: "Criar conta",
+    apoio: "Leva menos de um minuto. Depois é postar o primeiro treino.",
     nome: "Nome",
-    nomePlaceholder: "Como seus alunos te chamam",
+    nomePlaceholder: "Como você quer aparecer",
+    usuario: "Usuário",
+    usuarioAjuda: "Seu @ na rede: de 3 a 20 caracteres, letras minúsculas, números, ponto e _.",
     email: "E-mail",
-    emailPlaceholder: "voce@assessoria.com",
+    emailPlaceholder: "voce@email.com",
     senha: "Senha",
     botao: "Criar conta",
     criando: "Criando…",
@@ -178,6 +158,8 @@ const pt: TextosDaAutenticacao = {
     emailInvalido: "E-mail inválido.",
     senhaVazia: "Informe sua senha.",
     nome: "Informe seu nome.",
+    usuario: "Use de 3 a 20 caracteres: letras minúsculas, números, ponto e _.",
+    usuarioOcupado: "Esse @ já é de outra pessoa.",
     termos: "É preciso aceitar os termos para criar a conta.",
     senhasDiferentes: "As duas senhas precisam ser iguais.",
     linkExpirado: "Esse link expirou ou já foi usado. Peça outro em “Esqueci minha senha”.",
@@ -186,57 +168,38 @@ const pt: TextosDaAutenticacao = {
 
 const en: TextosDaAutenticacao = {
   moldura: {
-    personal: {
-      selo: "Personal trainer area",
-      titulo: "Your clients, your workouts, one dashboard.",
-      apoio:
-        "Build workouts, follow every session and see each client's progress set by set.",
-    },
-    aluno: {
-      selo: "Client area",
-      titulo: "Your workout, your progress, in your pocket.",
-      apoio:
-        "See the workout your trainer built, log weight and reps at the gym and follow your progress.",
-    },
+    selo: "Social network for training",
+    titulo: "Trained? Post it. Score.",
+    apoio: "Post your workout photo and exercises, follow the people who train with you and earn points for every day you train.",
   },
   idioma: "Language",
   voltar: "Back",
   rodapeLegal: { termos: "Terms of use", privacidade: "Privacy", versao: "Version" },
   login: {
-    personal: {
-      titulo: "Sign in with password",
-      apoio: "Works for trainers and clients. Use your account email.",
-      placeholder: "you@yourstudio.com",
-      botao: "Sign in to the dashboard",
-    },
-    aluno: {
-      titulo: "Sign in",
-      apoio: "Use the email and password you created when you accepted the invite.",
-      placeholder: "you@email.com",
-      botao: "Sign in to the app",
-    },
+    titulo: "Sign in",
+    apoio: "Use your account email and password.",
+    placeholder: "you@email.com",
+    botao: "Sign in",
     email: "Email",
     senha: "Password",
     esqueci: "Forgot my password",
     entrando: "Signing in…",
     semConta: "Don't have an account yet?",
-    criarConta: "Create a trainer account",
-    alunoSemConta: "Don't have an account yet? Ask your trainer for an invite.",
+    criarConta: "Create an account",
   },
   avisos: {
-    semPerfilPersonal:
-      "Your account exists, but it isn't linked to a trainer profile. Talk to whoever signed you up.",
-    semPerfilAluno: "Your account isn't linked to any trainer. Ask for an invite.",
     linkInvalido: "This link has expired or was already used. Ask for a new one.",
     sessaoEncerrada: "Your session has expired. Please sign in again.",
   },
   cadastro: {
-    titulo: "Create a trainer account",
-    apoio: "It takes less than a minute. Then just invite your clients.",
+    titulo: "Create an account",
+    apoio: "It takes less than a minute. Then post your first workout.",
     nome: "Name",
-    nomePlaceholder: "What your clients call you",
+    nomePlaceholder: "How you want to show up",
+    usuario: "Username",
+    usuarioAjuda: "Your @ on the network: 3 to 20 characters, lowercase letters, numbers, dot and _.",
     email: "Email",
-    emailPlaceholder: "you@yourstudio.com",
+    emailPlaceholder: "you@email.com",
     senha: "Password",
     botao: "Create account",
     criando: "Creating…",
@@ -278,6 +241,8 @@ const en: TextosDaAutenticacao = {
     emailInvalido: "Invalid email.",
     senhaVazia: "Enter your password.",
     nome: "Enter your name.",
+    usuario: "Use 3 to 20 characters: lowercase letters, numbers, dot and _.",
+    usuarioOcupado: "That @ already belongs to someone else.",
     termos: "You need to accept the terms to create an account.",
     senhasDiferentes: "The two passwords must match.",
     linkExpirado: "This link has expired or was already used. Ask for a new one in “Forgot my password”.",
@@ -286,57 +251,38 @@ const en: TextosDaAutenticacao = {
 
 const es: TextosDaAutenticacao = {
   moldura: {
-    personal: {
-      selo: "Área del entrenador personal",
-      titulo: "Tus alumnos, tus entrenamientos, un solo panel.",
-      apoio:
-        "Arma los entrenamientos, sigue cada sesión y mira la evolución de cada alumno serie por serie.",
-    },
-    aluno: {
-      selo: "Área del alumno",
-      titulo: "Tu entrenamiento, tu evolución, en tu bolsillo.",
-      apoio:
-        "Mira el entrenamiento que armó tu entrenador, anota peso y repeticiones en el gimnasio y sigue tu evolución.",
-    },
+    selo: "Red social de entrenamiento",
+    titulo: "¿Entrenaste? Publica. Suma.",
+    apoio: "Publica la foto y los ejercicios del entrenamiento, sigue a quien entrena contigo y junta puntos cada día que entrenas.",
   },
   idioma: "Idioma",
   voltar: "Volver",
   rodapeLegal: { termos: "Términos de uso", privacidade: "Privacidad", versao: "Versión" },
   login: {
-    personal: {
-      titulo: "Entrar con contraseña",
-      apoio: "Sirve para entrenadores y alumnos. Usa el correo de tu cuenta.",
-      placeholder: "tu@estudio.com",
-      botao: "Entrar al panel",
-    },
-    aluno: {
-      titulo: "Entrar",
-      apoio: "Usa el correo y la contraseña que creaste cuando aceptaste la invitación.",
-      placeholder: "tu@correo.com",
-      botao: "Entrar a la app",
-    },
+    titulo: "Entrar",
+    apoio: "Usa el correo y la contraseña de tu cuenta.",
+    placeholder: "tu@correo.com",
+    botao: "Entrar",
     email: "Correo",
     senha: "Contraseña",
     esqueci: "Olvidé mi contraseña",
     entrando: "Entrando…",
     semConta: "¿Todavía no tienes cuenta?",
-    criarConta: "Crear cuenta de entrenador",
-    alunoSemConta: "¿Todavía no tienes cuenta? Pide la invitación a tu entrenador.",
+    criarConta: "Crear cuenta",
   },
   avisos: {
-    semPerfilPersonal:
-      "Tu cuenta existe, pero no está vinculada a un perfil de entrenador. Habla con quien te registró.",
-    semPerfilAluno: "Tu cuenta no está vinculada a ningún entrenador. Pide una invitación.",
     linkInvalido: "Este enlace venció o ya se usó. Pide otro.",
     sessaoEncerrada: "Tu sesión venció. Entra de nuevo.",
   },
   cadastro: {
-    titulo: "Crear cuenta de entrenador",
-    apoio: "Toma menos de un minuto. Después solo invita a tus alumnos.",
+    titulo: "Crear cuenta",
+    apoio: "Toma menos de un minuto. Después publica tu primer entrenamiento.",
     nome: "Nombre",
-    nomePlaceholder: "Cómo te llaman tus alumnos",
+    nomePlaceholder: "Cómo quieres aparecer",
+    usuario: "Usuario",
+    usuarioAjuda: "Tu @ en la red: de 3 a 20 caracteres, minúsculas, números, punto y _.",
     email: "Correo",
-    emailPlaceholder: "tu@estudio.com",
+    emailPlaceholder: "tu@correo.com",
     senha: "Contraseña",
     botao: "Crear cuenta",
     criando: "Creando…",
@@ -378,6 +324,8 @@ const es: TextosDaAutenticacao = {
     emailInvalido: "Correo no válido.",
     senhaVazia: "Escribe tu contraseña.",
     nome: "Escribe tu nombre.",
+    usuario: "Usa de 3 a 20 caracteres: minúsculas, números, punto y _.",
+    usuarioOcupado: "Ese @ ya es de otra persona.",
     termos: "Tienes que aceptar los términos para crear la cuenta.",
     senhasDiferentes: "Las dos contraseñas tienen que ser iguales.",
     linkExpirado: "Este enlace venció o ya se usó. Pide otro en “Olvidé mi contraseña”.",

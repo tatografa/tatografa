@@ -3,19 +3,15 @@ import type { MetadataRoute } from "next";
 /**
  * Manifest do PWA, pela convenção do Next 16 (`app/manifest.ts`).
  *
- * `start_url` é `/app` e não `/`: quem instala na tela inicial é o **aluno**, e
- * a raiz é a landing. O personal usa computador e não instala nada.
- *
- * As cores são as do tema escuro da execução (`app/globals.css`), que é onde o
- * app passa mais tempo quando está instalado — abrir com fundo claro e trocar
- * para escuro na primeira tela é o flash que faz PWA parecer site.
+ * `start_url` é `/app` (o feed) e não `/`: a raiz é a landing, e quem instala
+ * na tela inicial quer abrir direto na rede.
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Reps Club",
     short_name: "Reps Club",
     description:
-      "Seu treino, série por série. Registre carga e repetições e veja sua evolução.",
+      "Poste o treino, siga quem treina com você e junte pontos.",
     start_url: "/app",
     scope: "/",
     display: "standalone",
