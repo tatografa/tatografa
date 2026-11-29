@@ -80,7 +80,7 @@ Fatias verticais do `docs/plan/milestones.md`. Todo milestone é validável pelo
 | M2 | Fase 2 · Utilidade contínua | Macrotreino, PRs, progresso, painel completo | **validado em campo** |
 | M3 | Fase 3 · Social e reavaliação | Feed, fotos, reavaliação física, agenda | **validado em campo** |
 | M4 | Fase 4 · Pronto para o piloto | PWA, estados vazios/erro, e-mails, termos | **feito · piloto encerrado no pivô** |
-| M5 | Rede social · 1º corte | Cadastro aberto, perfil, seguir, postar treino, feed, pontos, Hevy | **código pronto · migration 0055 pendente** |
+| M5 | Rede social · 1º corte | Cadastro aberto, perfil, seguir, postar treino, feed, pontos, Hevy | **no ar (29/11) · a validar em campo** |
 | M6–M10 | Rede social | Garmin, app nativo, desafios, loja de pontos, cartão | planejado (`docs/plan/rede-social.md`) |
 
 > **O M3 foi validado em campo em 15-16/09/2026**, em duas rodadas: 106 de 115 passos
@@ -195,9 +195,10 @@ Provar que funciona sem o Otávio ler código:
   `publicacoes`). Os nomes não colidem com `workouts`/`posts` do produto que sai, e as
   tabelas antigas ficam sem tela até os dados do piloto serem exportados — o `drop` vem
   numa migration própria. Perfil nasce para toda conta que já existia (nome e foto
-  aproveitados, @ tirado do e-mail). **`types/database.ts` foi editado à mão** com as
-  tabelas novas, no formato do gerador, porque o MCP do Supabase passou a recusar a senha
-  (28P01) nesta sessão: **regerar quando o acesso voltar.**
+  aproveitados, @ tirado do e-mail — 6 perfis para 6 contas). **A 0055 foi rodada pelo
+  Otávio no SQL Editor**, porque o MCP do Supabase recusou a senha (28P01) por algumas
+  horas; registrei-a depois em `schema_migrations` à mão. `types/database.ts` foi escrito
+  à mão naquele intervalo e conferido campo a campo contra o gerado depois: iguais.
 - **[2026-11-29]** **Publicar é uma porta só, e o banco calcula os pontos**
   (`publicar_treino`, security definer). Não há policy de insert em `publicacoes`: a
   função confere que a foto **subiu de verdade** para a pasta de quem publica (consulta
@@ -237,12 +238,23 @@ Provar que funciona sem o Otávio ler código:
   transfere; troca virá com regulamento próprio). A landing ganhou a proposta nova e
   perdeu as capturas (eram do painel que saiu) e o campo da lista — o cadastro é aberto;
   `entrar_na_lista` perdeu o `execute` (porta pública sem tela, a regra da 0044).
-- **[2026-11-29]** **Conferido sem banco:** typecheck, lint e build limpos; testes das
-  funções puras (conversão do Hevy, resumo de séries, regra do @, pontos previstos, cifra
-  com adulteração e segredo trocado); telas numa rota descartável com dados fixos a 390px
-  e na landing a 1366px, em português e inglês, sem erro no console. **Não conferido:** a
-  0055 aplicada, as provas de burla dela e qualquer fluxo com sessão real — esperam o
-  acesso ao banco.
+- **[2026-11-29]** **Provas da 0055: 31 no banco, 18 de burla.** Recusados: insert
+  direto em `publicacoes` e em `pontos`, inflar `pontos_ganhos` por update (0 linhas),
+  publicar com foto de outra pessoa e com foto que nunca subiu (`foto_inexistente`), 31
+  exercícios, seguir/curtir em nome de outro, editar perfil alheio, trocar o próprio `id`,
+  ler pontos e integração alheios, apagar publicação alheia, gravar integração em outra
+  conta, visitante publicando, lendo perfis ou entrando na lista. Funcionando: 1ª com foto
+  e exercícios rende 15, 2ª do dia rende 0, exercícios e séries gravados, seguir, curtir,
+  comentar, outra pessoa vê a publicação e a foto, dono apaga comentário alheio, apagar a
+  própria publicação lança estorno (saldo volta a 0) e a foto deixa de ser lida por
+  outros, visitante confere @ livre. **O gatilho do cadastro, nos três casos:** @ válido
+  ganha perfil e aceite; @ repetido fica sem perfil (vai a `/bem-vindo`) com aceite; @
+  inválido, nada. Telas conferidas antes numa rota descartável a 390px e 1366px, em
+  português e inglês. **Migration 0056**, do relatório de segurança do Supabase:
+  `search_path` fixo em `pontos_da_publicacao` e `convite_por_token` sem `execute` (porta
+  pública sem tela). Ficam no relatório, de propósito: `usuario_disponivel` aberta ao
+  visitante (o cadastro pergunta antes) e `publicar_treino` aberta ao logado (é a porta).
+
 
 - **[2026-08-23]** Um projeto Next.js serve as duas interfaces, com route groups
   `(marketing)`, `(auth)`, `(personal)`, `(aluno)`. Não são dois apps.
