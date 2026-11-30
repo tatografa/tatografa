@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import { exigirPerfil } from "@/lib/auth/session";
-import { MAXIMO_DE_EXERCICIOS, MAXIMO_DE_SERIES } from "@/lib/domain/hevy";
+import { MAXIMO_DE_EXERCICIOS, MAXIMO_DE_SERIES } from "@/lib/domain/publicacao";
 import { textosDaRede } from "@/lib/i18n/rede-servidor";
 import { createClient } from "@/lib/supabase/server";
 
@@ -64,9 +64,10 @@ export async function publicar(_anterior: EstadoDaPublicacao, formData: FormData
 
   const duracao = Number(formData.get("duracao") ?? "");
   const legenda = String(formData.get("legenda") ?? "").trim().slice(0, 500);
-  const fonte = formData.get("fonte") === "hevy" ? "hevy" : "manual";
-  const externoId = fonte === "hevy" ? String(formData.get("externo_id") ?? "").slice(0, 100) || null : null;
-  const iniciadoEm = fonte === "hevy" ? String(formData.get("iniciado_em") ?? "") || null : null;
+  // Toda publicação é manual enquanto nenhuma integração estiver ligada (decisão
+  // do Otávio, 29/11): a origem não vem do formulário, senão um POST qualquer
+  // se diria importado de um app que nunca conferimos.
+  const fonte = "manual";
 
   const supabase = await createClient();
 
@@ -95,9 +96,7 @@ export async function publicar(_anterior: EstadoDaPublicacao, formData: FormData
       legenda: legenda || null,
       foto_path: fotoPath,
       duracao_min: Number.isInteger(duracao) && duracao >= 1 && duracao <= 600 ? duracao : null,
-      iniciado_em: iniciadoEm,
       fonte,
-      externo_id: externoId,
       exercicios: lista.map((x) => ({
         nome: x.nome,
         catalogo_id: catalogo.get(x.nome) ?? null,
@@ -108,7 +107,7 @@ export async function publicar(_anterior: EstadoDaPublicacao, formData: FormData
 
   if (error || !data) {
     if (fotoPath) await supabase.storage.from("publicacoes").remove([fotoPath]);
-    return { erro: error?.message.includes("ja_importado") ? e.jaImportado : e.generico };
+    return { erro: e.generico };
   }
 
   const resultado = data as { id: string; pontos: number };

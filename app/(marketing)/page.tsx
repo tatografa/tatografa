@@ -31,7 +31,7 @@ const ICONES_DOS_PASSOS = [Camera, Users, Trophy];
  * capturas antigas (`public/landing/`) mostravam o painel do personal, que saiu
  * — e captura de produto que não existe mais é anúncio falso.
  *
- * O que não existe ainda — loja de pontos, cartão Reps, Garmin, relógios —
+ * O que não existe ainda — loja de pontos, cartão Reps, relógios e apps —
  * aparece como "em breve", nunca como pronto.
  */
 export default async function LandingPage({ searchParams }: { searchParams: Promise<Busca> }) {
@@ -139,7 +139,6 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
             </h2>
             <p className="mb-5 text-[15px] leading-[1.7] text-ink-3">{t.integracoes.texto}</p>
             <ul className="space-y-2 text-[14px] font-semibold">
-              <li className="rounded-pill bg-success-soft px-4 py-2 text-success-dark">{t.integracoes.agora}</li>
               <li className="rounded-pill bg-surface px-4 py-2 text-ink-3">{t.integracoes.emBreve}</li>
             </ul>
           </article>

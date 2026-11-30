@@ -6,8 +6,20 @@ import type { Pessoa } from "@/lib/queries/rede";
 
 import { BotaoSeguir } from "./botao-seguir";
 
-/** Uma pessoa numa lista (busca, sugestões), com o botão de seguir ao lado. */
-export function LinhaDePessoa({ pessoa, sigo }: { pessoa: Pessoa; sigo: boolean }) {
+/**
+ * Uma pessoa numa lista (busca, sugestões, seguidores), com o botão de seguir
+ * ao lado — ou, quando a linha é a minha, um rótulo no lugar: seguir a si
+ * mesmo não é gesto que se ofereça.
+ */
+export function LinhaDePessoa({
+  pessoa,
+  sigo = false,
+  rotulo,
+}: {
+  pessoa: Pessoa;
+  sigo?: boolean;
+  rotulo?: string;
+}) {
   return (
     <li className="flex items-center gap-3 py-2.5">
       <Link href={`/app/u/${pessoa.usuario}`} className="flex min-w-0 flex-1 items-center gap-3">
@@ -21,7 +33,11 @@ export function LinhaDePessoa({ pessoa, sigo }: { pessoa: Pessoa; sigo: boolean 
           <span className="block truncate text-[13px] text-ink-3">@{pessoa.usuario}</span>
         </span>
       </Link>
-      <BotaoSeguir perfilId={pessoa.id} sigo={sigo} tamanho="sm" />
+      {rotulo ? (
+        <span className="eyebrow shrink-0 text-ink-4">{rotulo}</span>
+      ) : (
+        <BotaoSeguir perfilId={pessoa.id} sigo={sigo} tamanho="sm" />
+      )}
     </li>
   );
 }

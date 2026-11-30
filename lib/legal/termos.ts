@@ -53,8 +53,8 @@ export const TERMOS: Documento = {
     {
       titulo: "Apps e relógios conectados",
       paragrafos: [
-        "Você pode conectar outro app de treino (hoje, o Hevy) para trazer um treino pronto. A conexão é escolha sua, desfaz-se quando quiser, e o uso daquele app segue os termos dele.",
-        "Nada é postado sozinho: o treino importado só aparece na rede quando você escolhe postá-lo.",
+        "A conexão com outros apps de treino e com relógios ainda não está disponível. Quando estiver, ela será escolha sua, vai se desfazer quando você quiser, e o uso daquele app seguirá os termos dele.",
+        "E nada será postado sozinho: um treino trazido de outro app só vai aparecer na rede quando você escolher postá-lo.",
       ],
     },
     {

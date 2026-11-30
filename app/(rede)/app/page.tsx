@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { Plus, Search } from "lucide-react";
 import Link from "next/link";
 
 import { Cabecalho } from "@/components/rede/cabecalho";
@@ -37,11 +37,16 @@ export default async function Feed() {
               </ul>
             </div>
           ) : null}
-          {!publicacoes.length ? (
-            <Link href="/app/publicar" className={classesDeBotao({ block: true })}>
-              <Plus aria-hidden size={18} /> {t.feed.publicarPrimeiro}
+          <div className="flex flex-col gap-2">
+            <Link href="/app/explorar" className={classesDeBotao({ block: true, variant: publicacoes.length ? "primary" : "secondary" })}>
+              <Search aria-hidden size={17} /> {t.feed.encontrarPessoas}
             </Link>
-          ) : null}
+            {!publicacoes.length ? (
+              <Link href="/app/publicar" className={classesDeBotao({ block: true })}>
+                <Plus aria-hidden size={18} /> {t.feed.publicarPrimeiro}
+              </Link>
+            ) : null}
+          </div>
         </Card>
       ) : null}
 

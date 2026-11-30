@@ -25,7 +25,8 @@ export default async function EditarPerfil() {
         <FormularioDoPerfil nome={eu.nome} usuario={eu.usuario} bio={eu.bio ?? ""} />
       </Card>
 
-      <Card className="space-y-3">
+      <Card className="space-y-2">
+        <h2 className="eyebrow text-ink-3">{t.editar.idioma}</h2>
         <EscolhaDeIdioma idioma={idioma} rotulo={t.editar.idioma} caminho="/app/perfil/editar" />
       </Card>
 

@@ -25,14 +25,13 @@ export const PRIVACIDADE: Documento = {
         "**Publicações:** a foto, o título, a legenda, a duração, os exercícios e as séries (repetições e carga) e a data.",
         "**Rede:** quem você segue e quem segue você, suas curtidas e seus comentários.",
         "**Pontos:** o extrato do que você ganhou e do que foi estornado.",
-        "**Apps conectados:** se você conectar o Hevy, a chave de acesso dele, guardada cifrada. Os treinos de lá só passam pelo Reps Club quando você abre a lista ou escolhe postar um.",
       ],
     },
     {
       titulo: "Quem vê cada coisa",
       paragrafos: [
         "**Qualquer pessoa com conta no Reps Club vê** o seu perfil (nome, @, bio, foto, quantos treinos, seguidores e seguindo), as suas publicações inteiras, as curtidas e os comentários. Quem não tem conta não vê nada disso.",
-        "**Só você vê** o seu e-mail, o seu saldo e o extrato de pontos, e a conexão com o Hevy.",
+        "**Só você vê** o seu e-mail, o seu saldo e o extrato de pontos.",
         "Conta privada e bloqueio de pessoas ainda não existem. Até existirem, poste só o que você aceita que a rede veja.",
         "Não vendemos dado nenhum e não mostramos anúncio.",
       ],
@@ -40,15 +39,14 @@ export const PRIVACIDADE: Documento = {
     {
       titulo: "Para que usamos",
       paragrafos: [
-        "Para fazer a rede funcionar: mostrar o que você posta, montar o seu feed com quem você segue, contar os pontos e trazer o treino do app que você conectou. A base legal é a execução do contrato que estes termos descrevem.",
+        "Para fazer a rede funcionar: mostrar o que você posta, montar o seu feed com quem você segue e contar os pontos. A base legal é a execução do contrato que estes termos descrevem.",
         "Não usamos seus dados para treinar inteligência artificial nem para perfil de publicidade.",
       ],
     },
     {
       titulo: "Quem nos ajuda a guardar",
       paragrafos: [
-        "O banco de dados e as fotos ficam no Supabase, em servidores em São Paulo. O site roda na Vercel, e os e-mails da conta (confirmação e recuperação de senha) saem pela Hostinger. Eles guardam e transportam os dados por nós, e não os usam para nada próprio.",
-        "Quando você conecta o Hevy, o Reps Club fala com o Hevy em seu nome, com a chave que você deu.",
+        "O banco de dados e as fotos ficam no Supabase, em servidores em São Paulo. O site roda na Vercel, e os e-mails da conta (confirmação e recuperação de senha) saem pela Hostinger. Eles guardam e transportam os dados por nós, e não os usam para nada próprio."
       ],
     },
     {
@@ -96,7 +94,7 @@ export const PRIVACIDADE: Documento = {
       titulo: "Mudanças nesta política",
       paragrafos: [
         "Se mudarmos o que guardamos, para quê, com quem compartilhamos ou por quanto tempo, avisamos no app e pedimos seu aceite de novo. A data da versão está no fim desta página.",
-        "**Mudou em 29 de novembro de 2026:** o Reps Club virou uma rede social de treino. O perfil e as publicações passam a ser visíveis para qualquer pessoa com conta, e entram os seguidores, os pontos e a conexão com o Hevy.",
+        "**Mudou em 29 de novembro de 2026:** o Reps Club virou uma rede social de treino. O perfil e as publicações passam a ser visíveis para qualquer pessoa com conta, e entram os seguidores e os pontos.",
       ],
     },
   ],

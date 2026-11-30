@@ -74,14 +74,14 @@ export const O_QUE_MUDOU_TRADUZIDO: Record<
   en: {
     versao: "2026-11-29",
     oQueMudou:
-      "Reps Club became a social network for training. Your profile (name, @, bio and photo) and what you post can now be seen by anyone with a Reps Club account, and followers, points and the Hevy connection come in. Points are not money: today they record your consistency. The terms and the policy explain each thing.",
+      "Reps Club became a social network for training. Your profile (name, @, bio and photo) and what you post can now be seen by anyone with a Reps Club account, and followers and points come in. Points are not money: today they record your consistency. The terms and the policy explain each thing.",
     oQueNaoMuda:
       "Your account, email and password stay the same. To join the network, confirm that you've read the new text.",
   },
   es: {
     versao: "2026-11-29",
     oQueMudou:
-      "Reps Club se convirtió en una red social de entrenamiento. Tu perfil (nombre, @, bio y foto) y lo que publiques pasan a ser vistos por cualquier persona con cuenta en Reps Club, y llegan los seguidores, los puntos y la conexión con Hevy. Los puntos no son dinero: hoy registran tu constancia. Los términos y la política explican cada cosa.",
+      "Reps Club se convirtió en una red social de entrenamiento. Tu perfil (nombre, @, bio y foto) y lo que publiques pasan a ser vistos por cualquier persona con cuenta en Reps Club, y llegan los seguidores y los puntos. Los puntos no son dinero: hoy registran tu constancia. Los términos y la política explican cada cosa.",
     oQueNaoMuda:
       "Tu cuenta, tu correo y tu contraseña siguen siendo los mismos. Para entrar a la red, confirma que leíste el texto nuevo.",
   },

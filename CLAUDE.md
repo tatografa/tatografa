@@ -255,6 +255,29 @@ Provar que funciona sem o Otávio ler código:
   pública sem tela). Ficam no relatório, de propósito: `usuario_disponivel` aberta ao
   visitante (o cadastro pergunta antes) e `publicar_treino` aberta ao logado (é a porta).
 
+- **[2026-11-29, decisão do Otávio]** **O Hevy saiu do ar antes de ligar.** "Não quero
+  que conecte com Hevy ainda": a tela de conectar, a importação em `/app/publicar` e o
+  selo "via Hevy" saíram; "Relógio e apps" virou uma lista de **em breve** (Hevy, Garmin,
+  Apple Watch, Android), e landing, termos e política dizem que a conexão ainda não
+  existe — a versão dos documentos **não subiu**, porque o que mudou foi tirar uma coleta
+  que nunca aconteceu. Ficaram, sem tela, `lib/domain/hevy.ts`, `lib/integracoes/cifra.ts`
+  e a tabela `integracoes`: voltam quando a integração voltar. Publicar grava sempre
+  `fonte = 'manual'`. `REPS_CHAVE_INTEGRACOES` não é mais necessária na Vercel.
+- **[2026-11-30]** **Revisão de usabilidade com o app de verdade**: servidor local contra
+  o `reps-club-dev`, duas contas de teste no celular (390px) — cadastro, `/bem-vindo`
+  com @ ocupado, portão, sugestão de quem seguir, seguir, publicar com foto e exercícios
+  (15 pontos), segunda do dia (0), curtir, comentar, apagar comentário alheio como dono
+  da publicação, apagar publicação (estorno), perfil, pontos, explorar, inglês, 404 e
+  links antigos. Para isso o host do Supabase entrou na lista do ambiente remoto, e o
+  Node precisa de `NODE_USE_ENV_PROXY=1` para as Server Actions passarem pelo proxy.
+  **O que faltava e entrou:** a lista de **seguidores e seguindo**
+  (`/app/u/<usuario>/seguidores` e `/seguindo`) — os números do perfil eram só números,
+  e "quem?" é justamente de onde se acha mais gente para seguir; o link se chama "1
+  seguidor", não "1" (o rótulo estava escondido do leitor de tela). Também: o feed vazio
+  ganhou "Encontrar pessoas", o erro do nome do treino some quando se digita, o campo do
+  exercício se chama "Exercício N" para o leitor de tela, e o idioma em Editar perfil
+  ganhou título. **Não é defeito:** os buracos brancos numa captura de página inteira da
+  landing são o surgir ao rolar (`lp-surge`); rolando, os blocos aparecem.
 
 - **[2026-08-23]** Um projeto Next.js serve as duas interfaces, com route groups
   `(marketing)`, `(auth)`, `(personal)`, `(aluno)`. Não são dois apps.

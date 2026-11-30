@@ -1,8 +1,13 @@
 import { z } from "zod";
 
+import { MAXIMO_DE_EXERCICIOS, MAXIMO_DE_SERIES } from "./publicacao";
+
 /**
  * O treino do Hevy, como a API dele devolve (v1, `api.hevyapp.com`), e a
  * conversão para o rascunho de uma publicação.
+ *
+ * **Sem tela desde 29/11** (decisão do Otávio: "não quero que conecte com o
+ * Hevy ainda"). Fica pronto, e testado, para quando a integração voltar.
  *
  * Módulo neutro, sem rede: o formato e a conversão se testam sem chave nenhuma,
  * e quem chama a API é `lib/integracoes/hevy.ts`. O esquema é **permissivo de
@@ -44,9 +49,6 @@ export type Rascunho = {
   exercicios: { nome: string; series: { repeticoes: number | null; cargaKg: number | null }[] }[];
 };
 
-/** Os mesmos tetos do banco (`publicar_treino`): mais que isso a função recusa. */
-export const MAXIMO_DE_EXERCICIOS = 30;
-export const MAXIMO_DE_SERIES = 20;
 
 /**
  * Do Hevy para o rascunho. **O aquecimento sai**: série de aquecimento não é o

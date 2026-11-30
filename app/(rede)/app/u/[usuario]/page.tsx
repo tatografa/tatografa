@@ -27,10 +27,15 @@ export default async function PerfilPublico({ params }: PageProps<"/app/u/[usuar
   const meu = perfil.id === eu.id;
   const publicacoes = await lerPublicacoes({ autores: [perfil.id] }, eu.id);
 
+  // Seguidores e seguindo abrem a lista de quem é; treinos já estão logo abaixo.
   const numeros = [
-    { n: perfil.treinos, rotulo: forma(perfil.treinos, t.perfil.treinos) },
-    { n: perfil.seguidores, rotulo: forma(perfil.seguidores, t.perfil.seguidores) },
-    { n: perfil.seguindo, rotulo: t.perfil.seguindoN },
+    { n: perfil.treinos, rotulo: forma(perfil.treinos, t.perfil.treinos), href: null },
+    {
+      n: perfil.seguidores,
+      rotulo: forma(perfil.seguidores, t.perfil.seguidores),
+      href: `/app/u/${perfil.usuario}/seguidores`,
+    },
+    { n: perfil.seguindo, rotulo: t.perfil.seguindoN, href: `/app/u/${perfil.usuario}/seguindo` },
   ];
 
   return (
@@ -42,17 +47,29 @@ export default async function PerfilPublico({ params }: PageProps<"/app/u/[usuar
             iniciais={iniciaisDe(perfil.nome)}
             className="size-20 bg-brand-soft text-[24px] font-extrabold text-brand"
           />
-          <dl className="grid flex-1 grid-cols-3 text-center">
-            {numeros.map(({ n, rotulo }) => (
-              <div key={rotulo}>
-                <dt className="sr-only">{rotulo}</dt>
-                <dd className="text-[19px] font-extrabold text-ink tabular-nums">{f.numero(n)}</dd>
-                <dd aria-hidden className="text-[12.5px] text-ink-3">
-                  {rotulo}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          {/* Lista e não <dl>: o número e o rótulo são lidos juntos ("1 seguidor"),
+              e é esse o nome do link — com o rótulo escondido, o link se chamaria "1". */}
+          <ul className="grid flex-1 grid-cols-3 text-center">
+            {numeros.map(({ n, rotulo, href }) => {
+              const conteudo = (
+                <>
+                  <span className="block text-[19px] font-extrabold text-ink tabular-nums">{f.numero(n)}</span>{" "}
+                  <span className="block text-[12.5px] text-ink-3">{rotulo}</span>
+                </>
+              );
+              return (
+                <li key={rotulo}>
+                  {href ? (
+                    <Link href={href} className="-my-1 block rounded-input py-1 transition hover:bg-canvas-sunken">
+                      {conteudo}
+                    </Link>
+                  ) : (
+                    conteudo
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </div>
 
         <h1 className="mt-3 text-[19px] font-extrabold tracking-[-0.01em] text-ink">{perfil.nome}</h1>

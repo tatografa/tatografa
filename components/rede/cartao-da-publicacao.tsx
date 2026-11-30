@@ -37,13 +37,10 @@ export function CartaoDaPublicacao({
   const exercicios = completo ? p.exercicios : p.exercicios.slice(0, EXERCICIOS_NO_CARTAO);
   const resto = p.exercicios.length - exercicios.length;
   const series = totalDeSeries(p.exercicios);
-  // A linha de baixo do título leva a origem: no cabeçalho, ao lado do nome e
-  // do horário, ela empurrava a hora para fora da tela num celular estreito.
   const meta = [
     p.duracaoMin ? f.duracao(p.duracaoMin) : null,
     p.exercicios.length ? plural(p.exercicios.length, t.publicacao.exercicios) : null,
     series ? plural(series, t.publicacao.series) : null,
-    p.fonte === "hevy" ? t.publicacao.viaHevy : null,
   ].filter(Boolean);
 
   return (

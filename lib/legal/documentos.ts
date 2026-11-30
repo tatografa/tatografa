@@ -28,7 +28,7 @@ export const VERSAO_DOS_DOCUMENTOS = "2026-11-29";
  * (29/11) não há mais dois papéis, e a frase é uma só.
  */
 export const O_QUE_MUDOU =
-  "O Reps Club virou uma rede social de treino. Seu perfil (nome, @, bio e foto) e o que você postar passam a ser vistos por qualquer pessoa com conta no Reps Club, e chegam os seguidores, os pontos e a conexão com o Hevy. Ponto não é dinheiro: hoje ele registra a sua constância. Os termos e a política explicam cada coisa.";
+  "O Reps Club virou uma rede social de treino. Seu perfil (nome, @, bio e foto) e o que você postar passam a ser vistos por qualquer pessoa com conta no Reps Club, e chegam os seguidores e os pontos. Ponto não é dinheiro: hoje ele registra a sua constância. Os termos e a política explicam cada coisa.";
 
 /** O que **não** muda — a frase que o portão mostra abaixo de `O_QUE_MUDOU`. */
 export const O_QUE_NAO_MUDA =

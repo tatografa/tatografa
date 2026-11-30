@@ -10,7 +10,7 @@ import type { Plural } from "@/lib/i18n/texto";
  * de quem abre o app na academia.
  *
  * O que não se traduz: o que a pessoa escreveu (título, legenda, comentário) e
- * o nome dos exercícios, que vem do catálogo ou do Hevy como veio.
+ * o nome dos exercícios, que vem do catálogo como veio.
  */
 export type TextosDaRede = {
   nav: {
@@ -48,6 +48,7 @@ export type TextosDaRede = {
     vazioApoio: string;
     sugestoes: string;
     publicarPrimeiro: string;
+    encontrarPessoas: string;
     fimDoFeed: string;
   };
   publicacao: {
@@ -67,7 +68,6 @@ export type TextosDaRede = {
     cancelar: string;
     exercicios: Plural;
     series: Plural;
-    viaHevy: string;
     rendeu: string;
     semFoto: string;
     voltar: string;
@@ -87,6 +87,7 @@ export type TextosDaRede = {
     duracao: string;
     duracaoAjuda: string;
     exercicios: string;
+    exercicio: string;
     exerciciosAjuda: string;
     exercicioPlaceholder: string;
     adicionarExercicio: string;
@@ -101,13 +102,10 @@ export type TextosDaRede = {
     publicando: string;
     previsao: string;
     previsaoSemFoto: string;
-    importarDoHevy: string;
-    importadoDoHevy: string;
     erros: {
       titulo: string;
       foto: string;
       envio: string;
-      jaImportado: string;
       generico: string;
     };
   };
@@ -132,6 +130,11 @@ export type TextosDaRede = {
     vazioMeu: string;
     vazioOutro: string;
     voce: string;
+    listaSeguidores: string;
+    listaSeguindo: string;
+    voltarAoPerfil: string;
+    semSeguidores: string;
+    semSeguindo: string;
   };
   editar: {
     titulo: string;
@@ -163,24 +166,11 @@ export type TextosDaRede = {
   integracoes: {
     titulo: string;
     apoio: string;
-    hevyNome: string;
     hevyApoio: string;
-    hevyComoObter: string;
-    hevyChave: string;
-    hevyConectar: string;
-    hevyConectando: string;
-    hevyConectado: string;
-    hevyDesconectar: string;
-    hevyUltimos: string;
-    hevyPostar: string;
-    hevyJaPostado: string;
-    hevyNenhum: string;
-    indisponivel: string;
     emBreve: string;
     garminApoio: string;
     appleApoio: string;
     androidApoio: string;
-    erros: { chave: string; rede: string; formato: string; vazia: string };
   };
   pontos: {
     titulo: string;
@@ -247,6 +237,7 @@ const pt: TextosDaRede = {
     vazioApoio: "Siga quem treina com você — os treinos dessas pessoas aparecem aqui.",
     sugestoes: "Quem está postando",
     publicarPrimeiro: "Postar meu primeiro treino",
+    encontrarPessoas: "Encontrar pessoas",
     fimDoFeed: "Isso é tudo por enquanto.",
   },
   publicacao: {
@@ -266,7 +257,6 @@ const pt: TextosDaRede = {
     cancelar: "Cancelar",
     exercicios: { um: "1 exercício", outros: "{n} exercícios" },
     series: { um: "1 série", outros: "{n} séries" },
-    viaHevy: "via Hevy",
     rendeu: "+{n} pontos",
     semFoto: "Treino sem foto",
     voltar: "Feed",
@@ -286,6 +276,7 @@ const pt: TextosDaRede = {
     duracao: "Duração (minutos)",
     duracaoAjuda: "Opcional.",
     exercicios: "Exercícios",
+    exercicio: "Exercício",
     exerciciosAjuda: "Listar o que você fez rende +5 pontos. Séries são opcionais.",
     exercicioPlaceholder: "Supino reto",
     adicionarExercicio: "Adicionar exercício",
@@ -300,13 +291,10 @@ const pt: TextosDaRede = {
     publicando: "Publicando…",
     previsao: "Se for sua primeira publicação com foto hoje, rende {n} pontos.",
     previsaoSemFoto: "Sem foto, a publicação não rende pontos.",
-    importarDoHevy: "Importar do Hevy",
-    importadoDoHevy: "Treino importado do Hevy. Falta a foto.",
     erros: {
       titulo: "Dê um nome ao treino.",
       foto: "Não conseguimos ler essa foto. Tente outra.",
       envio: "Não conseguimos enviar a foto. Tente de novo.",
-      jaImportado: "Esse treino do Hevy já foi postado.",
       generico: "Não conseguimos publicar agora. Tente de novo.",
     },
   },
@@ -331,6 +319,11 @@ const pt: TextosDaRede = {
     vazioMeu: "Você ainda não postou nenhum treino.",
     vazioOutro: "Nenhum treino postado ainda.",
     voce: "Você",
+    listaSeguidores: "Seguidores",
+    listaSeguindo: "Seguindo",
+    voltarAoPerfil: "← @{usuario}",
+    semSeguidores: "Ninguém segue @{usuario} ainda.",
+    semSeguindo: "@{usuario} ainda não segue ninguém.",
   },
   editar: {
     titulo: "Editar perfil",
@@ -361,30 +354,12 @@ const pt: TextosDaRede = {
   },
   integracoes: {
     titulo: "Relógio e apps",
-    apoio: "Traga o treino que você já registra em outro lugar, com exercícios e séries.",
-    hevyNome: "Hevy",
-    hevyApoio: "Importa os treinos do Hevy com exercícios, séries, repetições e carga.",
-    hevyComoObter: "A chave fica no Hevy, em Settings → Developer (precisa do Hevy Pro).",
-    hevyChave: "Chave da API do Hevy",
-    hevyConectar: "Conectar",
-    hevyConectando: "Conferindo…",
-    hevyConectado: "Conectado",
-    hevyDesconectar: "Desconectar",
-    hevyUltimos: "Seus últimos treinos no Hevy",
-    hevyPostar: "Postar este",
-    hevyJaPostado: "Já postado",
-    hevyNenhum: "Nenhum treino no Hevy ainda.",
-    indisponivel: "A integração ainda não está ligada neste ambiente.",
+    apoio: "Em breve você vai poder trazer o treino que já registra em outro lugar, com exercícios e séries. Por enquanto, poste digitando os exercícios.",
+    hevyApoio: "Traga do Hevy o treino com exercícios, séries, repetições e carga.",
     emBreve: "Em breve",
     garminApoio: "Treinos de força do seu relógio Garmin.",
     appleApoio: "Apple Watch e Apple Saúde, pelo app para iPhone.",
     androidApoio: "Galaxy Watch, Pixel Watch e Health Connect, pelo app para Android.",
-    erros: {
-      chave: "O Hevy recusou essa chave. Confira e cole de novo.",
-      rede: "Não conseguimos falar com o Hevy agora. Tente de novo.",
-      formato: "O Hevy respondeu num formato que não reconhecemos.",
-      vazia: "Cole a chave da API.",
-    },
   },
   pontos: {
     titulo: "Pontos",
@@ -451,6 +426,7 @@ const en: TextosDaRede = {
     vazioApoio: "Follow the people you train with — their workouts show up here.",
     sugestoes: "Who's posting",
     publicarPrimeiro: "Post my first workout",
+    encontrarPessoas: "Find people",
     fimDoFeed: "That's all for now.",
   },
   publicacao: {
@@ -470,7 +446,6 @@ const en: TextosDaRede = {
     cancelar: "Cancel",
     exercicios: { um: "1 exercise", outros: "{n} exercises" },
     series: { um: "1 set", outros: "{n} sets" },
-    viaHevy: "via Hevy",
     rendeu: "+{n} points",
     semFoto: "Workout without a photo",
     voltar: "Feed",
@@ -490,6 +465,7 @@ const en: TextosDaRede = {
     duracao: "Duration (minutes)",
     duracaoAjuda: "Optional.",
     exercicios: "Exercises",
+    exercicio: "Exercise",
     exerciciosAjuda: "Listing what you did earns +5 points. Sets are optional.",
     exercicioPlaceholder: "Bench press",
     adicionarExercicio: "Add exercise",
@@ -504,13 +480,10 @@ const en: TextosDaRede = {
     publicando: "Posting…",
     previsao: "If it's your first post with a photo today, it earns {n} points.",
     previsaoSemFoto: "Without a photo, the post earns no points.",
-    importarDoHevy: "Import from Hevy",
-    importadoDoHevy: "Workout imported from Hevy. Add your photo.",
     erros: {
       titulo: "Give the workout a name.",
       foto: "We couldn't read this photo. Try another one.",
       envio: "We couldn't upload the photo. Try again.",
-      jaImportado: "This Hevy workout has already been posted.",
       generico: "We couldn't post right now. Try again.",
     },
   },
@@ -535,6 +508,11 @@ const en: TextosDaRede = {
     vazioMeu: "You haven't posted a workout yet.",
     vazioOutro: "No workouts posted yet.",
     voce: "You",
+    listaSeguidores: "Followers",
+    listaSeguindo: "Following",
+    voltarAoPerfil: "← @{usuario}",
+    semSeguidores: "No one follows @{usuario} yet.",
+    semSeguindo: "@{usuario} isn't following anyone yet.",
   },
   editar: {
     titulo: "Edit profile",
@@ -565,30 +543,12 @@ const en: TextosDaRede = {
   },
   integracoes: {
     titulo: "Watch and apps",
-    apoio: "Bring in the workout you already log somewhere else, with exercises and sets.",
-    hevyNome: "Hevy",
-    hevyApoio: "Imports your Hevy workouts with exercises, sets, reps and weight.",
-    hevyComoObter: "The key is in Hevy, under Settings → Developer (requires Hevy Pro).",
-    hevyChave: "Hevy API key",
-    hevyConectar: "Connect",
-    hevyConectando: "Checking…",
-    hevyConectado: "Connected",
-    hevyDesconectar: "Disconnect",
-    hevyUltimos: "Your latest Hevy workouts",
-    hevyPostar: "Post this one",
-    hevyJaPostado: "Already posted",
-    hevyNenhum: "No Hevy workouts yet.",
-    indisponivel: "This integration isn't turned on in this environment yet.",
+    apoio: "Soon you'll be able to bring in the workout you already log somewhere else, with exercises and sets. For now, post by typing the exercises.",
+    hevyApoio: "Bring your Hevy workout in with exercises, sets, reps and weight.",
     emBreve: "Coming soon",
     garminApoio: "Strength workouts from your Garmin watch.",
     appleApoio: "Apple Watch and Apple Health, through the iPhone app.",
     androidApoio: "Galaxy Watch, Pixel Watch and Health Connect, through the Android app.",
-    erros: {
-      chave: "Hevy rejected this key. Check it and paste it again.",
-      rede: "We couldn't reach Hevy right now. Try again.",
-      formato: "Hevy answered in a format we don't recognize.",
-      vazia: "Paste the API key.",
-    },
   },
   pontos: {
     titulo: "Points",
@@ -655,6 +615,7 @@ const es: TextosDaRede = {
     vazioApoio: "Sigue a quien entrena contigo: sus entrenamientos aparecen aquí.",
     sugestoes: "Quién está publicando",
     publicarPrimeiro: "Publicar mi primer entrenamiento",
+    encontrarPessoas: "Encontrar personas",
     fimDoFeed: "Eso es todo por ahora.",
   },
   publicacao: {
@@ -674,7 +635,6 @@ const es: TextosDaRede = {
     cancelar: "Cancelar",
     exercicios: { um: "1 ejercicio", outros: "{n} ejercicios" },
     series: { um: "1 serie", outros: "{n} series" },
-    viaHevy: "vía Hevy",
     rendeu: "+{n} puntos",
     semFoto: "Entrenamiento sin foto",
     voltar: "Feed",
@@ -694,6 +654,7 @@ const es: TextosDaRede = {
     duracao: "Duración (minutos)",
     duracaoAjuda: "Opcional.",
     exercicios: "Ejercicios",
+    exercicio: "Ejercicio",
     exerciciosAjuda: "Listar lo que hiciste suma +5 puntos. Las series son opcionales.",
     exercicioPlaceholder: "Press de banca",
     adicionarExercicio: "Agregar ejercicio",
@@ -708,13 +669,10 @@ const es: TextosDaRede = {
     publicando: "Publicando…",
     previsao: "Si es tu primera publicación con foto de hoy, suma {n} puntos.",
     previsaoSemFoto: "Sin foto, la publicación no suma puntos.",
-    importarDoHevy: "Importar de Hevy",
-    importadoDoHevy: "Entrenamiento importado de Hevy. Falta la foto.",
     erros: {
       titulo: "Ponle un nombre al entrenamiento.",
       foto: "No pudimos leer esta foto. Prueba con otra.",
       envio: "No pudimos subir la foto. Inténtalo de nuevo.",
-      jaImportado: "Ese entrenamiento de Hevy ya se publicó.",
       generico: "No pudimos publicar ahora. Inténtalo de nuevo.",
     },
   },
@@ -739,6 +697,11 @@ const es: TextosDaRede = {
     vazioMeu: "Todavía no publicaste ningún entrenamiento.",
     vazioOutro: "Todavía no hay entrenamientos publicados.",
     voce: "Tú",
+    listaSeguidores: "Seguidores",
+    listaSeguindo: "Siguiendo",
+    voltarAoPerfil: "← @{usuario}",
+    semSeguidores: "Nadie sigue a @{usuario} todavía.",
+    semSeguindo: "@{usuario} todavía no sigue a nadie.",
   },
   editar: {
     titulo: "Editar perfil",
@@ -769,30 +732,12 @@ const es: TextosDaRede = {
   },
   integracoes: {
     titulo: "Reloj y apps",
-    apoio: "Trae el entrenamiento que ya registras en otro lado, con ejercicios y series.",
-    hevyNome: "Hevy",
-    hevyApoio: "Importa tus entrenamientos de Hevy con ejercicios, series, repeticiones y peso.",
-    hevyComoObter: "La clave está en Hevy, en Settings → Developer (requiere Hevy Pro).",
-    hevyChave: "Clave de la API de Hevy",
-    hevyConectar: "Conectar",
-    hevyConectando: "Verificando…",
-    hevyConectado: "Conectado",
-    hevyDesconectar: "Desconectar",
-    hevyUltimos: "Tus últimos entrenamientos en Hevy",
-    hevyPostar: "Publicar este",
-    hevyJaPostado: "Ya publicado",
-    hevyNenhum: "Todavía no hay entrenamientos en Hevy.",
-    indisponivel: "La integración todavía no está activada en este entorno.",
+    apoio: "Pronto podrás traer el entrenamiento que ya registras en otro lado, con ejercicios y series. Por ahora, publica escribiendo los ejercicios.",
+    hevyApoio: "Trae de Hevy el entrenamiento con ejercicios, series, repeticiones y peso.",
     emBreve: "Próximamente",
     garminApoio: "Entrenamientos de fuerza de tu reloj Garmin.",
     appleApoio: "Apple Watch y Apple Salud, con la app para iPhone.",
     androidApoio: "Galaxy Watch, Pixel Watch y Health Connect, con la app para Android.",
-    erros: {
-      chave: "Hevy rechazó esta clave. Revísala y pégala de nuevo.",
-      rede: "No pudimos hablar con Hevy ahora. Inténtalo de nuevo.",
-      formato: "Hevy respondió en un formato que no reconocemos.",
-      vazia: "Pega la clave de la API.",
-    },
   },
   pontos: {
     titulo: "Puntos",

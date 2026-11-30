@@ -165,6 +165,31 @@ export async function buscarPessoas(termo: string): Promise<Pessoa[]> {
   return ids.map((id) => mapa.get(id)).filter((p): p is Pessoa => Boolean(p));
 }
 
+/**
+ * Quem segue alguém, ou quem esse alguém segue — mais recentes primeiro. Duas
+ * idas: as ligações e as pessoas (com a foto assinada), para 1 ou 200 linhas.
+ * O teto existe porque o corte de página do PostgREST é silencioso: melhor uma
+ * lista que para em 200 do que uma que para em 1000 sem dizer.
+ */
+export async function lerConexoes(
+  perfilId: string,
+  lista: "seguidores" | "seguindo",
+): Promise<Pessoa[]> {
+  const supabase = await createClient();
+  const [minha, outra] =
+    lista === "seguidores" ? (["seguido_id", "seguidor_id"] as const) : (["seguidor_id", "seguido_id"] as const);
+  const { data, error } = await supabase
+    .from("seguidores")
+    .select("seguidor_id, seguido_id")
+    .eq(minha, perfilId)
+    .order("created_at", { ascending: false })
+    .limit(200);
+  if (error) throw error;
+  const ids = (data ?? []).map((l) => l[outra]);
+  const mapa = await pessoas(ids);
+  return ids.map((id) => mapa.get(id)).filter((p): p is Pessoa => Boolean(p));
+}
+
 export type PerfilPublico = Pessoa & {
   bio: string | null;
   treinos: number;

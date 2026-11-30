@@ -53,8 +53,8 @@ export const TERMOS_ES: Documento = {
     {
       titulo: "Apps y relojes conectados",
       paragrafos: [
-        "Puedes conectar otra app de entrenamiento (hoy, Hevy) para traer un entrenamiento listo. La conexión es decisión tuya, se deshace cuando quieras, y el uso de esa app sigue sus propios términos.",
-        "Nada se publica solo: el entrenamiento importado solo aparece en la red cuando eliges publicarlo.",
+        "La conexión con otras apps de entrenamiento y con relojes todavía no está disponible. Cuando lo esté, será decisión tuya, se deshará cuando quieras, y el uso de esa app seguirá sus propios términos.",
+        "Y nada se publicará solo: un entrenamiento traído de otra app solo aparecerá en la red cuando elijas publicarlo.",
       ],
     },
     {
@@ -111,14 +111,13 @@ export const PRIVACIDADE_ES: Documento = {
         "**Publicaciones:** la foto, el título, la descripción, la duración, los ejercicios y las series (repeticiones y peso) y la fecha.",
         "**Red:** a quién sigues y quién te sigue, tus me gusta y tus comentarios.",
         "**Puntos:** el historial de lo que ganaste y de lo que se revirtió.",
-        "**Apps conectadas:** si conectas Hevy, su clave de acceso, guardada cifrada. Los entrenamientos de allí solo pasan por Reps Club cuando abres la lista o eliges publicar uno.",
       ],
     },
     {
       titulo: "Quién ve cada cosa",
       paragrafos: [
         "**Cualquier persona con cuenta en Reps Club ve** tu perfil (nombre, @, bio, foto, cuántos entrenamientos, seguidores y seguidos), tus publicaciones completas, los me gusta y los comentarios. Quien no tiene cuenta no ve nada de eso.",
-        "**Solo tú ves** tu correo, tu saldo e historial de puntos, y la conexión con Hevy.",
+        "**Solo tú ves** tu correo y tu saldo e historial de puntos.",
         "La cuenta privada y el bloqueo de personas todavía no existen. Hasta que existan, publica solo lo que aceptas que la red vea.",
         "No vendemos ningún dato ni mostramos anuncios.",
       ],
@@ -126,15 +125,14 @@ export const PRIVACIDADE_ES: Documento = {
     {
       titulo: "Para qué lo usamos",
       paragrafos: [
-        "Para que la red funcione: mostrar lo que publicas, armar tu feed con quien sigues, contar los puntos y traer el entrenamiento de la app que conectaste. La base legal es la ejecución del contrato que describen estos términos.",
+        "Para que la red funcione: mostrar lo que publicas, armar tu feed con quien sigues y contar los puntos. La base legal es la ejecución del contrato que describen estos términos.",
         "No usamos tus datos para entrenar inteligencia artificial ni para perfiles de publicidad.",
       ],
     },
     {
       titulo: "Quién nos ayuda a guardarlo",
       paragrafos: [
-        "La base de datos y las fotos están en Supabase, en servidores en São Paulo. El sitio funciona en Vercel, y los correos de la cuenta (confirmación y recuperación de contraseña) salen por Hostinger. Ellos guardan y transportan los datos por nosotros, y no los usan para nada propio.",
-        "Cuando conectas Hevy, Reps Club habla con Hevy en tu nombre, con la clave que diste.",
+        "La base de datos y las fotos están en Supabase, en servidores en São Paulo. El sitio funciona en Vercel, y los correos de la cuenta (confirmación y recuperación de contraseña) salen por Hostinger. Ellos guardan y transportan los datos por nosotros, y no los usan para nada propio."
       ],
     },
     {
@@ -182,7 +180,7 @@ export const PRIVACIDADE_ES: Documento = {
       titulo: "Cambios en esta política",
       paragrafos: [
         "Si cambiamos lo que guardamos, para qué, con quién lo compartimos o por cuánto tiempo, avisamos en la app y te pedimos que aceptes de nuevo. La fecha de la versión está al final de esta página.",
-        "**Cambió el 29 de noviembre de 2026:** Reps Club se convirtió en una red social de entrenamiento. El perfil y las publicaciones pasan a ser visibles para cualquier persona con cuenta, y se suman los seguidores, los puntos y la conexión con Hevy.",
+        "**Cambió el 29 de noviembre de 2026:** Reps Club se convirtió en una red social de entrenamiento. El perfil y las publicaciones pasan a ser visibles para cualquier persona con cuenta, y se suman los seguidores y los puntos.",
       ],
     },
   ],

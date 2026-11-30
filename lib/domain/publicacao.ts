@@ -4,6 +4,10 @@
  */
 export type Serie = { repeticoes: number | null; cargaKg: number | null };
 
+/** Os mesmos tetos do banco (`publicar_treino`): mais que isso a função recusa. */
+export const MAXIMO_DE_EXERCICIOS = 30;
+export const MAXIMO_DE_SERIES = 20;
+
 /**
  * "4 séries · 80 kg × 8": a série **mais pesada** e as repetições dela — o
  * par precisa ter acontecido, então não é média nem máximo de cada coluna

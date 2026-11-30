@@ -5,8 +5,8 @@ import type { Idioma } from "@/lib/domain/idioma";
  * página (servidor) e o aviso de cookies (cliente) leem daqui.
  *
  * **O que ela promete é o que existe hoje**, e o que ainda não existe vem dito
- * como "em breve": a loja de pontos, o cartão Reps, o Garmin e os relógios do
- * app nativo. Anunciar como pronto o que não está é a mesma mentira das
+ * como "em breve": a loja de pontos, o cartão Reps e a conexão com relógios e
+ * apps de treino (o Hevy saiu do ar em 29/11, a pedido do Otávio). Anunciar como pronto o que não está é a mesma mentira das
  * capturas do protótipo (01/10).
  */
 export type TextosDaLanding = {
@@ -17,7 +17,7 @@ export type TextosDaLanding = {
   heroi: { selo: string; titulo: string; apoio: string; demonstracao: string };
   comoFunciona: { selo: string; titulo: string; passos: { titulo: string; texto: string }[] };
   pontos: { selo: string; titulo: string; texto: string; regras: string[] };
-  integracoes: { selo: string; titulo: string; texto: string; agora: string; emBreve: string };
+  integracoes: { selo: string; titulo: string; texto: string; emBreve: string };
   futuro: { selo: string; titulo: string; texto: string };
   fechamento: { titulo: string; texto: string };
   rodape: { termos: string; privacidade: string; cookies: string };
@@ -48,7 +48,7 @@ const pt: TextosDaLanding = {
     selo: "Como funciona",
     titulo: "Seu treino merece plateia.",
     passos: [
-      { titulo: "Poste o treino", texto: "A foto da academia, o nome do treino e os exercícios — com as séries, se quiser. Ou importe do Hevy." },
+      { titulo: "Poste o treino", texto: "A foto da academia, o nome do treino e os exercícios — com as séries, se quiser." },
       { titulo: "Siga a sua turma", texto: "Quem treina com você aparece no seu feed. Curta, comente, cobre quem sumiu." },
       { titulo: "Junte pontos", texto: "Cada dia treinado e postado com foto vale pontos. A constância vira saldo." },
     ],
@@ -64,11 +64,10 @@ const pt: TextosDaLanding = {
     ],
   },
   integracoes: {
-    selo: "Relógio e apps",
+    selo: "Em breve · relógio e apps",
     titulo: "Traga o treino que você já registra.",
-    texto: "Conecte o app onde você anota o treino e poste com exercícios, séries e carga já preenchidos.",
-    agora: "Hevy · já funciona",
-    emBreve: "Garmin, Apple Watch e Android · em breve",
+    texto: "Em breve você conecta o relógio ou o app onde anota o treino e posta com exercícios, séries e carga já preenchidos.",
+    emBreve: "Hevy, Garmin, Apple Watch e Android",
   },
   futuro: {
     selo: "Em breve",
@@ -117,7 +116,7 @@ const en: TextosDaLanding = {
     selo: "How it works",
     titulo: "Your workout deserves an audience.",
     passos: [
-      { titulo: "Post the workout", texto: "Your gym photo, the workout name and the exercises — with sets, if you like. Or import it from Hevy." },
+      { titulo: "Post the workout", texto: "Your gym photo, the workout name and the exercises — with sets, if you like." },
       { titulo: "Follow your crew", texto: "The people you train with show up in your feed. Like, comment, nudge whoever went missing." },
       { titulo: "Earn points", texto: "Every day you train and post with a photo earns points. Consistency becomes a balance." },
     ],
@@ -133,11 +132,10 @@ const en: TextosDaLanding = {
     ],
   },
   integracoes: {
-    selo: "Watch and apps",
+    selo: "Coming soon · watch and apps",
     titulo: "Bring in the workout you already log.",
-    texto: "Connect the app where you log your training and post with exercises, sets and weights already filled in.",
-    agora: "Hevy · works today",
-    emBreve: "Garmin, Apple Watch and Android · coming soon",
+    texto: "Soon you'll connect the watch or app where you log your training and post with exercises, sets and weights already filled in.",
+    emBreve: "Hevy, Garmin, Apple Watch and Android",
   },
   futuro: {
     selo: "Coming soon",
@@ -186,7 +184,7 @@ const es: TextosDaLanding = {
     selo: "Cómo funciona",
     titulo: "Tu entrenamiento merece público.",
     passos: [
-      { titulo: "Publica el entrenamiento", texto: "La foto del gimnasio, el nombre del entrenamiento y los ejercicios — con las series, si quieres. O impórtalo de Hevy." },
+      { titulo: "Publica el entrenamiento", texto: "La foto del gimnasio, el nombre del entrenamiento y los ejercicios — con las series, si quieres." },
       { titulo: "Sigue a tu grupo", texto: "Quien entrena contigo aparece en tu feed. Da me gusta, comenta, reclama a quien desapareció." },
       { titulo: "Junta puntos", texto: "Cada día entrenado y publicado con foto suma puntos. La constancia se vuelve saldo." },
     ],
@@ -202,11 +200,10 @@ const es: TextosDaLanding = {
     ],
   },
   integracoes: {
-    selo: "Reloj y apps",
+    selo: "Próximamente · reloj y apps",
     titulo: "Trae el entrenamiento que ya registras.",
-    texto: "Conecta la app donde anotas tu entrenamiento y publica con ejercicios, series y peso ya completos.",
-    agora: "Hevy · ya funciona",
-    emBreve: "Garmin, Apple Watch y Android · próximamente",
+    texto: "Pronto conectarás el reloj o la app donde anotas tu entrenamiento y publicarás con ejercicios, series y peso ya completos.",
+    emBreve: "Hevy, Garmin, Apple Watch y Android",
   },
   futuro: {
     selo: "Próximamente",

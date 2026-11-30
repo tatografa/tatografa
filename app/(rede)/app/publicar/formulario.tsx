@@ -5,7 +5,7 @@ import { useActionState, useEffect, useId, useRef, useState, useTransition } fro
 
 import { useRede } from "@/components/rede/provedor";
 import { Button, Input, Textarea } from "@/components/ui";
-import { MAXIMO_DE_EXERCICIOS, MAXIMO_DE_SERIES, type Rascunho } from "@/lib/domain/hevy";
+import { MAXIMO_DE_EXERCICIOS, MAXIMO_DE_SERIES } from "@/lib/domain/publicacao";
 import { pontosPrevistos } from "@/lib/domain/pontos";
 import { prepararFoto } from "@/lib/imagem";
 import { preencher } from "@/lib/i18n/texto";
@@ -27,18 +27,6 @@ function numero(texto: string, inteiro: boolean): number | null {
 
 let proximaChave = 1;
 
-function doRascunho(r: Rascunho | null): ExercicioEditavel[] {
-  if (!r) return [];
-  return r.exercicios.map((e) => ({
-    chave: proximaChave++,
-    nome: e.nome,
-    series: e.series.map((s) => ({
-      repeticoes: s.repeticoes != null ? String(s.repeticoes) : "",
-      cargaKg: s.cargaKg != null ? String(s.cargaKg) : "",
-    })),
-  }));
-}
-
 /**
  * O formulário de postar treino.
  *
@@ -50,15 +38,7 @@ function doRascunho(r: Rascunho | null): ExercicioEditavel[] {
  * Os exercícios são estado da tela e vão como JSON num campo só: a lista muda
  * de tamanho, e campos com índice no nome são onde a ordem se perde.
  */
-export function FormularioDePublicar({
-  rascunho,
-  aviso,
-  sugestoes,
-}: {
-  rascunho: Rascunho | null;
-  aviso: string | null;
-  sugestoes: string[];
-}) {
+export function FormularioDePublicar({ sugestoes }: { sugestoes: string[] }) {
   const { t } = useRede();
   const p = t.publicar;
   const [estado, acao, publicando] = useActionState(publicar, INICIAL);
@@ -67,8 +47,11 @@ export function FormularioDePublicar({
   const [foto, setFoto] = useState<File | null>(null);
   const [previa, setPrevia] = useState<string | null>(null);
   const [erroDaFoto, setErroDaFoto] = useState(false);
-  const [exercicios, setExercicios] = useState<ExercicioEditavel[]>(() => doRascunho(rascunho));
+  const [exercicios, setExercicios] = useState<ExercicioEditavel[]>([]);
   const seletor = useRef<HTMLInputElement>(null);
+  // O erro do nome some quando a pessoa volta a digitar: aviso que fica na tela
+  // depois de corrigido faz parecer que a correção não valeu.
+  const [tituloMexido, setTituloMexido] = useState(false);
   const idDaLista = useId();
 
   useEffect(() => () => {
@@ -96,6 +79,7 @@ export function FormularioDePublicar({
 
   function enviar(evento: React.FormEvent<HTMLFormElement>) {
     evento.preventDefault();
+    setTituloMexido(false);
     const dados = new FormData(evento.currentTarget);
     if (foto) dados.set("foto", foto);
     dados.set(
@@ -114,20 +98,6 @@ export function FormularioDePublicar({
 
   return (
     <form onSubmit={enviar} noValidate className="space-y-5">
-      {aviso ? (
-        <p role="status" className="rounded-card bg-brand-tint px-4 py-3 text-[13.5px] font-semibold text-ink-2">
-          {aviso}
-        </p>
-      ) : null}
-
-      {rascunho ? (
-        <>
-          <input type="hidden" name="fonte" value={rascunho.fonte} />
-          <input type="hidden" name="externo_id" value={rascunho.externoId ?? ""} />
-          <input type="hidden" name="iniciado_em" value={rascunho.iniciadoEm ?? ""} />
-        </>
-      ) : null}
-
       <section aria-labelledby="titulo-foto">
         <h2 id="titulo-foto" className="eyebrow mb-1.5 text-ink-3">
           {p.foto}
@@ -171,10 +141,10 @@ export function FormularioDePublicar({
         name="titulo"
         label={p.nomeDoTreino}
         placeholder={p.nomePlaceholder}
-        defaultValue={rascunho?.titulo ?? ""}
-        maxLength={60}
+                maxLength={60}
         required
-        error={estado.erroDoTitulo}
+        onChange={() => setTituloMexido(true)}
+        error={tituloMexido ? undefined : estado.erroDoTitulo}
       />
 
       <Input
@@ -185,7 +155,6 @@ export function FormularioDePublicar({
         inputMode="numeric"
         min={1}
         max={600}
-        defaultValue={rascunho?.duracaoMin ?? ""}
       />
 
       <section aria-labelledby="titulo-exercicios" className="space-y-3">
@@ -205,7 +174,7 @@ export function FormularioDePublicar({
         {exercicios.map((ex, i) => (
           <fieldset key={ex.chave} className="rounded-card border border-border-soft bg-surface p-3">
             <legend className="sr-only">
-              {p.exercicios} {i + 1}
+              {p.exercicio} {i + 1}
             </legend>
             <div className="flex items-center gap-2">
               <input
@@ -214,7 +183,7 @@ export function FormularioDePublicar({
                 list={idDaLista}
                 maxLength={80}
                 placeholder={p.exercicioPlaceholder}
-                aria-label={`${p.exercicios} ${i + 1}`}
+                aria-label={`${p.exercicio} ${i + 1}`}
                 className="h-11 min-w-0 flex-1 rounded-input border-[1.5px] border-border bg-surface px-3 text-[14.5px] font-semibold text-ink placeholder:font-normal placeholder:text-ink-4 focus:border-ink focus:outline-none"
               />
               <button

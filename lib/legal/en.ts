@@ -54,8 +54,8 @@ export const TERMOS_EN: Documento = {
     {
       titulo: "Connected apps and watches",
       paragrafos: [
-        "You can connect another workout app (today, Hevy) to bring in a ready-made workout. Connecting is your choice, can be undone whenever you want, and your use of that app follows its own terms.",
-        "Nothing is posted on its own: an imported workout only shows up on the network when you choose to post it.",
+        "Connecting other workout apps and watches isn't available yet. When it is, connecting will be your choice, can be undone whenever you want, and your use of that app will follow its own terms.",
+        "And nothing will be posted on its own: a workout brought in from another app will only show up on the network when you choose to post it.",
       ],
     },
     {
@@ -112,14 +112,13 @@ export const PRIVACIDADE_EN: Documento = {
         "**Posts:** the photo, title, caption, duration, exercises and sets (reps and weight) and the date.",
         "**Network:** who you follow and who follows you, your likes and your comments.",
         "**Points:** the history of what you earned and what was reversed.",
-        "**Connected apps:** if you connect Hevy, its access key, stored encrypted. Workouts from there only go through Reps Club when you open the list or choose to post one.",
       ],
     },
     {
       titulo: "Who sees each thing",
       paragrafos: [
         "**Anyone with a Reps Club account sees** your profile (name, @, bio, photo, how many workouts, followers and following), your posts in full, likes and comments. People without an account see none of it.",
-        "**Only you see** your email, your points balance and history, and your Hevy connection.",
+        "**Only you see** your email and your points balance and history.",
         "Private accounts and blocking don't exist yet. Until they do, only post what you're fine with the network seeing.",
         "We sell no data and show no ads.",
       ],
@@ -127,15 +126,14 @@ export const PRIVACIDADE_EN: Documento = {
     {
       titulo: "What we use it for",
       paragrafos: [
-        "To make the network work: show what you post, build your feed from the people you follow, count points and bring in workouts from the app you connected. The legal basis is the performance of the contract these terms describe.",
+        "To make the network work: show what you post, build your feed from the people you follow, and count points. The legal basis is the performance of the contract these terms describe.",
         "We don't use your data to train artificial intelligence or for advertising profiles.",
       ],
     },
     {
       titulo: "Who helps us store it",
       paragrafos: [
-        "The database and the photos live on Supabase, on servers in São Paulo. The site runs on Vercel, and account emails (confirmation and password recovery) go out through Hostinger. They store and carry the data for us, and don't use it for anything of their own.",
-        "When you connect Hevy, Reps Club talks to Hevy on your behalf, with the key you gave.",
+        "The database and the photos live on Supabase, on servers in São Paulo. The site runs on Vercel, and account emails (confirmation and password recovery) go out through Hostinger. They store and carry the data for us, and don't use it for anything of their own."
       ],
     },
     {
@@ -183,7 +181,7 @@ export const PRIVACIDADE_EN: Documento = {
       titulo: "Changes to this policy",
       paragrafos: [
         "If we change what we keep, what for, who we share it with or for how long, we let you know in the app and ask for your acceptance again. The version date is at the bottom of this page.",
-        "**Changed on November 29, 2026:** Reps Club became a social network for training. Profiles and posts are now visible to anyone with an account, and followers, points and the Hevy connection come in.",
+        "**Changed on November 29, 2026:** Reps Club became a social network for training. Profiles and posts are now visible to anyone with an account, and followers and points come in.",
       ],
     },
   ],
