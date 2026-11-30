@@ -1,11 +1,18 @@
 {
-  "version": 1,
+  "version": 2,
   "skills": {
     "career-transitions": {
       "source": "refoundai/lenny-skills",
       "sourceType": "github",
       "skillPath": "skills/career-transitions/SKILL.md",
-      "computedHash": "b6c9db12a31127b619916888679886f5db3bb7997863425d4dbe470b66520b91"
+      "computedHash": "464297d075deb57471e825d6d2cc577b0cc62f5f3a467ad88bf96d967b1e7b6c"
+    },
+    "design-mobile-apps": {
+      "source": "designed-by-ai/skills",
+      "commit": "03c20aec6dcedb5fabfb03dc37982eb52ef19ed6",
+      "sourceType": "github",
+      "skillPath": "skills/design-mobile-apps/SKILL.md",
+      "computedHash": "eec6dae3f26f8f154fe190a53387f0b2eab39aa120932d5c33af7f3284f04b10"
     }
   }
 }
