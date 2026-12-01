@@ -132,6 +132,18 @@ const THUMBS: (ThumbProps & { id: string })[] = [
     logoSrc: "assets/bitcoin-logo.svg",
     figure: "satoshi",
   },
+  // S&P 500: fundo = quadro da cena gerada no Higgsfield (sem logos de empresas)
+  {
+    id: "ThumbSP500",
+    part: 1,
+    tag: "TOP 10",
+    headline: ["THE BIGGEST", "COMPANIES IN", "THE S&P 500"],
+    bigNumber: "~40%",
+    numberLabel: "OF THE WHOLE INDEX",
+    accent: BITCOIN_ORANGE,
+    photo: "assets/sp500-towers.jpg",
+    noLogo: true,
+  },
 ];
 
 /**

@@ -5,6 +5,8 @@ import { NvidiaLogo } from "./visuals/NvidiaLogo";
 export type ThumbProps = {
   /** número da parte (selo) */
   part: number;
+  /** texto do selo no lugar de "PART N" (ex.: "TOP 10") */
+  tag?: string;
   /** manchete em linhas curtas */
   headline: string[];
   /** número de impacto (ex.: "$130B") */
@@ -21,6 +23,8 @@ export type ThumbProps = {
   logoSrc?: string;
   /** sem foto: "avatar" = avatar do canal; "satoshi" = silhueta encapuzada anônima */
   figure?: "avatar" | "satoshi";
+  /** esconde o logo (temas sem marca, ex.: S&P 500) */
+  noLogo?: boolean;
 };
 
 const GENESIS_HASH = "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f";
@@ -92,6 +96,8 @@ export const Thumbnail: React.FC<ThumbProps> = ({
   photoCredit,
   logoSrc,
   figure = "avatar",
+  noLogo = false,
+  tag,
 }) => {
   const { width, height } = useVideoConfig();
   const wide = width > height;
@@ -237,7 +243,7 @@ export const Thumbnail: React.FC<ThumbProps> = ({
           boxShadow: `0 14px 44px ${accent}88`,
         }}
       >
-        PART {part}
+        {tag ?? `PART ${part}`}
       </div>
 
       {/* manchete + número */}
@@ -292,7 +298,7 @@ export const Thumbnail: React.FC<ThumbProps> = ({
           justifyContent: logoLeft === undefined ? "center" : "flex-start",
         }}
       >
-        <NvidiaLogo width={logoW} color={accent} src={logoSrc ? staticFile(logoSrc) : undefined} />
+        {!noLogo && <NvidiaLogo width={logoW} color={accent} src={logoSrc ? staticFile(logoSrc) : undefined} />}
       </div>
 
       {/* crédito da foto (obrigatório em licenças CC) */}
