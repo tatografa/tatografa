@@ -28,3 +28,8 @@ Arquivos de trabalho: `out/buffett/` (não versionado).
 - **Moedas com símbolo do Bitcoin na cena 1:** vieram da imagem de referência. Nas outras cenas pedi moedas lisas (Buffett era crítico do Bitcoin).
 - **Narrações 1 e 6 refeitas** (cortadas no fim da janela de 9s).
 - **Licença da foto (CC BY-SA 2.0):** exige crédito e que a thumbnail derivada mantenha a mesma licença.
+
+## Entrega
+- Vídeo: `out/BuffettPart1.mp4` — 60s, 1440x2560 (9:16), legendas queimadas, título + selos, música mais baixa (0,07) pelo tom.
+- Custo Higgsfield: ~85 créditos (saldo 515,78 → 430,68): 8 takes de voz + 6 clipes de 6s.
+- As narrações 1 e 5 têm pausas naturais de ~0,9s (depois de "inherit it." e de "simple:"); a montagem avisou, mas não reprovou.
