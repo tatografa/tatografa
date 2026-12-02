@@ -144,6 +144,20 @@ const THUMBS: (ThumbProps & { id: string })[] = [
     photo: "assets/sp500-towers.jpg",
     noLogo: true,
   },
+  // Warren Buffett: foto real (Wikimedia Commons, Mark Hirschey, CC BY-SA 2.0)
+  {
+    id: "ThumbBuffett1",
+    part: 1,
+    tag: "1930 – 2026",
+    headline: ["WHY BUFFETT", "GAVE IT", "ALL AWAY"],
+    bigNumber: "99.5%",
+    numberLabel: "OF HIS ESTATE → CHARITY",
+    accent: BITCOIN_ORANGE,
+    photo: "assets/buffett-portrait.jpg",
+    photoCredit: "Photo: Mark Hirschey · CC BY-SA 2.0",
+    photoTop: 520,
+    noLogo: true,
+  },
 ];
 
 /**

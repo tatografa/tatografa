@@ -23,6 +23,8 @@ export type ThumbProps = {
   logoSrc?: string;
   /** sem foto: "avatar" = avatar do canal; "satoshi" = silhueta encapuzada anônima */
   figure?: "avatar" | "satoshi";
+  /** só no vertical: empurra a foto para baixo (px) para o rosto não ficar sob o texto */
+  photoTop?: number;
   /** esconde o logo (temas sem marca, ex.: S&P 500) */
   noLogo?: boolean;
 };
@@ -97,6 +99,7 @@ export const Thumbnail: React.FC<ThumbProps> = ({
   logoSrc,
   figure = "avatar",
   noLogo = false,
+  photoTop = 0,
   tag,
 }) => {
   const { width, height } = useVideoConfig();
@@ -152,7 +155,7 @@ export const Thumbnail: React.FC<ThumbProps> = ({
                     objectFit: "cover",
                     objectPosition: "50% 25%",
                   }
-                : { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 15%" }
+                : { position: "absolute", left: 0, right: 0, top: photoTop, width: "100%", height: height - photoTop, objectFit: "cover", objectPosition: "50% 15%", ...(photoTop > 0 ? { WebkitMaskImage: "linear-gradient(to bottom, transparent 0px, black 260px)", maskImage: "linear-gradient(to bottom, transparent 0px, black 260px)" } : {}) }
             }
           />
           <AbsoluteFill
