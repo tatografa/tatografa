@@ -156,6 +156,19 @@ const THUMBS: (ThumbProps & { id: string })[] = [
     logoSrc: "assets/bitcoin-logo.svg",
     figure: "satoshi",
   },
+  // Fed: alta de juros esperada em 9/dez/2026 (fundo = quadro da cena gerada)
+  {
+    id: "ThumbFedHike",
+    part: 1,
+    tag: "WEDNESDAY · DEC 9",
+    headline: ["THE FED IS", "ABOUT TO", "RAISE RATES"],
+    bigNumber: "~95%",
+    numberLabel: "ODDS OF A HIKE",
+    accent: BITCOIN_ORANGE,
+    photo: "assets/fed-dial.jpg",
+    photoTop: 420,
+    noLogo: true,
+  },
   // Warren Buffett: foto real (Wikimedia Commons, Mark Hirschey, CC BY-SA 2.0)
   {
     id: "ThumbBuffett1",
