@@ -144,6 +144,18 @@ const THUMBS: (ThumbProps & { id: string })[] = [
     photo: "assets/sp500-towers.jpg",
     noLogo: true,
   },
+  // Top 10: piores quedas do Bitcoin (vermelho, como a Parte 4)
+  {
+    id: "ThumbBtcCrashes",
+    part: 1,
+    tag: "TOP 10",
+    headline: ["BITCOIN'S", "WORST", "CRASHES"],
+    bigNumber: "−99.9%",
+    numberLabel: "THE WORST ONE EVER",
+    accent: RED,
+    logoSrc: "assets/bitcoin-logo.svg",
+    figure: "satoshi",
+  },
   // Warren Buffett: foto real (Wikimedia Commons, Mark Hirschey, CC BY-SA 2.0)
   {
     id: "ThumbBuffett1",
