@@ -28,3 +28,8 @@ Arquivos de trabalho: `out/fed/` (não versionado).
 - **"~95%"** é um arredondamento das probabilidades do CME FedWatch entre 4 e 6/dez (93,5% a 98,2%).
 - **"Near four percent"** na narração = inflação anual de 3,8%; a meta do Fed é 2%.
 - **Narração 5 refeita** (ruído no fim da primeira versão).
+
+## Entrega
+- Vídeo: `out/FedRateHike.mp4` — 60s, 1440x2560 (9:16), legendas queimadas, título + selos.
+- Custo Higgsfield: ~82 créditos (saldo 341,78 → 259,88): 7 takes de voz + 6 clipes de 6s.
+- As narrações 1–3 têm pausas naturais de ~0,8–0,9s entre frases; a montagem avisou, mas não reprovou.
