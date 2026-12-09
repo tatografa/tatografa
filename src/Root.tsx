@@ -12,6 +12,8 @@ import { SCENES_BTC3, TAIL_BTC3, TOTAL_FRAMES_BTC3 } from "./bitcoin/data-part3"
 import { SCENES_BTC4, TAIL_BTC4, TOTAL_FRAMES_BTC4 } from "./bitcoin/data-part4";
 import { BITCOIN_ORANGE } from "./nvidia/theme";
 import { Thumbnail, ThumbProps } from "./nvidia/Thumbnail";
+import { RichestReels } from "./richest/RichestReels";
+import { TOTAL_FRAMES_RICH } from "./richest/data";
 
 const GREEN = "#76B900";
 const RED = "#ff3b3b";
@@ -169,6 +171,20 @@ const THUMBS: (ThumbProps & { id: string })[] = [
     photoTop: 420,
     noLogo: true,
   },
+  // Top 10 mais ricos do mundo: foto de domínio público (U.S. Air Force)
+  {
+    id: "ThumbRichest",
+    part: 1,
+    tag: "TOP 10",
+    headline: ["THE 10", "RICHEST", "PEOPLE ALIVE"],
+    bigNumber: "$2.7T",
+    numberLabel: "COMBINED · 3 ARE SIBLINGS",
+    accent: BITCOIN_ORANGE,
+    photo: "assets/rich/musk.jpg",
+    photoCredit: "Photo: U.S. Air Force / Trevor Cokley · Public domain",
+    photoTop: 470,
+    noLogo: true,
+  },
   // Warren Buffett: foto real (Wikimedia Commons, Mark Hirschey, CC BY-SA 2.0)
   {
     id: "ThumbBuffett1",
@@ -308,6 +324,16 @@ export const RemotionRoot: React.FC = () => {
           tail: TAIL_BTC4,
           accent: BITCOIN_ORANGE,
         }}
+      />
+
+      {/* Top 10: pessoas mais ricas do mundo (fotos reais, Remotion) */}
+      <Composition
+        id="RichestTop10"
+        component={RichestReels}
+        durationInFrames={TOTAL_FRAMES_RICH}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
       />
 
       {/* Thumbnails — vertical 1080x1920 (capa de Shorts/Reels) */}

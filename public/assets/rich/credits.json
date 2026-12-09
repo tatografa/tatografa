@@ -1,0 +1,52 @@
+{
+ "musk": {
+  "file": "Elon Musk Colorado 2022 (cropped2).jpg",
+  "artist": "U.S. Air Force / Trevor Cokley",
+  "license": "Public domain"
+ },
+ "bezos": {
+  "file": "Jeff Bezos at Amazon Spheres Grand Opening in Seattle - 2018 (39074799225) (cropped).jpg",
+  "artist": "Seattle City Council from Seattle",
+  "license": "CC BY 2.0"
+ },
+ "page": {
+  "file": "Larry Page in the European Parliament, 17.06.2009 (cropped).jpg",
+  "artist": "Stansfield PL",
+  "license": "CC BY-SA 3.0"
+ },
+ "brin": {
+  "file": "Sergey Brin Ted 2010 (cropped).jpg",
+  "artist": "Steve Jurvetson",
+  "license": "CC BY 2.0"
+ },
+ "zuckerberg": {
+  "file": "Mark Zuckerberg F8 2019 Keynote (32830578717) (cropped).jpg",
+  "artist": "Anthony Quintano from Westminster, United States",
+  "license": "CC BY 2.0"
+ },
+ "dell": {
+  "file": "Michael Dell (52548152888) (cropped).jpg",
+  "artist": "Village Global",
+  "license": "CC BY 2.0"
+ },
+ "ballmer": {
+  "file": "Steve Ballmer 2014.jpg",
+  "artist": "Eric Garcetti",
+  "license": "CC BY 2.0"
+ },
+ "jim": {
+  "file": "Jim Walton (cropped).jpg",
+  "artist": "Walmart",
+  "license": "CC BY 2.0"
+ },
+ "rob": {
+  "file": "S Robson Walton.jpg",
+  "artist": "Walmart Corporate",
+  "license": "CC BY 2.0"
+ },
+ "alice": {
+  "file": "Alice Walton portrait (cropped).jpg",
+  "artist": "Stephen Ironside",
+  "license": "CC BY 4.0"
+ }
+}
