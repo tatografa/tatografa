@@ -14,6 +14,8 @@ import { BITCOIN_ORANGE } from "./nvidia/theme";
 import { Thumbnail, ThumbProps } from "./nvidia/Thumbnail";
 import { RichestReels } from "./richest/RichestReels";
 import { TOTAL_FRAMES_RICH } from "./richest/data";
+import { CompaniesReels } from "./companies/CompaniesReels";
+import { TOTAL_FRAMES_COMPANIES } from "./companies/data";
 
 const GREEN = "#76B900";
 const RED = "#ff3b3b";
@@ -185,6 +187,19 @@ const THUMBS: (ThumbProps & { id: string })[] = [
     photoTop: 470,
     noLogo: true,
   },
+  // Top 10 maiores empresas do mundo: fundo = quadro da cena do Apple (logo oficial)
+  {
+    id: "ThumbCompanies",
+    part: 1,
+    tag: "TOP 10",
+    headline: ["THE WORLD'S", "BIGGEST", "COMPANIES"],
+    bigNumber: "$27.5T",
+    numberLabel: "COMBINED · ONLY 2 AREN'T US",
+    accent: BITCOIN_ORANGE,
+    photo: "assets/companies/thumb-bg.jpg",
+    photoTop: 420,
+    noLogo: true,
+  },
   // Warren Buffett: foto real (Wikimedia Commons, Mark Hirschey, CC BY-SA 2.0)
   {
     id: "ThumbBuffett1",
@@ -331,6 +346,16 @@ export const RemotionRoot: React.FC = () => {
         id="RichestTop10"
         component={RichestReels}
         durationInFrames={TOTAL_FRAMES_RICH}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+
+      {/* Top 10: maiores empresas do mundo por valor de mercado (logos oficiais, Remotion) */}
+      <Composition
+        id="CompaniesTop10"
+        component={CompaniesReels}
+        durationInFrames={TOTAL_FRAMES_COMPANIES}
         fps={FPS}
         width={WIDTH}
         height={HEIGHT}

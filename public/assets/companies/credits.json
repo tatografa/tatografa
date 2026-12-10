@@ -1,0 +1,56 @@
+{
+ "apple": {
+  "file": "Apple logo black.svg",
+  "artist": "Original:  Rob Janoff",
+  "license": "Public domain",
+  "ext": "svg"
+ },
+ "nvidia_official": {
+  "file": "NVIDIA logo.svg",
+  "artist": "Nvidia",
+  "license": "Apache License 2.0",
+  "ext": "svg"
+ },
+ "google": {
+  "file": "Google 2015 logo.svg",
+  "artist": "Google LLC",
+  "license": "Public domain",
+  "ext": "svg"
+ },
+ "microsoft": {
+  "file": "Microsoft logo (2012).svg",
+  "artist": "Microsoft Corporation \u2014 Jason Wells",
+  "license": "Public domain",
+  "ext": "svg"
+ },
+ "amazon": {
+  "file": "Amazon logo.svg",
+  "artist": "Amazon.com, Inc.",
+  "license": "Public domain",
+  "ext": "svg"
+ },
+ "meta": {
+  "file": "Meta Platforms Inc. logo.svg",
+  "artist": "Meta Platforms",
+  "license": "Public domain",
+  "ext": "svg"
+ },
+ "tesla": {
+  "file": "Tesla T symbol.svg",
+  "artist": "Tesla (logo), Fry1989 eh? (vectorization)",
+  "license": "Public domain",
+  "ext": "svg"
+ },
+ "spacex": {
+  "file": "SpaceX logo.svg",
+  "artist": "Tesla (logo), Fry1989 eh? (vectorization)",
+  "license": "Public domain",
+  "ext": "svg"
+ },
+ "aramco": {
+  "file": "Saudi Aramco logo without star.png",
+  "artist": "Saudi Aramco",
+  "license": "Public domain",
+  "ext": "png"
+ }
+}
