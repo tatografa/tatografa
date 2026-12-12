@@ -1,18 +1,25 @@
 {
-  "version": 2,
   "skills": {
     "career-transitions": {
-      "source": "refoundai/lenny-skills",
-      "sourceType": "github",
+      "computedHash": "464297d075deb57471e825d6d2cc577b0cc62f5f3a467ad88bf96d967b1e7b6c",
       "skillPath": "skills/career-transitions/SKILL.md",
-      "computedHash": "464297d075deb57471e825d6d2cc577b0cc62f5f3a467ad88bf96d967b1e7b6c"
+      "source": "refoundai/lenny-skills",
+      "sourceType": "github"
     },
     "design-mobile-apps": {
-      "source": "designed-by-ai/skills",
       "commit": "03c20aec6dcedb5fabfb03dc37982eb52ef19ed6",
-      "sourceType": "github",
+      "computedHash": "eec6dae3f26f8f154fe190a53387f0b2eab39aa120932d5c33af7f3284f04b10",
       "skillPath": "skills/design-mobile-apps/SKILL.md",
-      "computedHash": "eec6dae3f26f8f154fe190a53387f0b2eab39aa120932d5c33af7f3284f04b10"
+      "source": "designed-by-ai/skills",
+      "sourceType": "github"
+    },
+    "sleek-design-mobile-apps": {
+      "commit": "fd46bd2eaf28707c339eda1f6b832a12b2b63e5a",
+      "computedHash": "2af677afd3763c6291f1cca82f0d2641be0e190763fba710e1769d7186f16614",
+      "skillPath": "skills/design-mobile-apps/SKILL.md",
+      "source": "sleekdotdesign/agent-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
