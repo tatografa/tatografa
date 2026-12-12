@@ -16,6 +16,8 @@ import { RichestReels } from "./richest/RichestReels";
 import { TOTAL_FRAMES_RICH } from "./richest/data";
 import { CompaniesReels } from "./companies/CompaniesReels";
 import { TOTAL_FRAMES_COMPANIES } from "./companies/data";
+import { AITrendsReels } from "./aitrends/AITrendsReels";
+import { TOTAL_FRAMES_AITRENDS } from "./aitrends/data";
 
 const GREEN = "#76B900";
 const RED = "#ff3b3b";
@@ -356,6 +358,16 @@ export const RemotionRoot: React.FC = () => {
         id="CompaniesTop10"
         component={CompaniesReels}
         durationInFrames={TOTAL_FRAMES_COMPANIES}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+
+      {/* Top 10: AI trends for 2027 (ícones próprios, Remotion) */}
+      <Composition
+        id="AITrends2027"
+        component={AITrendsReels}
+        durationInFrames={TOTAL_FRAMES_AITRENDS}
         fps={FPS}
         width={WIDTH}
         height={HEIGHT}
