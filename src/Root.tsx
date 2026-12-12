@@ -202,6 +202,19 @@ const THUMBS: (ThumbProps & { id: string })[] = [
     photoTop: 420,
     noLogo: true,
   },
+  // Top 10 AI Trends 2027: fundo = quadro da cena #1 (ícones próprios)
+  {
+    id: "ThumbAITrends",
+    part: 1,
+    tag: "TOP 10",
+    headline: ["AI TRENDS", "FOR", "2027"],
+    bigNumber: "$376B",
+    numberLabel: "AI SPEND BEYOND CHATBOTS",
+    accent: "#8257FF",
+    photo: "assets/aitrends/thumb-bg.jpg",
+    photoTop: 420,
+    noLogo: true,
+  },
   // Warren Buffett: foto real (Wikimedia Commons, Mark Hirschey, CC BY-SA 2.0)
   {
     id: "ThumbBuffett1",
