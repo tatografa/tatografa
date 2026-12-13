@@ -163,32 +163,6 @@ export async function lerFeed(meuId: string): Promise<CartaoDaPublicacao[]> {
 }
 
 /**
- * Sugestões de quem seguir: quem postou por último na rede e eu ainda não sigo.
- * Sai das publicações recentes, não da lista de perfis — conta parada não é
- * sugestão que segure ninguém no app.
- */
-export async function sugestoesParaSeguir(meuId: string, quantas = 6): Promise<Pessoa[]> {
-  const supabase = await createClient();
-  const [sigo, { data, error }] = await Promise.all([
-    idsQueSigo(meuId),
-    supabase
-      .from("publicacoes")
-      .select("perfil_id, autor:perfis!publicacoes_perfil_id_fkey(id, usuario, nome, avatar_path)")
-      .order("created_at", { ascending: false })
-      .limit(100),
-  ]);
-  if (error) throw error;
-  const fora = new Set([meuId, ...sigo]);
-  const escolhidos: PerfilEmbutido[] = [];
-  for (const { perfil_id, autor } of data ?? []) {
-    if (autor && !fora.has(perfil_id) && !escolhidos.some((p) => p.id === perfil_id)) escolhidos.push(autor);
-    if (escolhidos.length === quantas) break;
-  }
-  const fotos = await urlsAssinadas("avatares", escolhidos.map((p) => p.avatar_path));
-  return escolhidos.map((p) => pessoaDe(p, p.id, fotos));
-}
-
-/**
  * Busca de pessoas por nome ou @. O termo vira só letras, números, espaço,
  * ponto e _: ele entra num filtro `or` do PostgREST, onde vírgula e parêntese
  * mudariam a consulta.

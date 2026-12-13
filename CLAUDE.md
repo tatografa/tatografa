@@ -348,8 +348,10 @@ Provar que funciona sem o Otávio ler código:
   em conta privada não vê nem curte — 9 provas). **É a única escrita que não
   invalida o app**, de propósito: nenhuma tela do servidor mostra curtida de
   comentário, e recarregar o feed a cada coração seria custo sem nada a atualizar.
-  O feed perdeu a frase "Seu feed começa quando você segue alguém"; ficam a lista
-  de quem está postando e os botões.
+  **O feed perdeu o quadro de boas-vindas inteiro** (a frase, "Quem está
+  postando" e os botões "Encontrar pessoas" e "Postar meu primeiro treino",
+  pedido do Otávio): mostra só os registros. Achar gente é a lupa do cabeçalho;
+  postar é o + do menu. Saiu junto `sugestoesParaSeguir`, que só o quadro usava.
 - **[2026-12-13, do teste no iPhone]** **O topo das telas ficava embaixo do relógio.**
   Instalado na tela inicial, o app roda em tela cheia (`statusBarStyle:
   "black-translucent"` e `viewportFit: "cover"`, `app/layout.tsx`): a barra de status

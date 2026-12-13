@@ -46,9 +46,6 @@ export type TextosDaRede = {
   };
   feed: {
     titulo: string;
-    sugestoes: string;
-    publicarPrimeiro: string;
-    encontrarPessoas: string;
     fimDoFeed: string;
   };
   publicacao: {
@@ -321,9 +318,6 @@ const pt: TextosDaRede = {
   },
   feed: {
     titulo: "Feed",
-    sugestoes: "Quem está postando",
-    publicarPrimeiro: "Postar meu primeiro treino",
-    encontrarPessoas: "Encontrar pessoas",
     fimDoFeed: "Isso é tudo por enquanto.",
   },
   publicacao: {
@@ -596,9 +590,6 @@ const en: TextosDaRede = {
   },
   feed: {
     titulo: "Feed",
-    sugestoes: "Who's posting",
-    publicarPrimeiro: "Post my first workout",
-    encontrarPessoas: "Find people",
     fimDoFeed: "That's all for now.",
   },
   publicacao: {
@@ -871,9 +862,6 @@ const es: TextosDaRede = {
   },
   feed: {
     titulo: "Feed",
-    sugestoes: "Quién está publicando",
-    publicarPrimeiro: "Publicar mi primer entrenamiento",
-    encontrarPessoas: "Encontrar personas",
     fimDoFeed: "Eso es todo por ahora.",
   },
   publicacao: {

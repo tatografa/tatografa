@@ -1,25 +1,21 @@
-import { Plus, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import Link from "next/link";
 
 import { Cabecalho } from "@/components/rede/cabecalho";
 import { CartaoDaPublicacao } from "@/components/rede/cartao-da-publicacao";
-import { LinhaDePessoa } from "@/components/rede/linha-de-pessoa";
-import { Card, classesDeBotao } from "@/components/ui";
 import { exigirUsuario } from "@/lib/auth/session";
 import { textosDaRede } from "@/lib/i18n/rede-servidor";
-import { lerFeed, sugestoesParaSeguir } from "@/lib/queries/rede";
+import { lerFeed } from "@/lib/queries/rede";
 
 /**
- * O feed: quem eu sigo e eu. Vazio, ele não é um beco — mostra quem está
- * postando, com o botão de seguir ali mesmo, e o caminho para o primeiro post.
- * Sem a frase "Seu feed começa quando você segue alguém" (pedido do Otávio,
- * 13/12): a lista e os botões já dizem o que fazer.
+ * O feed: quem eu sigo, eu e os meus grupos. Só os registros — o quadro de
+ * boas-vindas (a frase, "Quem está postando" e os botões) saiu a pedido do
+ * Otávio (13/12). Achar gente é a lupa do cabeçalho; postar é o + do menu.
  */
 export default async function Feed() {
   const eu = await exigirUsuario();
   const { t, f } = await textosDaRede();
-  const [publicacoes, sugestoes] = await Promise.all([lerFeed(eu.id), sugestoesParaSeguir(eu.id)]);
-  const soMinhas = publicacoes.every((p) => p.autor.id === eu.id);
+  const publicacoes = await lerFeed(eu.id);
 
   return (
     <main>
@@ -36,31 +32,6 @@ export default async function Feed() {
           </Link>
         }
       />
-
-      {soMinhas ? (
-        <Card className="mb-4 space-y-3">
-          {sugestoes.length ? (
-            <div>
-              <p className="eyebrow text-ink-4">{t.feed.sugestoes}</p>
-              <ul className="divide-y divide-border-soft">
-                {sugestoes.map((p) => (
-                  <LinhaDePessoa key={p.id} pessoa={p} sigo={false} />
-                ))}
-              </ul>
-            </div>
-          ) : null}
-          <div className="flex flex-col gap-2">
-            <Link href="/app/explorar" className={classesDeBotao({ block: true, variant: publicacoes.length ? "primary" : "secondary" })}>
-              <Search aria-hidden size={17} /> {t.feed.encontrarPessoas}
-            </Link>
-            {!publicacoes.length ? (
-              <Link href="/app/publicar" className={classesDeBotao({ block: true })}>
-                <Plus aria-hidden size={18} /> {t.feed.publicarPrimeiro}
-              </Link>
-            ) : null}
-          </div>
-        </Card>
-      ) : null}
 
       <div className="space-y-4">
         {publicacoes.map((p, i) => (
