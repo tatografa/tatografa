@@ -12,6 +12,8 @@ import { lerFeed, sugestoesParaSeguir } from "@/lib/queries/rede";
 /**
  * O feed: quem eu sigo e eu. Vazio, ele não é um beco — mostra quem está
  * postando, com o botão de seguir ali mesmo, e o caminho para o primeiro post.
+ * Sem a frase "Seu feed começa quando você segue alguém" (pedido do Otávio,
+ * 13/12): a lista e os botões já dizem o que fazer.
  */
 export default async function Feed() {
   const eu = await exigirUsuario();
@@ -37,11 +39,9 @@ export default async function Feed() {
 
       {soMinhas ? (
         <Card className="mb-4 space-y-3">
-          <h2 className="text-[17px] font-extrabold tracking-[-0.01em] text-ink">{t.feed.vazioTitulo}</h2>
-          <p className="text-[14px] leading-relaxed text-ink-3">{t.feed.vazioApoio}</p>
           {sugestoes.length ? (
             <div>
-              <p className="eyebrow mt-2 text-ink-4">{t.feed.sugestoes}</p>
+              <p className="eyebrow text-ink-4">{t.feed.sugestoes}</p>
               <ul className="divide-y divide-border-soft">
                 {sugestoes.map((p) => (
                   <LinhaDePessoa key={p.id} pessoa={p} sigo={false} />

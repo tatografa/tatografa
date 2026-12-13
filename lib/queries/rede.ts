@@ -308,13 +308,17 @@ export type Comentario = {
   criadoEm: string;
   /** O comentário de topo a que este responde (um nível só, 0059). */
   respostaA: string | null;
+  curtidas: number;
+  curtiEu: boolean;
 };
 
-export async function lerComentarios(publicacaoId: string): Promise<Comentario[]> {
+export async function lerComentarios(publicacaoId: string, meuId: string): Promise<Comentario[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("comentarios")
-    .select("id, autor_id, texto, created_at, resposta_a, autor:perfis!comentarios_autor_id_fkey(id, usuario, nome, avatar_path)")
+    .select(
+      "id, autor_id, texto, created_at, resposta_a, autor:perfis!comentarios_autor_id_fkey(id, usuario, nome, avatar_path), comentario_curtidas(perfil_id)",
+    )
     .eq("publicacao_id", publicacaoId)
     .order("created_at")
     .limit(500);
@@ -326,6 +330,10 @@ export async function lerComentarios(publicacaoId: string): Promise<Comentario[]
     texto: c.texto,
     criadoEm: c.created_at,
     respostaA: c.resposta_a,
+    // As curtidas vêm embutidas (uma linha por pessoa): contar e saber se eu
+    // curti saem da mesma lista, numa ida só.
+    curtidas: c.comentario_curtidas.length,
+    curtiEu: c.comentario_curtidas.some((x) => x.perfil_id === meuId),
   }));
 }
 

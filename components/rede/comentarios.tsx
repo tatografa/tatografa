@@ -1,10 +1,10 @@
 "use client";
 
-import { MessageCircle, X } from "lucide-react";
+import { Heart, MessageCircle, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
 
-import { apagarComentario, comentar, lerConversa } from "@/app/(rede)/app/actions";
+import { apagarComentario, comentar, curtirComentario, lerConversa } from "@/app/(rede)/app/actions";
 import { Avatar } from "@/components/avatar";
 import { comecoDaResposta, organizarConversa, partesDoComentario } from "@/lib/domain/comentarios";
 import { iniciaisDe } from "@/lib/domain/nome";
@@ -135,6 +135,26 @@ function FolhaDeComentarios({
     });
   }
 
+  // O coração troca na hora (a conversa local é reescrita) e volta se o
+  // servidor não gravar — o mesmo jeito do coração da publicação.
+  function curtir(c: ComentarioNaTela) {
+    if (!conversa) return;
+    const curtida = !c.curtiEu;
+    const trocar = (base: Conversa, valor: boolean): Conversa => ({
+      ...base,
+      comentarios: base.comentarios.map((x) =>
+        x.id === c.id ? { ...x, curtiEu: valor, curtidas: Math.max(0, x.curtidas + (valor ? 1 : -1)) } : x,
+      ),
+    });
+    const depois = trocar(conversa, curtida);
+    aoAtualizar(depois);
+    void curtirComentario(c.id, curtida)
+      .catch(() => false)
+      .then((ok) => {
+        if (!ok) aoAtualizar(trocar(depois, !curtida));
+      });
+  }
+
   function apagar(c: ComentarioNaTela) {
     iniciarEnvio(async () => {
       const nova = await apagarComentario(c.id, publicacaoId).catch(() => null);
@@ -217,6 +237,7 @@ function FolhaDeComentarios({
                       podeApagar={conversa.souDonoDaPublicacao || comentario.autor.id === conversa.eu.id}
                       aoResponder={() => responder(comentario)}
                       aoApagar={() => apagar(comentario)}
+                      aoCurtir={() => curtir(comentario)}
                     />
                     {respostas.length ? (
                       <div className="mt-2 pl-11">
@@ -246,6 +267,7 @@ function FolhaDeComentarios({
                                   podeApagar={conversa.souDonoDaPublicacao || r.autor.id === conversa.eu.id}
                                   aoResponder={() => responder(r)}
                                   aoApagar={() => apagar(r)}
+                                  aoCurtir={() => curtir(r)}
                                 />
                               </li>
                             ))}
@@ -323,21 +345,26 @@ function FolhaDeComentarios({
   );
 }
 
-/** Um comentário: avatar, @, quando, o texto com as menções em link, e Responder / Apagar. */
+/**
+ * Um comentário: avatar, @, quando, o texto com as menções em link, Responder /
+ * Apagar e, à direita, o coração com o número embaixo — como no Instagram.
+ */
 function LinhaDoComentario({
   c,
   pequeno = false,
   podeApagar,
   aoResponder,
   aoApagar,
+  aoCurtir,
 }: {
   c: ComentarioNaTela;
   pequeno?: boolean;
   podeApagar: boolean;
   aoResponder: () => void;
   aoApagar: () => void;
+  aoCurtir: () => void;
 }) {
-  const { t } = useRede();
+  const { t, f } = useRede();
   return (
     <div className="flex gap-3">
       <Link href={`/app/u/${c.autor.usuario}`} className="shrink-0">
@@ -380,6 +407,20 @@ function LinhaDoComentario({
           ) : null}
         </div>
       </div>
+      <button
+        type="button"
+        onClick={aoCurtir}
+        aria-pressed={c.curtiEu}
+        aria-label={preencher(c.curtiEu ? t.publicacao.descurtirComentario : t.publicacao.curtirComentario, {
+          usuario: c.autor.usuario,
+        })}
+        className="-mr-2 flex w-10 shrink-0 flex-col items-center pt-1 text-ink-4 hover:text-ink"
+      >
+        <Heart aria-hidden size={pequeno ? 14 : 16} className={c.curtiEu ? "fill-brand text-brand" : undefined} />
+        {c.curtidas ? (
+          <span className="mt-0.5 text-[11px] font-semibold text-ink-3 tabular-nums">{f.numero(c.curtidas)}</span>
+        ) : null}
+      </button>
     </div>
   );
 }

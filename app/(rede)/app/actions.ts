@@ -63,7 +63,7 @@ export async function lerConversa(publicacaoId: string): Promise<Conversa | null
   const supabase = await createClient();
   const [{ data: publicacao }, comentarios, { f }, minhaFoto] = await Promise.all([
     supabase.from("publicacoes").select("perfil_id").eq("id", publicacaoId).maybeSingle(),
-    lerComentarios(publicacaoId),
+    lerComentarios(publicacaoId, eu.id),
     textosDaRede(),
     urlAssinada("avatares", eu.avatar_path),
   ]);
@@ -73,6 +73,25 @@ export async function lerConversa(publicacaoId: string): Promise<Conversa | null
     souDonoDaPublicacao: publicacao.perfil_id === eu.id,
     eu: { id: eu.id, usuario: eu.usuario, nome: eu.nome, foto: minhaFoto },
   };
+}
+
+/**
+ * Curte ou descurte um comentário (0060). A folha troca o coração na hora e
+ * desfaz se isto devolver falso. **Não invalida o app**, ao contrário das
+ * outras escritas: nenhuma tela do servidor mostra curtida de comentário — a
+ * folha busca a conversa a cada abertura —, e recarregar o feed a cada coração
+ * seria custo sem nada para atualizar.
+ */
+export async function curtirComentario(comentarioId: string, curtida: boolean): Promise<boolean> {
+  const eu = await exigirPerfil();
+  if (!pareceUuid(comentarioId)) return false;
+  const supabase = await createClient();
+  const { error } = curtida
+    ? await supabase
+        .from("comentario_curtidas")
+        .upsert({ comentario_id: comentarioId, perfil_id: eu.id }, { ignoreDuplicates: true })
+    : await supabase.from("comentario_curtidas").delete().eq("comentario_id", comentarioId).eq("perfil_id", eu.id);
+  return !error;
 }
 
 /**

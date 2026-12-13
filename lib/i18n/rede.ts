@@ -46,8 +46,6 @@ export type TextosDaRede = {
   };
   feed: {
     titulo: string;
-    vazioTitulo: string;
-    vazioApoio: string;
     sugestoes: string;
     publicarPrimeiro: string;
     encontrarPessoas: string;
@@ -75,6 +73,8 @@ export type TextosDaRede = {
     erroAoCarregar: string;
     tentarDeNovo: string;
     fechar: string;
+    curtirComentario: string;
+    descurtirComentario: string;
     apagar: string;
     apagarTitulo: string;
     apagarApoio: string;
@@ -321,8 +321,6 @@ const pt: TextosDaRede = {
   },
   feed: {
     titulo: "Feed",
-    vazioTitulo: "Seu feed começa quando você segue alguém",
-    vazioApoio: "Siga quem treina com você — os treinos dessas pessoas aparecem aqui.",
     sugestoes: "Quem está postando",
     publicarPrimeiro: "Postar meu primeiro treino",
     encontrarPessoas: "Encontrar pessoas",
@@ -350,6 +348,8 @@ const pt: TextosDaRede = {
     erroAoCarregar: "Não conseguimos abrir os comentários.",
     tentarDeNovo: "Tentar de novo",
     fechar: "Fechar",
+    curtirComentario: "Curtir o comentário de @{usuario}",
+    descurtirComentario: "Descurtir o comentário de @{usuario}",
     apagar: "Apagar publicação",
     apagarTitulo: "Apagar esta publicação?",
     apagarApoio: "A foto, os exercícios, as curtidas e os comentários somem. Os pontos que ela rendeu voltam no extrato.",
@@ -596,8 +596,6 @@ const en: TextosDaRede = {
   },
   feed: {
     titulo: "Feed",
-    vazioTitulo: "Your feed starts when you follow someone",
-    vazioApoio: "Follow the people you train with — their workouts show up here.",
     sugestoes: "Who's posting",
     publicarPrimeiro: "Post my first workout",
     encontrarPessoas: "Find people",
@@ -625,6 +623,8 @@ const en: TextosDaRede = {
     erroAoCarregar: "We couldn't open the comments.",
     tentarDeNovo: "Try again",
     fechar: "Close",
+    curtirComentario: "Like @{usuario}'s comment",
+    descurtirComentario: "Unlike @{usuario}'s comment",
     apagar: "Delete post",
     apagarTitulo: "Delete this post?",
     apagarApoio: "The photo, exercises, likes and comments go away. The points it earned are reversed in your history.",
@@ -871,8 +871,6 @@ const es: TextosDaRede = {
   },
   feed: {
     titulo: "Feed",
-    vazioTitulo: "Tu feed empieza cuando sigues a alguien",
-    vazioApoio: "Sigue a quien entrena contigo: sus entrenamientos aparecen aquí.",
     sugestoes: "Quién está publicando",
     publicarPrimeiro: "Publicar mi primer entrenamiento",
     encontrarPessoas: "Encontrar personas",
@@ -900,6 +898,8 @@ const es: TextosDaRede = {
     erroAoCarregar: "No pudimos abrir los comentarios.",
     tentarDeNovo: "Intentar de nuevo",
     fechar: "Cerrar",
+    curtirComentario: "Dar me gusta al comentario de @{usuario}",
+    descurtirComentario: "Quitar me gusta al comentario de @{usuario}",
     apagar: "Borrar publicación",
     apagarTitulo: "¿Borrar esta publicación?",
     apagarApoio: "La foto, los ejercicios, los me gusta y los comentarios desaparecen. Los puntos que sumó se revierten en tu historial.",

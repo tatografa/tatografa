@@ -124,6 +124,40 @@ export type Database = {
           },
         ]
       }
+      comentario_curtidas: {
+        Row: {
+          comentario_id: string
+          created_at: string
+          perfil_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          comentario_id: string
+          created_at?: string
+          perfil_id: string
+        }
+        Update: {
+          comentario_id?: string
+          created_at?: string
+          perfil_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comentario_curtidas_comentario_id_fkey"
+            columns: ["comentario_id"]
+            isOneToOne: false
+            referencedRelation: "comentarios"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comentario_curtidas_perfil_id_fkey"
+            columns: ["perfil_id"]
+            isOneToOne: false
+            referencedRelation: "perfis"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       comentarios: {
         Row: {
           autor_id: string

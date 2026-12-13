@@ -342,6 +342,14 @@ Provar que funciona sem o Otávio ler código:
   comentário por um minuto. **Regra: policy que precisa olhar a própria tabela
   passa por helper `security definer` no `private`.** 10 provas no banco (3 de
   burla) e o fluxo com duas contas no navegador.
+  **Curtir comentário** veio no mesmo dia (migration **0060**,
+  `comentario_curtidas`): o coração à direita com o número embaixo, troca na hora e
+  volta se não gravar; ver e curtir seguem a visibilidade do comentário (estranho
+  em conta privada não vê nem curte — 9 provas). **É a única escrita que não
+  invalida o app**, de propósito: nenhuma tela do servidor mostra curtida de
+  comentário, e recarregar o feed a cada coração seria custo sem nada a atualizar.
+  O feed perdeu a frase "Seu feed começa quando você segue alguém"; ficam a lista
+  de quem está postando e os botões.
 - **[2026-12-13, do teste no iPhone]** **O topo das telas ficava embaixo do relógio.**
   Instalado na tela inicial, o app roda em tela cheia (`statusBarStyle:
   "black-translucent"` e `viewportFit: "cover"`, `app/layout.tsx`): a barra de status
