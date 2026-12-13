@@ -12,7 +12,7 @@ import { Logo } from "@/components/logo";
  */
 export default function Offline() {
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center bg-canvas px-6 text-center">
+    <div className="flex min-h-dvh flex-col items-center justify-center bg-canvas px-6 pt-[env(safe-area-inset-top)] text-center">
       <Logo size={32} />
 
       <h1 className="mt-8 text-[22px] font-extrabold tracking-[-0.02em] text-ink">

@@ -40,7 +40,7 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
   const t = TEXTOS_DA_LANDING[idioma];
 
   return (
-    <div lang={langDe(idioma)} className="bg-surface px-3 pt-3 pb-3 text-ink sm:px-6 sm:pt-6">
+    <div lang={langDe(idioma)} className="bg-surface px-3 pt-[calc(12px+env(safe-area-inset-top))] pb-3 text-ink sm:px-6 sm:pt-[calc(24px+env(safe-area-inset-top))]">
       <main>
         {/* ------------------------------------------------------- herói --- */}
         <section className="relative overflow-hidden rounded-[28px] bg-dark-bg">

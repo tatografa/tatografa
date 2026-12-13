@@ -26,7 +26,7 @@ export default async function BemVindo() {
   const usuario = String(user.user_metadata?.usuario ?? "") || sugestaoDeUsuario(nome);
 
   return (
-    <main lang={langDe(idioma)} className="mx-auto flex min-h-dvh max-w-[440px] flex-col justify-center bg-canvas px-5 py-8">
+    <main lang={langDe(idioma)} className="mx-auto flex min-h-dvh max-w-[440px] flex-col justify-center bg-canvas px-5 pt-[calc(32px+env(safe-area-inset-top))] pb-8">
       <div className="mb-6 flex justify-center text-ink">
         <Logo size={28} />
       </div>

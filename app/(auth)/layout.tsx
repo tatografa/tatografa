@@ -28,7 +28,7 @@ export default async function AuthLayout({
       lang={langDe(idioma)}
       className="grid min-h-dvh grid-rows-[auto_1fr] bg-surface lg:grid-cols-2 lg:grid-rows-1"
     >
-      <aside className="flex flex-col justify-between gap-10 bg-dark-bg px-7 py-6 text-dark-text lg:px-[46px] lg:py-10">
+      <aside className="flex flex-col justify-between gap-10 bg-dark-bg px-7 pt-[calc(24px+env(safe-area-inset-top))] pb-6 text-dark-text lg:px-[46px] lg:pt-[calc(40px+env(safe-area-inset-top))] lg:pb-10">
         <Link href="/" className="w-fit">
           <Logo />
         </Link>

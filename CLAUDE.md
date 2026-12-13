@@ -304,6 +304,18 @@ Provar que funciona sem o Otávio ler código:
   primeira foto da tela com prioridade. Migration **0057**: índices de
   `curtidas.perfil_id` e `comentarios.autor_id`. **Regra daqui em diante: rota nova no
   app nasce com `loading.tsx`, e escrita nova invalida o app.**
+- **[2026-12-13, do teste no iPhone]** **O topo das telas ficava embaixo do relógio.**
+  Instalado na tela inicial, o app roda em tela cheia (`statusBarStyle:
+  "black-translucent"` e `viewportFit: "cover"`, `app/layout.tsx`): a barra de status
+  fica **por cima** da página, e o layout de `/app` só reservava 16px no topo — o título
+  de cada tela e os números do perfil apareciam borrados atrás da hora e da bateria. O
+  menu de baixo sempre somou `safe-area-inset-bottom`; o topo nunca somou o
+  `safe-area-inset-top`. Agora soma, em toda moldura que encosta no topo: o layout do
+  app, as telas de entrada, a landing, termos e política, o portão dos termos, a escolha
+  do @ e os avisos (offline, não encontrado, erro). **No navegador comum o valor é 0 e
+  nada muda** — por isso o defeito só aparecia no app instalado, e por isso o Chromium
+  daqui não o mostra. **Regra: moldura nova que encosta no topo soma
+  `env(safe-area-inset-top)`.**
 
 - **[2026-08-23]** Um projeto Next.js serve as duas interfaces, com route groups
   `(marketing)`, `(auth)`, `(personal)`, `(aluno)`. Não são dois apps.

@@ -27,7 +27,7 @@ export default function ErroGeral({
   retry: () => void;
 }) {
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center bg-canvas px-6">
+    <div className="flex min-h-dvh flex-col items-center justify-center bg-canvas px-6 pt-[env(safe-area-inset-top)]">
       <Logo size={30} />
       <div className="mt-6">
         <AvisoDeFalha

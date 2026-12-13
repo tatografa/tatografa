@@ -54,7 +54,7 @@ export function PortaoDeAceite({
   const [estado, acao, enviando] = useActionState(aoAceitar, INICIAL);
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-[440px] flex-col justify-center px-5 py-8">
+    <div className="mx-auto flex min-h-dvh max-w-[440px] flex-col justify-center px-5 pt-[calc(32px+env(safe-area-inset-top))] pb-8">
       <div className="mb-6 flex justify-center text-ink">
         <Logo size={28} />
       </div>

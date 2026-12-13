@@ -32,7 +32,7 @@ export function PaginaDeDocumento({
 
   return (
     <div lang={langDe(idioma)} className="min-h-dvh bg-canvas">
-      <header className="border-b border-border bg-surface">
+      <header className="border-b border-border bg-surface pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex max-w-[720px] flex-wrap items-center justify-between gap-x-4 gap-y-3 px-6 py-4">
           <Link href="/" className="text-ink">
             <Logo size={24} />
