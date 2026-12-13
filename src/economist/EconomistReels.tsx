@@ -12,6 +12,7 @@ import { FONT } from "../nvidia/visuals/common";
 import { IconCoin, IconGlobe, IconRobot } from "../nvidia/visuals/Icons";
 import { IconWaveform } from "../aitrends/Icons";
 import { IconBriefcase, IconShip } from "./Icons";
+import { DynamicCaptions } from "./Captions";
 import {
   AUDIO_DELAY,
   framesFor,
@@ -55,25 +56,6 @@ const TopBar: React.FC<{ step: number }> = ({ step }) => (
     </div>
   </div>
 );
-
-const Caption: React.FC<{ text: string }> = ({ text }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const s = spring({ frame: frame - 2, fps, config: { damping: 18 } });
-  const parts = text.split("*");
-  return (
-    <div
-      style={{
-        position: "absolute", left: 50, right: 50, bottom: 110, padding: "26px 34px", borderRadius: 26,
-        background: "rgba(10,10,10,0.84)", border: `1.5px solid ${RED}55`, fontFamily: FONT, fontSize: 40,
-        fontWeight: 800, lineHeight: 1.25, color: "white", textAlign: "center", opacity: s,
-        transform: `translateY(${interpolate(s, [0, 1], [24, 0])}px)`,
-      }}
-    >
-      {parts.map((p, i) => (i % 2 ? <span key={i} style={{ color: RED }}>{p}</span> : <span key={i}>{p}</span>))}
-    </div>
-  );
-};
 
 const IconCard: React.FC<{ p: Point; w: number; h: number }> = ({ p, w, h }) => (
   <div
@@ -135,7 +117,7 @@ const PointScene: React.FC<{ p: Point; step: number }> = ({ p, step }) => {
         <div style={{ fontSize: 24, fontWeight: 800, color: "rgba(255,255,255,0.6)", letterSpacing: 2, marginBottom: 4 }}>ONE OF THE EDITION'S 10 REAL THEMES</div>
         <div style={{ fontSize: 68, fontWeight: 900, color: "white", lineHeight: 1.05, letterSpacing: -1 }}>{p.title}</div>
       </div>
-      <Caption text={p.caption} />
+      <DynamicCaptions words={p.words} />
       <Sequence from={AUDIO_DELAY}>
         <Audio src={staticFile(p.audio)} />
       </Sequence>
@@ -166,7 +148,7 @@ const HookScene: React.FC = () => {
         <div style={{ fontSize: 120, fontWeight: 900, color: RED, lineHeight: 1.1 }}>AHEAD 2027</div>
         <div style={{ fontSize: 30, fontWeight: 700, color: "rgba(255,255,255,0.65)", marginTop: 18, letterSpacing: 2 }}>EDITED BY TOM STANDAGE</div>
       </div>
-      <Caption text={HOOK.caption} />
+      <DynamicCaptions words={HOOK.words} />
       <Sequence from={AUDIO_DELAY}>
         <Audio src={staticFile(HOOK.audio)} />
       </Sequence>
@@ -203,7 +185,7 @@ const OutroScene: React.FC = () => {
           </div>
         );
       })}
-      <Caption text={OUTRO.caption} />
+      <DynamicCaptions words={OUTRO.words} />
       <Sequence from={AUDIO_DELAY}>
         <Audio src={staticFile(OUTRO.audio)} />
       </Sequence>
