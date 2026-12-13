@@ -23,23 +23,26 @@ export const PRIVACIDADE: Documento = {
         "**Conta:** e-mail e senha (a senha é guardada cifrada; ninguém a lê).",
         "**Perfil:** nome, @usuario, bio e foto de perfil — os três últimos, se você preencher.",
         "**Publicações:** a foto, o título, a legenda, a duração, os exercícios e as séries (repetições e carga) e a data.",
-        "**Rede:** quem você segue e quem segue você, suas curtidas e seus comentários.",
+        "**Rede:** quem você segue e quem segue você, suas curtidas e seus comentários, e se a sua conta é privada.",
+        "**Grupos:** os grupos de desafio que você criou ou em que entrou (nome, datas e membros) e em que grupos cada registro seu foi feito.",
         "**Pontos:** o extrato do que você ganhou e do que foi estornado.",
       ],
     },
     {
       titulo: "Quem vê cada coisa",
       paragrafos: [
-        "**Qualquer pessoa com conta no Reps Club vê** o seu perfil (nome, @, bio, foto, quantos treinos, seguidores e seguindo), as suas publicações inteiras, as curtidas e os comentários. Quem não tem conta não vê nada disso.",
-        "**Só você vê** o seu e-mail, o seu saldo e o extrato de pontos.",
-        "Conta privada e bloqueio de pessoas ainda não existem. Até existirem, poste só o que você aceita que a rede veja.",
+        "**O seu perfil** (nome, @, bio, foto, quantos treinos, seguidores e seguindo) é visto por qualquer pessoa com conta no Reps Club, mesmo com a conta privada. Quem não tem conta não vê nada.",
+        "**Os registros do seu perfil**, com as curtidas e os comentários, são vistos por qualquer pessoa com conta — ou, com a **conta privada** ligada, só por amigos: quem você segue e segue você de volta.",
+        "**O registro feito num grupo** é visto pelos membros daquele grupo, e só por eles se você não marcar também o perfil. **O grupo** (nome, datas, membros e ranking) só os membros veem. Quem tem o link de convite vê o nome, as datas, quantos membros e quem criou, antes de entrar.",
+        "**Só você vê** o seu e-mail, o seu saldo e o extrato de pontos. O ranking de um grupo mostra só os pontos dos registros feitos nele, dentro das datas do desafio.",
+        "Bloqueio de pessoas ainda não existe.",
         "Não vendemos dado nenhum e não mostramos anúncio.",
       ],
     },
     {
       titulo: "Para que usamos",
       paragrafos: [
-        "Para fazer a rede funcionar: mostrar o que você posta, montar o seu feed com quem você segue e contar os pontos. A base legal é a execução do contrato que estes termos descrevem.",
+        "Para fazer a rede funcionar: mostrar o que você posta para quem pode ver, montar o seu feed com quem você segue e com os seus grupos, contar os pontos e montar o ranking dos desafios. A base legal é a execução do contrato que estes termos descrevem.",
         "Não usamos seus dados para treinar inteligência artificial nem para perfil de publicidade.",
       ],
     },
@@ -53,6 +56,7 @@ export const PRIVACIDADE: Documento = {
       titulo: "Por quanto tempo",
       paragrafos: [
         "Enquanto a sua conta existir. Uma publicação apagada sai na hora, com a foto. O extrato de pontos guarda o estorno de uma publicação apagada (o número, não a publicação).",
+        "Quem sai de um grupo, ou é removido por quem o criou, deixa de ver o grupo; os registros que já fez nele continuam visíveis para os membros até serem apagados. Um grupo apagado some para todos, e cada registro continua com quem registrou.",
         "Quando a conta é encerrada, apagamos tudo o que é seu em até 15 dias, salvo o que a lei obrigar a manter.",
       ],
     },
@@ -94,6 +98,7 @@ export const PRIVACIDADE: Documento = {
       titulo: "Mudanças nesta política",
       paragrafos: [
         "Se mudarmos o que guardamos, para quê, com quem compartilhamos ou por quanto tempo, avisamos no app e pedimos seu aceite de novo. A data da versão está no fim desta página.",
+        "**Mudou em 13 de dezembro de 2026:** chegaram os grupos de desafio e a conta privada. Cada registro aparece onde você escolher — no perfil e/ou em grupos fechados —, e a conta privada mostra os registros do perfil só para amigos.",
         "**Mudou em 29 de novembro de 2026:** o Reps Club virou uma rede social de treino. O perfil e as publicações passam a ser visíveis para qualquer pessoa com conta, e entram os seguidores e os pontos.",
       ],
     },

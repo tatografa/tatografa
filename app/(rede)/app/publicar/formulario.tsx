@@ -38,7 +38,17 @@ let proximaChave = 1;
  * Os exercícios são estado da tela e vão como JSON num campo só: a lista muda
  * de tamanho, e campos com índice no nome são onde a ordem se perde.
  */
-export function FormularioDePublicar({ sugestoes }: { sugestoes: string[] }) {
+export function FormularioDePublicar({
+  sugestoes,
+  grupos,
+  grupoMarcado,
+  contaPrivada,
+}: {
+  sugestoes: string[];
+  grupos: { id: string; nome: string }[];
+  grupoMarcado: string | null;
+  contaPrivada: boolean;
+}) {
   const { t } = useRede();
   const p = t.publicar;
   const [estado, acao, publicando] = useActionState(publicar, INICIAL);
@@ -286,6 +296,45 @@ export function FormularioDePublicar({ sugestoes }: { sugestoes: string[] }) {
         maxLength={500}
         rows={3}
       />
+
+      {/*
+        Onde registrar. Sem grupo nenhum, a pergunta não aparece: o perfil é o
+        único destino, e um quadradinho sozinho e marcado é controle sem escolha.
+        Desmarcar o perfil com um grupo marcado deixa o registro só no grupo.
+      */}
+      {grupos.length ? (
+        <fieldset className="space-y-2">
+          <legend className="eyebrow mb-1">{p.destino}</legend>
+          <p className="text-[13px] text-ink-3">{p.destinoAjuda}</p>
+          <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-[12px] border border-border bg-surface px-3 py-2.5">
+            <input type="checkbox" name="no_perfil" defaultChecked className="size-5 accent-brand" />
+            <span className="min-w-0">
+              <span className="block text-[15px] font-semibold text-ink">{p.noPerfil}</span>
+              <span className="block text-[13px] text-ink-3">{contaPrivada ? p.noPerfilPrivado : p.noPerfilPublico}</span>
+            </span>
+          </label>
+          {grupos.map((g) => (
+            <label
+              key={g.id}
+              className="flex min-h-12 cursor-pointer items-center gap-3 rounded-[12px] border border-border bg-surface px-3 py-2.5"
+            >
+              <input
+                type="checkbox"
+                name="grupos"
+                value={g.id}
+                defaultChecked={g.id === grupoMarcado}
+                className="size-5 accent-brand"
+              />
+              <span className="min-w-0">
+                <span className="block truncate text-[15px] font-semibold text-ink">{g.nome}</span>
+                <span className="block text-[13px] text-ink-3">{p.noGrupo}</span>
+              </span>
+            </label>
+          ))}
+        </fieldset>
+      ) : (
+        <input type="hidden" name="no_perfil" value="on" />
+      )}
 
       {estado.erro ? (
         <p role="alert" className="rounded-[9px] bg-danger-bg px-3 py-2.5 text-[13px] font-semibold text-danger">

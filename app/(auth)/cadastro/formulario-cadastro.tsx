@@ -16,10 +16,13 @@ export function FormularioCadastro({
   textos: t,
   aceite,
   dicaDaSenha,
+  proximo,
 }: {
   textos: TextosDaAutenticacao["cadastro"];
   aceite: TextosDaAutenticacao["aceite"];
   dicaDaSenha: string;
+  /** Para onde ir depois (o convite de grupo que trouxe a pessoa até aqui). */
+  proximo?: string;
 }) {
   const [estado, acao, enviando] = useActionState(cadastrar, INICIAL);
   // Controlado para a marcação sobreviver a um erro do servidor: o React reseta
@@ -52,6 +55,7 @@ export function FormularioCadastro({
 
   return (
     <form action={acao} noValidate className="space-y-7">
+      {proximo ? <input type="hidden" name="proximo" value={proximo} /> : null}
       <header className="space-y-2">
         <h1 className="text-[25px] font-extrabold tracking-[-0.02em] text-ink">
           {t.titulo}
@@ -132,7 +136,7 @@ export function FormularioCadastro({
       <p className="text-center text-[13.5px] font-medium text-ink-3">
         {t.jaTemConta}{" "}
         <Link
-          href="/entrar"
+          href={proximo ? `/entrar?proximo=${encodeURIComponent(proximo)}` : "/entrar"}
           className="font-semibold text-brand transition hover:text-brand-hover"
         >
           {t.entrar}

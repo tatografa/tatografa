@@ -11,7 +11,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Reps Club",
     short_name: "Reps Club",
     description:
-      "Poste o treino, siga quem treina com você e junte pontos.",
+      "Registre o treino, pontue a cada dia e desafie a sua turma.",
     start_url: "/app",
     scope: "/",
     display: "standalone",

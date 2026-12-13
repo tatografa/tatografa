@@ -1,4 +1,4 @@
-import { MessageCircle } from "lucide-react";
+import { MessageCircle, Users } from "lucide-react";
 import Link from "next/link";
 
 import { Avatar } from "@/components/avatar";
@@ -67,6 +67,28 @@ export function CartaoDaPublicacao({
           </span>
         </Link>
       </header>
+
+      {/*
+        Os desafios em que o registro entrou. O RLS de \`publicacao_grupos\` só
+        devolve os grupos de que quem olha é membro: um amigo que não está no
+        grupo vê o registro do perfil sem saber de que desafio ele também é.
+      */}
+      {p.grupos.length ? (
+        <ul className="flex flex-wrap gap-1.5 px-4 pt-3">
+          {p.grupos.map((g) => (
+            <li key={g.id}>
+              <Link
+                href={`/app/grupos/${g.id}`}
+                aria-label={preencher(t.publicacao.noGrupo, { nome: g.nome })}
+                className="inline-flex min-h-8 max-w-full items-center gap-1.5 rounded-pill bg-canvas-sunken px-2.5 text-[12.5px] font-semibold text-ink-2 hover:text-ink"
+              >
+                <Users aria-hidden size={14} className="shrink-0" />
+                <span className="truncate">{g.nome}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : null}
 
       <Link href={`/app/p/${p.id}`} className="block px-4 pt-3 pb-3">
         <div className="flex items-start justify-between gap-3">

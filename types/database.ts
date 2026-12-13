@@ -1,10 +1,3 @@
-/**
- * Tipos gerados a partir do schema do Supabase. NÃO EDITE À MÃO.
- *
- * Para regerar depois de uma migration, use o MCP do Supabase
- * (`generate_typescript_types`) ou a CLI:
- *   npx supabase gen types typescript --project-id <ref> > types/database.ts
- */
 export type Json =
   | string
   | number
@@ -14,8 +7,10 @@ export type Json =
   | Json[]
 
 export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.15"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -30,6 +25,7 @@ export type Database = {
           student_id: string
           trainer_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           duration_minutes?: number
@@ -82,6 +78,7 @@ export type Database = {
           trainer_id: string
           weight_kg: number | null
         }
+        ComputedFields: never
         Insert: {
           body_fat_pct?: number | null
           created_at?: string
@@ -127,6 +124,46 @@ export type Database = {
           },
         ]
       }
+      comentarios: {
+        Row: {
+          autor_id: string
+          created_at: string
+          id: string
+          publicacao_id: string
+          texto: string
+        }
+        ComputedFields: never
+        Insert: {
+          autor_id: string
+          created_at?: string
+          id?: string
+          publicacao_id: string
+          texto: string
+        }
+        Update: {
+          autor_id?: string
+          created_at?: string
+          id?: string
+          publicacao_id?: string
+          texto?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comentarios_autor_id_fkey"
+            columns: ["autor_id"]
+            isOneToOne: false
+            referencedRelation: "perfis"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comentarios_publicacao_id_fkey"
+            columns: ["publicacao_id"]
+            isOneToOne: false
+            referencedRelation: "publicacoes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       contatos_do_site: {
         Row: {
           created_at: string
@@ -140,6 +177,7 @@ export type Database = {
           telefone: string
           tem_personal: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -166,6 +204,40 @@ export type Database = {
         }
         Relationships: []
       }
+      curtidas: {
+        Row: {
+          created_at: string
+          perfil_id: string
+          publicacao_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          perfil_id: string
+          publicacao_id: string
+        }
+        Update: {
+          created_at?: string
+          perfil_id?: string
+          publicacao_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "curtidas_perfil_id_fkey"
+            columns: ["perfil_id"]
+            isOneToOne: false
+            referencedRelation: "perfis"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "curtidas_publicacao_id_fkey"
+            columns: ["publicacao_id"]
+            isOneToOne: false
+            referencedRelation: "publicacoes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       exercises: {
         Row: {
           created_at: string
@@ -181,6 +253,7 @@ export type Database = {
           trainer_id: string
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           default_rest_seconds?: number
@@ -232,6 +305,7 @@ export type Database = {
           safety_notes: string | null
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           default_rest_seconds?: number
           description?: string | null
@@ -258,6 +332,109 @@ export type Database = {
         }
         Relationships: []
       }
+      grupo_membros: {
+        Row: {
+          entrou_em: string
+          grupo_id: string
+          perfil_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          entrou_em?: string
+          grupo_id: string
+          perfil_id: string
+        }
+        Update: {
+          entrou_em?: string
+          grupo_id?: string
+          perfil_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "grupo_membros_grupo_id_fkey"
+            columns: ["grupo_id"]
+            isOneToOne: false
+            referencedRelation: "grupos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "grupo_membros_perfil_id_fkey"
+            columns: ["perfil_id"]
+            isOneToOne: false
+            referencedRelation: "perfis"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      grupos: {
+        Row: {
+          convite: string
+          created_at: string
+          dono_id: string
+          fim: string
+          id: string
+          inicio: string
+          nome: string
+        }
+        ComputedFields: never
+        Insert: {
+          convite?: string
+          created_at?: string
+          dono_id: string
+          fim: string
+          id?: string
+          inicio: string
+          nome: string
+        }
+        Update: {
+          convite?: string
+          created_at?: string
+          dono_id?: string
+          fim?: string
+          id?: string
+          inicio?: string
+          nome?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "grupos_dono_id_fkey"
+            columns: ["dono_id"]
+            isOneToOne: false
+            referencedRelation: "perfis"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      integracoes: {
+        Row: {
+          chave_cifrada: string
+          conectado_em: string
+          perfil_id: string
+          provedor: string
+        }
+        ComputedFields: never
+        Insert: {
+          chave_cifrada: string
+          conectado_em?: string
+          perfil_id: string
+          provedor: string
+        }
+        Update: {
+          chave_cifrada?: string
+          conectado_em?: string
+          perfil_id?: string
+          provedor?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "integracoes_perfil_id_fkey"
+            columns: ["perfil_id"]
+            isOneToOne: false
+            referencedRelation: "perfis"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       invites: {
         Row: {
           accepted_at: string | null
@@ -269,6 +446,7 @@ export type Database = {
           token: string
           trainer_id: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           created_at?: string
@@ -299,326 +477,6 @@ export type Database = {
           },
         ]
       }
-      comentarios: {
-        Row: {
-          autor_id: string
-          created_at: string
-          id: string
-          publicacao_id: string
-          texto: string
-        }
-        Insert: {
-          autor_id: string
-          created_at?: string
-          id?: string
-          publicacao_id: string
-          texto: string
-        }
-        Update: {
-          autor_id?: string
-          created_at?: string
-          id?: string
-          publicacao_id?: string
-          texto?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "comentarios_autor_id_fkey"
-            columns: ["autor_id"]
-            isOneToOne: false
-            referencedRelation: "perfis"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "comentarios_publicacao_id_fkey"
-            columns: ["publicacao_id"]
-            isOneToOne: false
-            referencedRelation: "publicacoes"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      curtidas: {
-        Row: {
-          created_at: string
-          perfil_id: string
-          publicacao_id: string
-        }
-        Insert: {
-          created_at?: string
-          perfil_id: string
-          publicacao_id: string
-        }
-        Update: {
-          created_at?: string
-          perfil_id?: string
-          publicacao_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "curtidas_perfil_id_fkey"
-            columns: ["perfil_id"]
-            isOneToOne: false
-            referencedRelation: "perfis"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "curtidas_publicacao_id_fkey"
-            columns: ["publicacao_id"]
-            isOneToOne: false
-            referencedRelation: "publicacoes"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      integracoes: {
-        Row: {
-          chave_cifrada: string
-          conectado_em: string
-          perfil_id: string
-          provedor: string
-        }
-        Insert: {
-          chave_cifrada: string
-          conectado_em?: string
-          perfil_id: string
-          provedor: string
-        }
-        Update: {
-          chave_cifrada?: string
-          conectado_em?: string
-          perfil_id?: string
-          provedor?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "integracoes_perfil_id_fkey"
-            columns: ["perfil_id"]
-            isOneToOne: false
-            referencedRelation: "perfis"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      perfis: {
-        Row: {
-          avatar_path: string | null
-          bio: string | null
-          created_at: string
-          id: string
-          nome: string
-          usuario: string
-        }
-        Insert: {
-          avatar_path?: string | null
-          bio?: string | null
-          created_at?: string
-          id: string
-          nome: string
-          usuario: string
-        }
-        Update: {
-          avatar_path?: string | null
-          bio?: string | null
-          created_at?: string
-          id?: string
-          nome?: string
-          usuario?: string
-        }
-        Relationships: []
-      }
-      pontos: {
-        Row: {
-          created_at: string
-          id: string
-          motivo: string
-          perfil_id: string
-          publicacao_id: string | null
-          quantidade: number
-        }
-        Insert: {
-          created_at?: string
-          id?: string
-          motivo: string
-          perfil_id: string
-          publicacao_id?: string | null
-          quantidade: number
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          motivo?: string
-          perfil_id?: string
-          publicacao_id?: string | null
-          quantidade?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "pontos_perfil_id_fkey"
-            columns: ["perfil_id"]
-            isOneToOne: false
-            referencedRelation: "perfis"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      publicacao_exercicios: {
-        Row: {
-          catalogo_id: string | null
-          id: string
-          nome: string
-          posicao: number
-          publicacao_id: string
-        }
-        Insert: {
-          catalogo_id?: string | null
-          id?: string
-          nome: string
-          posicao: number
-          publicacao_id: string
-        }
-        Update: {
-          catalogo_id?: string | null
-          id?: string
-          nome?: string
-          posicao?: number
-          publicacao_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "publicacao_exercicios_catalogo_id_fkey"
-            columns: ["catalogo_id"]
-            isOneToOne: false
-            referencedRelation: "exercises_catalog"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "publicacao_exercicios_publicacao_id_fkey"
-            columns: ["publicacao_id"]
-            isOneToOne: false
-            referencedRelation: "publicacoes"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      publicacao_series: {
-        Row: {
-          carga_kg: number | null
-          exercicio_id: string
-          id: string
-          posicao: number
-          repeticoes: number | null
-        }
-        Insert: {
-          carga_kg?: number | null
-          exercicio_id: string
-          id?: string
-          posicao: number
-          repeticoes?: number | null
-        }
-        Update: {
-          carga_kg?: number | null
-          exercicio_id?: string
-          id?: string
-          posicao?: number
-          repeticoes?: number | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "publicacao_series_exercicio_id_fkey"
-            columns: ["exercicio_id"]
-            isOneToOne: false
-            referencedRelation: "publicacao_exercicios"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      publicacoes: {
-        Row: {
-          created_at: string
-          dia: string
-          duracao_min: number | null
-          externo_id: string | null
-          fonte: string
-          foto_path: string | null
-          id: string
-          iniciado_em: string | null
-          legenda: string | null
-          perfil_id: string
-          pontos_ganhos: number
-          titulo: string
-        }
-        Insert: {
-          created_at?: string
-          dia: string
-          duracao_min?: number | null
-          externo_id?: string | null
-          fonte?: string
-          foto_path?: string | null
-          id?: string
-          iniciado_em?: string | null
-          legenda?: string | null
-          perfil_id: string
-          pontos_ganhos?: number
-          titulo: string
-        }
-        Update: {
-          created_at?: string
-          dia?: string
-          duracao_min?: number | null
-          externo_id?: string | null
-          fonte?: string
-          foto_path?: string | null
-          id?: string
-          iniciado_em?: string | null
-          legenda?: string | null
-          perfil_id?: string
-          pontos_ganhos?: number
-          titulo?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "publicacoes_perfil_id_fkey"
-            columns: ["perfil_id"]
-            isOneToOne: false
-            referencedRelation: "perfis"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      seguidores: {
-        Row: {
-          created_at: string
-          seguido_id: string
-          seguidor_id: string
-        }
-        Insert: {
-          created_at?: string
-          seguido_id: string
-          seguidor_id: string
-        }
-        Update: {
-          created_at?: string
-          seguido_id?: string
-          seguidor_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "seguidores_seguido_id_fkey"
-            columns: ["seguido_id"]
-            isOneToOne: false
-            referencedRelation: "perfis"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "seguidores_seguidor_id_fkey"
-            columns: ["seguidor_id"]
-            isOneToOne: false
-            referencedRelation: "perfis"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       lista_de_espera: {
         Row: {
           created_at: string
@@ -626,6 +484,7 @@ export type Database = {
           id: string
           perfil: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -652,6 +511,7 @@ export type Database = {
           total_weeks: number
           trainer_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           goal?: Database["public"]["Enums"]["training_goal"] | null
@@ -691,6 +551,73 @@ export type Database = {
           },
         ]
       }
+      perfis: {
+        Row: {
+          avatar_path: string | null
+          bio: string | null
+          created_at: string
+          id: string
+          nome: string
+          privado: boolean
+          usuario: string
+        }
+        ComputedFields: never
+        Insert: {
+          avatar_path?: string | null
+          bio?: string | null
+          created_at?: string
+          id: string
+          nome: string
+          privado?: boolean
+          usuario: string
+        }
+        Update: {
+          avatar_path?: string | null
+          bio?: string | null
+          created_at?: string
+          id?: string
+          nome?: string
+          privado?: boolean
+          usuario?: string
+        }
+        Relationships: []
+      }
+      pontos: {
+        Row: {
+          created_at: string
+          id: string
+          motivo: string
+          perfil_id: string
+          publicacao_id: string | null
+          quantidade: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          motivo: string
+          perfil_id: string
+          publicacao_id?: string | null
+          quantidade: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          motivo?: string
+          perfil_id?: string
+          publicacao_id?: string | null
+          quantidade?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pontos_perfil_id_fkey"
+            columns: ["perfil_id"]
+            isOneToOne: false
+            referencedRelation: "perfis"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       post_comments: {
         Row: {
           author_id: string
@@ -699,6 +626,7 @@ export type Database = {
           id: string
           post_id: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body: string
@@ -729,6 +657,7 @@ export type Database = {
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           post_id: string
@@ -759,6 +688,7 @@ export type Database = {
           student_id: string
           visibility: Database["public"]["Enums"]["post_visibility"]
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           created_at?: string
@@ -779,17 +709,212 @@ export type Database = {
         }
         Relationships: [
           {
+            foreignKeyName: "posts_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "workout_sessions"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "posts_student_id_fkey"
             columns: ["student_id"]
             isOneToOne: false
             referencedRelation: "students"
             referencedColumns: ["id"]
           },
+        ]
+      }
+      publicacao_exercicios: {
+        Row: {
+          catalogo_id: string | null
+          id: string
+          nome: string
+          posicao: number
+          publicacao_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          catalogo_id?: string | null
+          id?: string
+          nome: string
+          posicao: number
+          publicacao_id: string
+        }
+        Update: {
+          catalogo_id?: string | null
+          id?: string
+          nome?: string
+          posicao?: number
+          publicacao_id?: string
+        }
+        Relationships: [
           {
-            foreignKeyName: "posts_session_id_fkey"
-            columns: ["session_id"]
+            foreignKeyName: "publicacao_exercicios_catalogo_id_fkey"
+            columns: ["catalogo_id"]
             isOneToOne: false
-            referencedRelation: "workout_sessions"
+            referencedRelation: "exercises_catalog"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "publicacao_exercicios_publicacao_id_fkey"
+            columns: ["publicacao_id"]
+            isOneToOne: false
+            referencedRelation: "publicacoes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      publicacao_grupos: {
+        Row: {
+          grupo_id: string
+          publicacao_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          grupo_id: string
+          publicacao_id: string
+        }
+        Update: {
+          grupo_id?: string
+          publicacao_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "publicacao_grupos_grupo_id_fkey"
+            columns: ["grupo_id"]
+            isOneToOne: false
+            referencedRelation: "grupos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "publicacao_grupos_publicacao_id_fkey"
+            columns: ["publicacao_id"]
+            isOneToOne: false
+            referencedRelation: "publicacoes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      publicacao_series: {
+        Row: {
+          carga_kg: number | null
+          exercicio_id: string
+          id: string
+          posicao: number
+          repeticoes: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          carga_kg?: number | null
+          exercicio_id: string
+          id?: string
+          posicao: number
+          repeticoes?: number | null
+        }
+        Update: {
+          carga_kg?: number | null
+          exercicio_id?: string
+          id?: string
+          posicao?: number
+          repeticoes?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "publicacao_series_exercicio_id_fkey"
+            columns: ["exercicio_id"]
+            isOneToOne: false
+            referencedRelation: "publicacao_exercicios"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      publicacoes: {
+        Row: {
+          created_at: string
+          dia: string
+          duracao_min: number | null
+          externo_id: string | null
+          fonte: string
+          foto_path: string | null
+          id: string
+          iniciado_em: string | null
+          legenda: string | null
+          no_perfil: boolean
+          perfil_id: string
+          pontos_ganhos: number
+          titulo: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          dia: string
+          duracao_min?: number | null
+          externo_id?: string | null
+          fonte?: string
+          foto_path?: string | null
+          id?: string
+          iniciado_em?: string | null
+          legenda?: string | null
+          no_perfil?: boolean
+          perfil_id: string
+          pontos_ganhos?: number
+          titulo: string
+        }
+        Update: {
+          created_at?: string
+          dia?: string
+          duracao_min?: number | null
+          externo_id?: string | null
+          fonte?: string
+          foto_path?: string | null
+          id?: string
+          iniciado_em?: string | null
+          legenda?: string | null
+          no_perfil?: boolean
+          perfil_id?: string
+          pontos_ganhos?: number
+          titulo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "publicacoes_perfil_id_fkey"
+            columns: ["perfil_id"]
+            isOneToOne: false
+            referencedRelation: "perfis"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      seguidores: {
+        Row: {
+          created_at: string
+          seguido_id: string
+          seguidor_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          seguido_id: string
+          seguidor_id: string
+        }
+        Update: {
+          created_at?: string
+          seguido_id?: string
+          seguidor_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "seguidores_seguido_id_fkey"
+            columns: ["seguido_id"]
+            isOneToOne: false
+            referencedRelation: "perfis"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "seguidores_seguidor_id_fkey"
+            columns: ["seguidor_id"]
+            isOneToOne: false
+            referencedRelation: "perfis"
             referencedColumns: ["id"]
           },
         ]
@@ -805,6 +930,7 @@ export type Database = {
           skipped: boolean
           workout_exercise_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           id?: string
@@ -848,6 +974,7 @@ export type Database = {
           region: Database["public"]["Enums"]["body_region"]
           value_cm: number
         }
+        ComputedFields: never
         Insert: {
           assessment_id: string
           region: Database["public"]["Enums"]["body_region"]
@@ -893,6 +1020,7 @@ export type Database = {
           weight_goal_kg: number | null
           weight_kg: number | null
         }
+        ComputedFields: never
         Insert: {
           avatar_path?: string | null
           biological_profile?:
@@ -959,6 +1087,7 @@ export type Database = {
           user_id: string
           versao: string
         }
+        ComputedFields: never
         Insert: {
           aceito_em?: string
           documento: string
@@ -984,6 +1113,7 @@ export type Database = {
           trainer_id: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -1028,6 +1158,7 @@ export type Database = {
           name: string
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -1064,6 +1195,7 @@ export type Database = {
           technique: string | null
           workout_id: string
         }
+        ComputedFields: never
         Insert: {
           exercise_id: string
           exercise_source: Database["public"]["Enums"]["exercise_source"]
@@ -1110,6 +1242,7 @@ export type Database = {
           student_id: string
           workout_id: string
         }
+        ComputedFields: never
         Insert: {
           duration_seconds?: number | null
           finished_at?: string | null
@@ -1155,6 +1288,7 @@ export type Database = {
           notes: string | null
           position: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1188,14 +1322,6 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      publicar_treino: {
-        Args: { p: Json }
-        Returns: Json
-      }
-      usuario_disponivel: {
-        Args: { p_usuario: string }
-        Returns: boolean
-      }
       alunos_por_mes: {
         Args: { p_meses?: number }
         Returns: {
@@ -1214,9 +1340,6 @@ export type Database = {
           id: string
         }[]
       }
-      entrar_na_lista:
-        | { Args: { p_email: string }; Returns: undefined }
-        | { Args: { p_email: string; p_perfil: string }; Returns: undefined }
       convite_por_token: {
         Args: { p_token: string }
         Returns: {
@@ -1224,6 +1347,10 @@ export type Database = {
           nome: string
           personal: string
         }[]
+      }
+      criar_grupo: {
+        Args: { p_fim: string; p_inicio: string; p_nome: string }
+        Returns: string
       }
       dias_de_treino: {
         Args: { p_student_id: string }
@@ -1235,10 +1362,11 @@ export type Database = {
         Args: { p_mesocycle_id: string; p_name: string; p_student_id: string }
         Returns: string
       }
-      duplicar_treino: {
-        Args: { p_workout_id: string }
-        Returns: string
-      }
+      duplicar_treino: { Args: { p_workout_id: string }; Returns: string }
+      entrar_na_lista:
+        | { Args: { p_email: string }; Returns: undefined }
+        | { Args: { p_email: string; p_perfil: string }; Returns: undefined }
+      entrar_no_grupo: { Args: { p_convite: string }; Returns: string }
       enviar_reavaliacao: {
         Args: {
           p_assessment_id: string
@@ -1252,18 +1380,29 @@ export type Database = {
         }
         Returns: undefined
       }
+      feed_ids: {
+        Args: { p_limite?: number }
+        Returns: {
+          id: string
+        }[]
+      }
+      grupo_por_convite: {
+        Args: { p_convite: string }
+        Returns: {
+          dono: string
+          fim: string
+          id: string
+          inicio: string
+          ja_sou_membro: boolean
+          membros: number
+          nome: string
+        }[]
+      }
       nomes_no_feed: {
         Args: { p_ids: string[] }
         Returns: {
           id: string
           name: string
-        }[]
-      }
-      sessoes_na_semana: {
-        Args: { p_ate: string; p_de: string }
-        Returns: {
-          student_id: string
-          total: number
         }[]
       }
       progressoes_da_carteira: {
@@ -1281,11 +1420,13 @@ export type Database = {
           ultima_em: string
         }[]
       }
-      series_por_programa: {
-        Args: { p_mesocycle_id: string }
+      publicar_treino: { Args: { p: Json }; Returns: Json }
+      ranking_do_grupo: {
+        Args: { p_grupo: string }
         Returns: {
-          total: number
-          workout_exercise_id: string
+          dias: number
+          perfil_id: string
+          pontos: number
         }[]
       }
       series_por_exercicio: {
@@ -1295,18 +1436,25 @@ export type Database = {
           workout_exercise_id: string
         }[]
       }
+      series_por_programa: {
+        Args: { p_mesocycle_id: string }
+        Returns: {
+          total: number
+          workout_exercise_id: string
+        }[]
+      }
+      sessoes_na_semana: {
+        Args: { p_ate: string; p_de: string }
+        Returns: {
+          student_id: string
+          total: number
+        }[]
+      }
       sessoes_por_dia: {
         Args: { p_ate: string; p_de: string }
         Returns: {
           dia: string
           total: number
-        }[]
-      }
-      ultima_sessao_por_aluno: {
-        Args: Record<PropertyKey, never>
-        Returns: {
-          finished_at: string
-          student_id: string
         }[]
       }
       treinos_feitos_na_semana: {
@@ -1316,6 +1464,14 @@ export type Database = {
           workout_id: string
         }[]
       }
+      ultima_sessao_por_aluno: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          finished_at: string
+          student_id: string
+        }[]
+      }
+      usuario_disponivel: { Args: { p_usuario: string }; Returns: boolean }
     }
     Enums: {
       appointment_status: "agendada" | "realizada" | "faltou" | "cancelada"
@@ -1334,7 +1490,6 @@ export type Database = {
       exercise_source: "catalog" | "custom"
       experience_level: "iniciante" | "intermediario" | "avancado"
       mesocycle_status: "ativo" | "concluido" | "arquivado"
-      post_visibility: "personal" | "publico"
       muscle_group:
         | "peito"
         | "costas"
@@ -1350,14 +1505,15 @@ export type Database = {
         | "abdomen"
         | "lombar"
         | "cardio"
+      post_visibility: "personal" | "publico"
       student_goal: "massa" | "gordura" | "condicionamento" | "saude"
+      student_status: "convidado" | "ativo" | "inativo"
       training_goal:
         | "hipertrofia"
         | "forca"
         | "resistencia"
         | "emagrecimento"
         | "condicionamento"
-      student_status: "convidado" | "ativo" | "inativo"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1365,19 +1521,122 @@ export type Database = {
   }
 }
 
-type DefaultSchema = Database["public"]
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
 
-export type Tables<T extends keyof DefaultSchema["Tables"]> =
-  DefaultSchema["Tables"][T]["Row"]
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
 
-export type TablesInsert<T extends keyof DefaultSchema["Tables"]> =
-  DefaultSchema["Tables"][T]["Insert"]
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R
+      }
+      ? R
+      : never
+    : never
 
-export type TablesUpdate<T extends keyof DefaultSchema["Tables"]> =
-  DefaultSchema["Tables"][T]["Update"]
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I
+      }
+      ? I
+      : never
+    : never
 
-export type Enums<T extends keyof DefaultSchema["Enums"]> =
-  DefaultSchema["Enums"][T]
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U
+      }
+      ? U
+      : never
+    : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never) = never,
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never
 
 export const Constants = {
   public: {
@@ -1399,7 +1658,6 @@ export const Constants = {
       exercise_source: ["catalog", "custom"],
       experience_level: ["iniciante", "intermediario", "avancado"],
       mesocycle_status: ["ativo", "concluido", "arquivado"],
-      post_visibility: ["personal", "publico"],
       muscle_group: [
         "peito",
         "costas",
@@ -1416,7 +1674,9 @@ export const Constants = {
         "lombar",
         "cardio",
       ],
+      post_visibility: ["personal", "publico"],
       student_goal: ["massa", "gordura", "condicionamento", "saude"],
+      student_status: ["convidado", "ativo", "inativo"],
       training_goal: [
         "hipertrofia",
         "forca",
@@ -1424,7 +1684,6 @@ export const Constants = {
         "emagrecimento",
         "condicionamento",
       ],
-      student_status: ["convidado", "ativo", "inativo"],
     },
   },
 } as const

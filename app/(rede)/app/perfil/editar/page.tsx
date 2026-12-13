@@ -8,7 +8,7 @@ import { iniciaisDe } from "@/lib/domain/nome";
 import { textosDaRede } from "@/lib/i18n/rede-servidor";
 import { urlAssinada } from "@/lib/queries/avatar";
 
-import { FormularioDoPerfil, TrocaDeFoto } from "./formulario";
+import { ContaPrivada, FormularioDoPerfil, TrocaDeFoto } from "./formulario";
 
 export default async function EditarPerfil() {
   const eu = await exigirPerfil();
@@ -23,6 +23,11 @@ export default async function EditarPerfil() {
       <Card className="space-y-5">
         <TrocaDeFoto foto={foto} iniciais={iniciaisDe(eu.nome)} />
         <FormularioDoPerfil nome={eu.nome} usuario={eu.usuario} bio={eu.bio ?? ""} />
+      </Card>
+
+      <Card className="space-y-3">
+        <h2 className="eyebrow text-ink-3">{t.editar.privacidade}</h2>
+        <ContaPrivada privado={eu.privado} />
       </Card>
 
       <Card className="space-y-2">

@@ -5,9 +5,14 @@ import type { Idioma } from "@/lib/domain/idioma";
  * página (servidor) e o aviso de cookies (cliente) leem daqui.
  *
  * **O que ela promete é o que existe hoje**, e o que ainda não existe vem dito
- * como "em breve": a loja de pontos, o cartão Reps e a conexão com relógios e
- * apps de treino (o Hevy saiu do ar em 29/11, a pedido do Otávio). Anunciar como pronto o que não está é a mesma mentira das
- * capturas do protótipo (01/10).
+ * como "em breve": os outros modos de desafio (ligas por frequência, volume e
+ * recordes) e a conexão com relógios e apps de treino. Anunciar como pronto o
+ * que não está é a mesma mentira das capturas do protótipo (01/10).
+ *
+ * **Posicionamento de 13/12 (pedido do Otávio): clube de desafios e diário de
+ * treino, não rede social aberta.** O texto só entrou depois de existirem os
+ * grupos fechados, o ranking por desafio e a conta privada (migration 0058). O
+ * cartão Reps saiu da página: é estratégia, não promessa para quem chega.
  */
 export type TextosDaLanding = {
   descricao: string;
@@ -22,7 +27,7 @@ export type TextosDaLanding = {
   fechamento: { titulo: string; texto: string };
   rodape: { termos: string; privacidade: string; cookies: string };
   /** O treino de exemplo do celular do herói. Ilustração, não pessoa real. */
-  exemplo: { nome: string; usuario: string; quando: string; titulo: string; meta: string; exercicios: [string, string][]; pontos: string; curtidas: string };
+  exemplo: { nome: string; usuario: string; quando: string; titulo: string; meta: string; exercicios: [string, string][]; pontos: string; curtidas: string; grupo: string };
   cookies: {
     regiao: string;
     titulo: string;
@@ -34,45 +39,45 @@ export type TextosDaLanding = {
 };
 
 const pt: TextosDaLanding = {
-  descricao: "A rede social de quem treina musculação: poste o treino, siga quem treina com você e junte pontos.",
+  descricao: "Clube de desafios e diário de treino de musculação: registre o treino com foto e cargas, pontue a cada dia e desafie a sua turma.",
   navegacao: { principal: "Navegação principal", rodape: "Rodapé", idioma: "Idioma" },
   entrar: "Entrar",
   criarConta: "Criar conta grátis",
   heroi: {
-    selo: "Rede social de treino",
-    titulo: "Treinou? Posta. Pontua.",
-    apoio: "Poste a foto e os exercícios do treino, siga quem treina com você e junte pontos a cada dia de academia.",
-    demonstracao: "Exemplo de publicação no Reps Club: um treino de peito e tríceps com foto, exercícios e pontos.",
+    selo: "Clube de desafios e diário de treino",
+    titulo: "Treinou? Registra. Pontua.",
+    apoio: "Registre a foto do treino, anote suas cargas e desafie sua turma a manter a constância na academia.",
+    demonstracao: "Exemplo de registro no Reps Club: um treino de peito e tríceps com foto, exercícios, cargas e pontos, feito num desafio.",
   },
   comoFunciona: {
     selo: "Como funciona",
-    titulo: "Seu treino merece plateia.",
+    titulo: "Seu treino vale ponto. Sua constância vence o desafio.",
     passos: [
-      { titulo: "Poste o treino", texto: "A foto da academia, o nome do treino e os exercícios — com as séries, se quiser." },
-      { titulo: "Siga a sua turma", texto: "Quem treina com você aparece no seu feed. Curta, comente, cobre quem sumiu." },
-      { titulo: "Junte pontos", texto: "Cada dia treinado e postado com foto vale pontos. A constância vira saldo." },
+      { titulo: "Registre o treino", texto: "Tire a foto do treino pago e anote seus exercícios, séries e cargas — rápido, direto no app." },
+      { titulo: "Desafie sua turma", texto: "Crie um grupo fechado com seus amigos ou parceiros de treino. Acompanhe o ranking, cobre quem faltou e comemore novos recordes." },
+      { titulo: "Junte pontos e evolua", texto: "Cada dia treinado e registrado soma pontos no ranking. A constância vira hábito, e cada carga fica anotada no seu diário." },
     ],
   },
   pontos: {
     selo: "Pontos",
-    titulo: "Constância vira saldo.",
-    texto: "Os pontos registram o que você fez, dia após dia. Regra simples, a mesma para todo mundo:",
+    titulo: "Constância vira pontuação.",
+    texto: "Os pontos medem sua disciplina dia após dia e definem sua posição nos desafios. Regra simples, a mesma para todo mundo:",
     regras: [
-      "+10 por dia treinado, postado com foto",
-      "+5 quando a publicação lista os exercícios",
-      "Conta uma publicação por dia",
+      "+10 por dia treinado, registrado com foto",
+      "+5 quando o registro lista os exercícios e cargas",
+      "Conta um registro por dia",
     ],
   },
   integracoes: {
     selo: "Em breve · relógio e apps",
     titulo: "Traga o treino que você já registra.",
-    texto: "Em breve você conecta o relógio ou o app onde anota o treino e posta com exercícios, séries e carga já preenchidos.",
+    texto: "Em breve você conecta o relógio ou o app onde anota o treino e importa exercícios, séries e carga automaticamente.",
     emBreve: "Hevy, Garmin, Apple Watch e Android",
   },
   futuro: {
-    selo: "Em breve",
-    titulo: "Pontos que viram produto. E desconto no cartão Reps.",
-    texto: "Os pontos que você junta agora vão poder ser trocados por produtos fitness e por desconto no cartão Reps, o cartão da comunidade.",
+    selo: "Em breve · Novidades",
+    titulo: "Novos modos de desafio para sua turma.",
+    texto: "Em breve você poderá criar ligas personalizadas por frequência semanal, volume total levantado ou recordes pessoais (PRs) com seus amigos.",
   },
   fechamento: { titulo: "O próximo treino já conta.", texto: "Crie a conta em menos de um minuto." },
   rodape: { termos: "Termos", privacidade: "Privacidade", cookies: "Cookies" },
@@ -88,7 +93,8 @@ const pt: TextosDaLanding = {
       ["Tríceps na polia", "4 séries · 25 kg × 12"],
     ],
     pontos: "+15 pontos",
-    curtidas: "24 curtidas",
+    curtidas: "24 apoios",
+    grupo: "Constância de dezembro",
   },
   cookies: {
     regiao: "Aviso de cookies",
@@ -102,45 +108,45 @@ const pt: TextosDaLanding = {
 };
 
 const en: TextosDaLanding = {
-  descricao: "The social network for people who lift: post your workout, follow the people you train with and earn points.",
+  descricao: "A challenge club and training diary for lifters: log your workout with photo and weights, score every day and challenge your crew.",
   navegacao: { principal: "Main navigation", rodape: "Footer", idioma: "Language" },
   entrar: "Sign in",
   criarConta: "Create a free account",
   heroi: {
-    selo: "Social network for training",
-    titulo: "Trained? Post it. Score.",
-    apoio: "Post your workout photo and exercises, follow the people you train with and earn points for every gym day.",
-    demonstracao: "Example of a Reps Club post: a chest and triceps workout with a photo, exercises and points.",
+    selo: "Challenge club and training diary",
+    titulo: "Trained? Log it. Score.",
+    apoio: "Log your workout photo, note your weights and challenge your crew to stay consistent at the gym.",
+    demonstracao: "Example of a Reps Club log: a chest and triceps workout with a photo, exercises, weights and points, logged in a challenge.",
   },
   comoFunciona: {
     selo: "How it works",
-    titulo: "Your workout deserves an audience.",
+    titulo: "Your workout scores points. Your consistency wins the challenge.",
     passos: [
-      { titulo: "Post the workout", texto: "Your gym photo, the workout name and the exercises — with sets, if you like." },
-      { titulo: "Follow your crew", texto: "The people you train with show up in your feed. Like, comment, nudge whoever went missing." },
-      { titulo: "Earn points", texto: "Every day you train and post with a photo earns points. Consistency becomes a balance." },
+      { titulo: "Log the workout", texto: "Snap a photo of the workout you just crushed and note your exercises, sets and weights — fast, right in the app." },
+      { titulo: "Challenge your crew", texto: "Create a closed group with your friends or training partners. Follow the leaderboard, call out whoever skipped and celebrate new records." },
+      { titulo: "Score and progress", texto: "Every day you train and log adds points on the leaderboard. Consistency becomes a habit, and every weight is noted in your diary." },
     ],
   },
   pontos: {
     selo: "Points",
-    titulo: "Consistency becomes a balance.",
-    texto: "Points record what you did, day after day. A simple rule, the same for everyone:",
+    titulo: "Consistency becomes a score.",
+    texto: "Points measure your discipline day after day and set your place in the challenges. A simple rule, the same for everyone:",
     regras: [
-      "+10 for each day you train and post with a photo",
-      "+5 when the post lists the exercises",
-      "One post counts per day",
+      "+10 for each day you train, logged with a photo",
+      "+5 when the log lists the exercises and weights",
+      "One log counts per day",
     ],
   },
   integracoes: {
     selo: "Coming soon · watch and apps",
     titulo: "Bring in the workout you already log.",
-    texto: "Soon you'll connect the watch or app where you log your training and post with exercises, sets and weights already filled in.",
+    texto: "Soon you'll connect the watch or app where you log your training and import exercises, sets and weights automatically.",
     emBreve: "Hevy, Garmin, Apple Watch and Android",
   },
   futuro: {
-    selo: "Coming soon",
-    titulo: "Points that turn into products. And discounts on the Reps card.",
-    texto: "The points you earn now will be redeemable for fitness products and for discounts on the Reps card, the community's card.",
+    selo: "Coming soon · What's new",
+    titulo: "New challenge modes for your crew.",
+    texto: "Soon you'll be able to create custom leagues by weekly frequency, total volume lifted or personal records (PRs) with your friends.",
   },
   fechamento: { titulo: "Your next workout already counts.", texto: "Create your account in under a minute." },
   rodape: { termos: "Terms", privacidade: "Privacy", cookies: "Cookies" },
@@ -156,7 +162,8 @@ const en: TextosDaLanding = {
       ["Cable triceps", "4 sets · 25 kg × 12"],
     ],
     pontos: "+15 points",
-    curtidas: "24 likes",
+    curtidas: "24 cheers",
+    grupo: "December consistency",
   },
   cookies: {
     regiao: "Cookie notice",
@@ -170,45 +177,45 @@ const en: TextosDaLanding = {
 };
 
 const es: TextosDaLanding = {
-  descricao: "La red social de quienes entrenan musculación: publica tu entrenamiento, sigue a quien entrena contigo y junta puntos.",
+  descricao: "Club de desafíos y diario de entrenamiento de musculación: registra el entrenamiento con foto y pesos, suma puntos cada día y desafía a tu grupo.",
   navegacao: { principal: "Navegación principal", rodape: "Pie de página", idioma: "Idioma" },
   entrar: "Entrar",
   criarConta: "Crear cuenta gratis",
   heroi: {
-    selo: "Red social de entrenamiento",
-    titulo: "¿Entrenaste? Publica. Suma.",
-    apoio: "Publica la foto y los ejercicios del entrenamiento, sigue a quien entrena contigo y junta puntos cada día de gimnasio.",
-    demonstracao: "Ejemplo de publicación en Reps Club: un entrenamiento de pecho y tríceps con foto, ejercicios y puntos.",
+    selo: "Club de desafíos y diario de entrenamiento",
+    titulo: "¿Entrenaste? Registra. Suma.",
+    apoio: "Registra la foto del entrenamiento, anota tus pesos y desafía a tu grupo a mantener la constancia en el gimnasio.",
+    demonstracao: "Ejemplo de registro en Reps Club: un entrenamiento de pecho y tríceps con foto, ejercicios, pesos y puntos, hecho en un desafío.",
   },
   comoFunciona: {
     selo: "Cómo funciona",
-    titulo: "Tu entrenamiento merece público.",
+    titulo: "Tu entrenamiento suma puntos. Tu constancia gana el desafío.",
     passos: [
-      { titulo: "Publica el entrenamiento", texto: "La foto del gimnasio, el nombre del entrenamiento y los ejercicios — con las series, si quieres." },
-      { titulo: "Sigue a tu grupo", texto: "Quien entrena contigo aparece en tu feed. Da me gusta, comenta, reclama a quien desapareció." },
-      { titulo: "Junta puntos", texto: "Cada día entrenado y publicado con foto suma puntos. La constancia se vuelve saldo." },
+      { titulo: "Registra el entrenamiento", texto: "Saca la foto del entrenamiento cumplido y anota tus ejercicios, series y pesos — rápido, directo en la app." },
+      { titulo: "Desafía a tu grupo", texto: "Crea un grupo cerrado con tus amigos o compañeros de entrenamiento. Sigue el ranking, reclama a quien faltó y celebra nuevos récords." },
+      { titulo: "Suma puntos y evoluciona", texto: "Cada día entrenado y registrado suma puntos en el ranking. La constancia se vuelve hábito, y cada peso queda anotado en tu diario." },
     ],
   },
   pontos: {
     selo: "Puntos",
-    titulo: "La constancia se vuelve saldo.",
-    texto: "Los puntos registran lo que hiciste, día tras día. Una regla simple, la misma para todos:",
+    titulo: "La constancia se vuelve puntuación.",
+    texto: "Los puntos miden tu disciplina día tras día y definen tu posición en los desafíos. Una regla simple, la misma para todos:",
     regras: [
-      "+10 por cada día entrenado y publicado con foto",
-      "+5 cuando la publicación lista los ejercicios",
-      "Cuenta una publicación por día",
+      "+10 por cada día entrenado, registrado con foto",
+      "+5 cuando el registro lista los ejercicios y pesos",
+      "Cuenta un registro por día",
     ],
   },
   integracoes: {
     selo: "Próximamente · reloj y apps",
     titulo: "Trae el entrenamiento que ya registras.",
-    texto: "Pronto conectarás el reloj o la app donde anotas tu entrenamiento y publicarás con ejercicios, series y peso ya completos.",
+    texto: "Pronto conectarás el reloj o la app donde anotas tu entrenamiento e importarás ejercicios, series y peso automáticamente.",
     emBreve: "Hevy, Garmin, Apple Watch y Android",
   },
   futuro: {
-    selo: "Próximamente",
-    titulo: "Puntos que se vuelven productos. Y descuentos en la tarjeta Reps.",
-    texto: "Los puntos que juntas ahora podrán canjearse por productos fitness y por descuentos en la tarjeta Reps, la tarjeta de la comunidad.",
+    selo: "Próximamente · Novedades",
+    titulo: "Nuevos modos de desafío para tu grupo.",
+    texto: "Pronto podrás crear ligas personalizadas por frecuencia semanal, volumen total levantado o récords personales (PRs) con tus amigos.",
   },
   fechamento: { titulo: "Tu próximo entrenamiento ya cuenta.", texto: "Crea tu cuenta en menos de un minuto." },
   rodape: { termos: "Términos", privacidade: "Privacidad", cookies: "Cookies" },
@@ -224,7 +231,8 @@ const es: TextosDaLanding = {
       ["Tríceps en polea", "4 series · 25 kg × 12"],
     ],
     pontos: "+15 puntos",
-    curtidas: "24 me gusta",
+    curtidas: "24 apoyos",
+    grupo: "Constancia de diciembre",
   },
   cookies: {
     regiao: "Aviso de cookies",

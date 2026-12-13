@@ -22,7 +22,7 @@ export default async function Publicacao({ params, searchParams }: PageProps<"/a
   const { id } = await params;
   if (!pareceUuid(id)) notFound();
 
-  const [[p], comentarios] = await Promise.all([lerPublicacoes({ id }, eu.id, 1), lerComentarios(id)]);
+  const [[p], comentarios] = await Promise.all([lerPublicacoes({ id }, eu.id, { limite: 1 }), lerComentarios(id)]);
   if (!p) notFound();
 
   const recemPublicada = (await searchParams).pontos;

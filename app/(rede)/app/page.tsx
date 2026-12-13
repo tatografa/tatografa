@@ -21,7 +21,19 @@ export default async function Feed() {
 
   return (
     <main>
-      <Cabecalho titulo={t.feed.titulo} marca />
+      <Cabecalho
+        titulo={t.feed.titulo}
+        marca
+        acao={
+          <Link
+            href="/app/explorar"
+            aria-label={t.nav.explorar}
+            className="flex size-11 items-center justify-center rounded-full text-ink-2 transition hover:bg-canvas-sunken hover:text-ink"
+          >
+            <Search aria-hidden size={22} />
+          </Link>
+        }
+      />
 
       {soMinhas ? (
         <Card className="mb-4 space-y-3">

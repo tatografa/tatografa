@@ -64,6 +64,17 @@ export function formatos(idioma: Idioma) {
       const m = minutos % 60;
       return m ? `${h}h${String(m).padStart(2, "0")}` : `${h}h`;
     },
+    /**
+     * Um dia de calendário (coluna `date`, "2026-12-13") curto: "13 de dez".
+     * Formatado em UTC de propósito: o texto já **é** o dia, e passá-lo pelo
+     * fuso de São Paulo o empurraria para o dia anterior.
+     */
+    diaDoCalendario: (data: string) =>
+      semPontoFinal(
+        new Intl.DateTimeFormat(locale, { timeZone: "UTC", day: "numeric", month: "short" }).format(
+          new Date(`${data.slice(0, 10)}T00:00:00Z`),
+        ),
+      ),
     /** "29 de novembro de 2026". */
     dataPorExtenso: (iso: string) =>
       new Intl.DateTimeFormat(locale, {

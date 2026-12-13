@@ -70,6 +70,15 @@ export async function publicar(_anterior: EstadoDaPublicacao, formData: FormData
   // se diria importado de um app que nunca conferimos.
   const fonte = "manual";
 
+  // Destino: o perfil e/ou grupos. Quem confere que o grupo é meu é
+  // `publicar_treino` (grupo_alheio); aqui só se recusa o envio sem destino,
+  // antes de subir uma foto à toa.
+  const noPerfil = formData.get("no_perfil") === "on";
+  const grupos = Array.from(new Set(formData.getAll("grupos").map(String))).filter((g) =>
+    /^[0-9a-f-]{36}$/.test(g),
+  );
+  if (!noPerfil && !grupos.length) return { erro: e.destino };
+
   const supabase = await createClient();
 
   const nomes = Array.from(new Set(lista.map((x) => x.nome)));
@@ -98,6 +107,8 @@ export async function publicar(_anterior: EstadoDaPublicacao, formData: FormData
       foto_path: fotoPath,
       duracao_min: Number.isInteger(duracao) && duracao >= 1 && duracao <= 600 ? duracao : null,
       fonte,
+      no_perfil: noPerfil,
+      grupos,
       exercicios: lista.map((x) => ({
         nome: x.nome,
         catalogo_id: catalogo.get(x.nome) ?? null,
@@ -108,7 +119,7 @@ export async function publicar(_anterior: EstadoDaPublicacao, formData: FormData
 
   if (error || !data) {
     if (fotoPath) await supabase.storage.from("publicacoes").remove([fotoPath]);
-    return { erro: e.generico };
+    return { erro: error?.message.includes("sem_destino") ? e.destino : e.generico };
   }
 
   const resultado = data as { id: string; pontos: number };

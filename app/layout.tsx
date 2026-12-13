@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   // define título próprio. Uma página que voltar a definir troca o nome da aba.
   title: "Reps Club",
   description:
-    "A rede social de quem treina musculação: poste o treino, siga quem treina com você e junte pontos.",
+    "Clube de desafios e diário de treino de musculação: registre o treino com foto e cargas, pontue a cada dia e desafie a sua turma.",
   // O iOS não lê o manifest: o nome da tela inicial sai daqui, e o ícone de
   // `app/apple-icon.png`. Os ícones são todos por convenção de arquivo
   // (`favicon.ico`, `icon.svg`, `apple-icon.png`): um `icons` aqui **substitui**

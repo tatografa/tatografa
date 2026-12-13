@@ -92,7 +92,11 @@ export function FormularioLogin({
 
       <p className="text-center text-[13.5px] font-medium text-ink-3">
         {t.semConta}{" "}
-        <Link href="/cadastro" className="font-semibold text-brand transition hover:text-brand-hover">
+        {/* O destino atravessa o cadastro: quem abriu um convite de grupo sem
+            conta precisa voltar a ele depois de criar a conta. */}
+        <Link
+          href={proximo ? `/cadastro?proximo=${encodeURIComponent(proximo)}` : "/cadastro"}
+          className="font-semibold text-brand transition hover:text-brand-hover">
           {t.criarConta}
         </Link>
       </p>

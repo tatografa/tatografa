@@ -32,21 +32,27 @@ export type CartaoDaPublicacao = {
   curtidas: number;
   curtiEu: boolean;
   comentarios: number;
+  /** Está no perfil do autor (além de, ou em vez de, grupos). */
+  noPerfil: boolean;
+  /** Os grupos onde foi registrado — só os de que quem olha é membro (RLS). */
+  grupos: { id: string; nome: string }[];
 };
 
 /** As colunas de uma pessoa, embutidas onde ela aparece (autor, comentário). */
 type PerfilEmbutido = { id: string; usuario: string; nome: string; avatar_path: string | null };
 
-const COLUNAS = `id, perfil_id, titulo, legenda, foto_path, duracao_min, created_at, fonte, pontos_ganhos,
-  autor:perfis!publicacoes_perfil_id_fkey(id, usuario, nome, avatar_path),
+const BASE = `id, perfil_id, titulo, legenda, foto_path, duracao_min, created_at, fonte, pontos_ganhos, no_perfil,
   publicacao_exercicios(nome, posicao, publicacao_series(posicao, repeticoes, carga_kg)),
+  publicacao_grupos(grupo:grupos(id, nome)),
   curtidas(count), comentarios(count)` as const;
 
+const COLUNAS = `${BASE}, autor:perfis!publicacoes_perfil_id_fkey(id, usuario, nome, avatar_path)` as const;
+
 /** As mesmas, com o autor obrigatório (`!inner`): é o que deixa filtrar pelo @. */
-const COLUNAS_POR_USUARIO = `id, perfil_id, titulo, legenda, foto_path, duracao_min, created_at, fonte, pontos_ganhos,
-  autor:perfis!publicacoes_perfil_id_fkey!inner(id, usuario, nome, avatar_path),
-  publicacao_exercicios(nome, posicao, publicacao_series(posicao, repeticoes, carga_kg)),
-  curtidas(count), comentarios(count)` as const;
+const COLUNAS_POR_USUARIO = `${BASE}, autor:perfis!publicacoes_perfil_id_fkey!inner(id, usuario, nome, avatar_path)` as const;
+
+/** As mesmas, com o vínculo ao grupo obrigatório: só os registros feitos num grupo. */
+const COLUNAS_DO_GRUPO = `${COLUNAS}, no_grupo:publicacao_grupos!inner(grupo_id)` as const;
 
 /** Monta a pessoa com a foto já assinada (o mapa vem de `urlsAssinadas`). */
 function pessoaDe(p: PerfilEmbutido | null, id: string, fotos: Map<string, string>): Pessoa {
@@ -59,24 +65,40 @@ function pessoaDe(p: PerfilEmbutido | null, id: string, fotos: Map<string, strin
  * `perfis`): o perfil público busca as publicações **ao mesmo tempo** que o
  * cabeçalho, em vez de esperar o id do dono para começar.
  */
-type Filtro = { autores: readonly string[] } | { todas: true } | { id: string } | { usuario: string };
+type Filtro =
+  | { autores: readonly string[] }
+  | { todas: true }
+  | { id: string }
+  | { usuario: string }
+  /** Ids já escolhidos e ordenados (o feed): a ordem deles é a da tela. */
+  | { ids: readonly string[] }
+  /** Os registros feitos num grupo. */
+  | { grupo: string };
+
+/** `soNoPerfil`: só o que está no perfil (Explorar, perfil de outra pessoa). */
+type Opcoes = { limite?: number; soNoPerfil?: boolean };
 
 export async function lerPublicacoes(
   filtro: Filtro,
   meuId: string,
-  limite = 30,
+  { limite = 30, soNoPerfil = false }: Opcoes = {},
 ): Promise<CartaoDaPublicacao[]> {
   if ("autores" in filtro && !filtro.autores.length) return [];
+  if ("ids" in filtro && !filtro.ids.length) return [];
   const supabase = await createClient();
 
-  let consulta = supabase
-    .from("publicacoes")
-    .select("usuario" in filtro ? COLUNAS_POR_USUARIO : COLUNAS)
-    .order("created_at", { ascending: false })
-    .limit(limite);
+  // Três formas de consulta, uma por junção; o resto dos filtros é igual.
+  let consulta =
+    "usuario" in filtro
+      ? supabase.from("publicacoes").select(COLUNAS_POR_USUARIO).eq("autor.usuario", filtro.usuario.toLowerCase())
+      : "grupo" in filtro
+        ? supabase.from("publicacoes").select(COLUNAS_DO_GRUPO).eq("no_grupo.grupo_id", filtro.grupo)
+        : supabase.from("publicacoes").select(COLUNAS);
+  consulta = consulta.order("created_at", { ascending: false }).limit(limite);
   if ("autores" in filtro) consulta = consulta.in("perfil_id", [...filtro.autores]);
   if ("id" in filtro) consulta = consulta.eq("id", filtro.id);
-  if ("usuario" in filtro) consulta = consulta.eq("autor.usuario", filtro.usuario.toLowerCase());
+  if ("ids" in filtro) consulta = consulta.in("id", [...filtro.ids]);
+  if (soNoPerfil) consulta = consulta.eq("no_perfil", true);
 
   const { data, error } = await consulta;
   if (error) throw error;
@@ -112,6 +134,10 @@ export async function lerPublicacoes(
     curtidas: l.curtidas[0]?.count ?? 0,
     curtiEu: curti.has(l.id),
     comentarios: l.comentarios[0]?.count ?? 0,
+    noPerfil: l.no_perfil,
+    grupos: l.publicacao_grupos
+      .map((pg) => pg.grupo)
+      .filter((g): g is { id: string; nome: string } => Boolean(g)),
   }));
 }
 
@@ -126,10 +152,14 @@ export const idsQueSigo = cache(async function idsQueSigo(meuId: string): Promis
   return (data ?? []).map((s) => s.seguido_id);
 });
 
-/** O feed: quem eu sigo e eu, mais recentes primeiro. */
+/** O feed: eu, quem eu sigo e os meus grupos, mais recentes primeiro. */
 export async function lerFeed(meuId: string): Promise<CartaoDaPublicacao[]> {
-  const sigo = await idsQueSigo(meuId);
-  return lerPublicacoes({ autores: [meuId, ...sigo] }, meuId);
+  // Quem escolhe é o banco (`feed_ids`, 0058): os meus, os do perfil de quem eu
+  // sigo que eu posso ver, e os dos meus grupos.
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("feed_ids", { p_limite: 30 });
+  if (error) throw error;
+  return lerPublicacoes({ ids: (data ?? []).map((l) => l.id) }, meuId);
 }
 
 /**
@@ -214,20 +244,28 @@ export type PerfilPublico = Pessoa & {
   seguidores: number;
   seguindo: number;
   sigoEle: boolean;
+  /** Conta privada: os registros do perfil só para amigos (0058). */
+  privado: boolean;
+  /** Quem olha pode ver os registros do perfil? (dono, conta pública ou amigos) */
+  registrosVisiveis: boolean;
 };
 
 export async function lerPerfil(usuario: string, meuId: string): Promise<PerfilPublico | null> {
   const supabase = await createClient();
   const { data: perfil, error } = await supabase
     .from("perfis")
-    .select("id, usuario, nome, bio, avatar_path")
+    .select("id, usuario, nome, bio, avatar_path, privado")
     .eq("usuario", usuario.toLowerCase())
     .maybeSingle();
   if (error) throw error;
   if (!perfil) return null;
 
-  const [treinos, seguidores, seguindo, sigo, fotos] = await Promise.all([
-    supabase.from("publicacoes").select("id", { count: "exact", head: true }).eq("perfil_id", perfil.id),
+  const meu = perfil.id === meuId;
+  // Treinos do perfil: os que estão no perfil (registros só de grupo não
+  // contam aqui); para o dono, todos os dele.
+  const contaTreinos = supabase.from("publicacoes").select("id", { count: "exact", head: true }).eq("perfil_id", perfil.id);
+  const [treinos, seguidores, seguindo, sigo, meSegue, fotos] = await Promise.all([
+    meu ? contaTreinos : contaTreinos.eq("no_perfil", true),
     supabase.from("seguidores").select("seguidor_id", { count: "exact", head: true }).eq("seguido_id", perfil.id),
     supabase.from("seguidores").select("seguido_id", { count: "exact", head: true }).eq("seguidor_id", perfil.id),
     supabase
@@ -236,8 +274,17 @@ export async function lerPerfil(usuario: string, meuId: string): Promise<PerfilP
       .eq("seguidor_id", meuId)
       .eq("seguido_id", perfil.id)
       .maybeSingle(),
+    supabase
+      .from("seguidores")
+      .select("seguidor_id")
+      .eq("seguidor_id", perfil.id)
+      .eq("seguido_id", meuId)
+      .maybeSingle(),
     urlsAssinadas("avatares", [perfil.avatar_path]),
   ]);
+  // Amigos: um segue o outro. É a mesma regra de `private.sao_amigos`; aqui só
+  // decide o que a tela explica — quem filtra os registros é o RLS.
+  const amigos = Boolean(sigo.data) && Boolean(meSegue.data);
 
   return {
     id: perfil.id,
@@ -249,6 +296,8 @@ export async function lerPerfil(usuario: string, meuId: string): Promise<PerfilP
     seguidores: seguidores.count ?? 0,
     seguindo: seguindo.count ?? 0,
     sigoEle: Boolean(sigo.data),
+    privado: perfil.privado,
+    registrosVisiveis: meu || !perfil.privado || amigos,
   };
 }
 

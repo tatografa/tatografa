@@ -90,3 +90,17 @@ export async function removerFoto(): Promise<void> {
   if (!error) await supabase.storage.from("avatares").remove([eu.avatar_path]);
   revalidatePath("/app", "layout");
 }
+
+/**
+ * Conta privada: os registros do perfil passam a aparecer só para amigos
+ * (seguir de volta). Quem decide quem vê é o RLS de `publicacoes` (0058); esta
+ * ação só vira a chave. Devolve se gravou, para o interruptor desfazer a troca
+ * otimista quando não gravou.
+ */
+export async function mudarPrivacidade(privado: boolean): Promise<boolean> {
+  const eu = await exigirPerfil();
+  const supabase = await createClient();
+  const { error } = await supabase.from("perfis").update({ privado: privado === true }).eq("id", eu.id);
+  revalidatePath("/app", "layout");
+  return !error;
+}

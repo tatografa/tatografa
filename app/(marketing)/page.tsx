@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { Camera, CreditCard, Gift, Heart, MessageCircle, Plug, Trophy, Users } from "lucide-react";
+import { Camera, Heart, MessageCircle, Plug, Swords, Trophy, Users } from "lucide-react";
 
 import { AvisoDeCookies, PreferenciasDeCookies } from "@/components/landing/aviso-de-cookies";
 import { Logo } from "@/components/logo";
@@ -31,7 +31,7 @@ const ICONES_DOS_PASSOS = [Camera, Users, Trophy];
  * capturas antigas (`public/landing/`) mostravam o painel do personal, que saiu
  * — e captura de produto que não existe mais é anúncio falso.
  *
- * O que não existe ainda — loja de pontos, cartão Reps, relógios e apps —
+ * O que não existe ainda — os outros modos de desafio, relógios e apps —
  * aparece como "em breve", nunca como pronto.
  */
 export default async function LandingPage({ searchParams }: { searchParams: Promise<Busca> }) {
@@ -144,8 +144,8 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
           </article>
           <article aria-labelledby="titulo-futuro" className="lp-surge rounded-[24px] bg-canvas p-7">
             <span aria-hidden className="mb-5 flex gap-2 text-brand">
-              <Gift size={22} />
-              <CreditCard size={22} />
+              <Trophy size={22} />
+              <Swords size={22} />
             </span>
             <p className="eyebrow mb-2.5 text-ink-4">{t.futuro.selo}</p>
             <h2 id="titulo-futuro" className="mb-3 text-[26px] leading-[1.15] font-black tracking-[-0.02em]">
@@ -214,7 +214,12 @@ function CelularDeExemplo({ t }: { t: TextosDaLanding }) {
               </span>
             </span>
           </div>
-          <div className="px-3.5 pt-2.5 pb-2.5">
+          <p className="px-3.5 pt-2.5">
+            <span className="inline-flex items-center gap-1 rounded-pill bg-canvas-sunken px-2 py-0.5 text-[10.5px] font-semibold text-ink-2">
+              <Users size={11} /> {e.grupo}
+            </span>
+          </p>
+          <div className="px-3.5 pt-2 pb-2.5">
             <p className="flex items-start justify-between gap-2">
               <span className="text-[15px] font-extrabold text-ink">{e.titulo}</span>
               <span className="mt-0.5 shrink-0 rounded-pill bg-brand-soft px-2 py-0.5 font-mono text-[10px] font-bold text-brand">{e.pontos}</span>

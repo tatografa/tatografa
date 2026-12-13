@@ -8,7 +8,7 @@ import { useRede } from "@/components/rede/provedor";
 import { Button, Input, Textarea } from "@/components/ui";
 import { prepararFoto } from "@/lib/imagem";
 
-import { removerFoto, salvarPerfil, trocarFoto, type EstadoDoPerfil } from "./actions";
+import { mudarPrivacidade, removerFoto, salvarPerfil, trocarFoto, type EstadoDoPerfil } from "./actions";
 
 const INICIAL: EstadoDoPerfil = {};
 
@@ -111,6 +111,54 @@ export function TrocaDeFoto({ foto, iniciais }: { foto: string | null; iniciais:
           </p>
         ) : null}
       </div>
+    </div>
+  );
+}
+
+/**
+ * O interruptor da conta privada. Troca na hora, sem botão "Salvar" (como a
+ * foto), e volta atrás se o servidor não gravou.
+ */
+export function ContaPrivada({ privado }: { privado: boolean }) {
+  const { t } = useRede();
+  const [ligado, setLigado] = useState(privado);
+  const [mudando, iniciar] = useTransition();
+
+  return (
+    <div className="flex items-start gap-3">
+      <div className="min-w-0 flex-1">
+        <p id="conta-privada" className="text-[15px] font-semibold text-ink">
+          {t.editar.contaPrivada}
+        </p>
+        <p id="conta-privada-ajuda" className="mt-0.5 text-[13px] leading-relaxed text-ink-3">
+          {t.editar.contaPrivadaAjuda}
+        </p>
+      </div>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={ligado}
+        aria-labelledby="conta-privada"
+        aria-describedby="conta-privada-ajuda"
+        disabled={mudando}
+        onClick={() => {
+          const novo = !ligado;
+          setLigado(novo);
+          iniciar(async () => {
+            if (!(await mudarPrivacidade(novo))) setLigado(!novo);
+          });
+        }}
+        className={`relative mt-0.5 inline-flex h-8 w-[52px] shrink-0 items-center rounded-full transition-colors disabled:opacity-60 ${
+          ligado ? "bg-brand" : "bg-border-strong"
+        }`}
+      >
+        <span
+          aria-hidden
+          className={`absolute left-1 size-6 rounded-full bg-surface shadow-cartao transition-transform ${
+            ligado ? "translate-x-5" : ""
+          }`}
+        />
+      </button>
     </div>
   );
 }

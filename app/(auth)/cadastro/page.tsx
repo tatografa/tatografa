@@ -7,7 +7,7 @@ import { FormularioCadastro } from "./formulario-cadastro";
 export default async function CadastroPage({
   searchParams,
 }: PageProps<"/cadastro">) {
-  const { lang } = await searchParams;
+  const { lang, proximo } = await searchParams;
   const idioma = await idiomaAtual(typeof lang === "string" ? lang : undefined);
   const t = TEXTOS_DA_AUTENTICACAO[idioma];
   return (
@@ -15,6 +15,7 @@ export default async function CadastroPage({
       textos={t.cadastro}
       aceite={t.aceite}
       dicaDaSenha={dicaDaSenha(idioma)}
+      proximo={typeof proximo === "string" ? proximo : undefined}
     />
   );
 }

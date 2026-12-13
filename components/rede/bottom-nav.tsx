@@ -1,6 +1,6 @@
 "use client";
 
-import { Compass, House, Plus, Trophy, User } from "lucide-react";
+import { House, Plus, Trophy, User, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -9,11 +9,11 @@ import { cn } from "@/lib/utils";
 
 import { useRede } from "./provedor";
 
-type Rotulo = "feed" | "explorar" | "publicar" | "pontos" | "perfil";
+type Rotulo = "feed" | "grupos" | "publicar" | "pontos" | "perfil";
 
 const ICONES: Record<Rotulo, typeof House> = {
   feed: House,
-  explorar: Compass,
+  grupos: Users,
   publicar: Plus,
   pontos: Trophy,
   perfil: User,
@@ -25,7 +25,8 @@ const VAO = 6;
 
 /**
  * O menu de baixo: a pílula escura do protótipo A6, agora com cinco itens e o
- * "Postar treino" no meio — é a ação pela qual a rede existe.
+ * "Postar treino" no meio — é a ação pela qual a rede existe. Desde os desafios
+ * (0058) a segunda aba é **Grupos**; buscar pessoas virou a lupa do feed.
  *
  * **O vermelho é a aba aberta, e só ela** (decisão de 09/10): um círculo que
  * desliza até ela. Os nomes vão no `aria-label`, que é o que o leitor de tela
@@ -46,7 +47,7 @@ export function BottomNav({ usuario }: { usuario: string }) {
 
   const abas: { rotulo: Rotulo; href: string; tambem?: string[] }[] = [
     { rotulo: "feed", href: "/app" },
-    { rotulo: "explorar", href: "/app/explorar" },
+    { rotulo: "grupos", href: "/app/grupos" },
     { rotulo: "publicar", href: "/app/publicar" },
     { rotulo: "pontos", href: "/app/pontos" },
     { rotulo: "perfil", href: `/app/u/${usuario}`, tambem: ["/app/perfil"] },

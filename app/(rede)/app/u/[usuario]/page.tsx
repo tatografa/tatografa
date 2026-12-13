@@ -1,4 +1,4 @@
-import { Plug, Settings } from "lucide-react";
+import { Lock, Plug, Settings } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -9,7 +9,7 @@ import { classesDeBotao } from "@/components/ui";
 import { exigirUsuario } from "@/lib/auth/session";
 import { iniciaisDe } from "@/lib/domain/nome";
 import { textosDaRede } from "@/lib/i18n/rede-servidor";
-import { forma } from "@/lib/i18n/texto";
+import { forma, preencher } from "@/lib/i18n/texto";
 import { lerPerfil, lerPublicacoes } from "@/lib/queries/rede";
 
 /**
@@ -31,6 +31,10 @@ export default async function PerfilPublico({ params }: PageProps<"/app/u/[usuar
   if (!perfil) notFound();
 
   const meu = perfil.id === eu.id;
+  // No perfil dos outros, só o que foi registrado no perfil: o registro feito
+  // só num grupo é do grupo, mesmo quando quem olha está nele. No meu, tudo —
+  // é o meu diário, e o selo diz onde cada registro entrou.
+  const registros = meu ? publicacoes : publicacoes.filter((p) => p.noPerfil);
 
   // Seguidores e seguindo abrem a lista de quem é; treinos já estão logo abaixo.
   const numeros = [
@@ -78,7 +82,14 @@ export default async function PerfilPublico({ params }: PageProps<"/app/u/[usuar
         </div>
 
         <h1 className="mt-3 text-[19px] font-extrabold tracking-[-0.01em] text-ink">{perfil.nome}</h1>
-        <p className="text-[14px] text-ink-3">@{perfil.usuario}</p>
+        <p className="flex flex-wrap items-center gap-x-2 text-[14px] text-ink-3">
+          <span>@{perfil.usuario}</span>
+          {perfil.privado ? (
+            <span className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-ink-3">
+              <Lock aria-hidden size={13} /> {t.perfil.privada}
+            </span>
+          ) : null}
+        </p>
         {perfil.bio ? <p className="mt-2 text-[14px] leading-relaxed whitespace-pre-line text-ink-2">{perfil.bio}</p> : null}
 
         <div className="mt-4 flex gap-2">
@@ -97,9 +108,17 @@ export default async function PerfilPublico({ params }: PageProps<"/app/u/[usuar
         </div>
       </section>
 
-      {publicacoes.length ? (
+      {!perfil.registrosVisiveis ? (
+        <div className="rounded-card border border-dashed border-border px-4 py-8 text-center">
+          <Lock aria-hidden size={22} className="mx-auto text-ink-3" />
+          <p className="mt-2 text-[15px] font-bold text-ink">{t.perfil.privadaTitulo}</p>
+          <p className="mt-1 text-[13.5px] leading-relaxed text-ink-3">
+            {preencher(t.perfil.privadaApoio, { usuario: perfil.usuario })}
+          </p>
+        </div>
+      ) : registros.length ? (
         <div className="space-y-4">
-          {publicacoes.map((p, i) => (
+          {registros.map((p, i) => (
             <CartaoDaPublicacao key={p.id} p={p} t={t} f={f} prioridade={i === 0} />
           ))}
         </div>

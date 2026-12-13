@@ -21,7 +21,7 @@ export default async function Explorar({ searchParams }: PageProps<"/app/explora
   const [sigo, encontradas, recentes] = await Promise.all([
     idsQueSigo(eu.id),
     q ? buscarPessoas(q) : Promise.resolve([]),
-    q ? Promise.resolve([]) : lerPublicacoes({ todas: true }, eu.id, 20),
+    q ? Promise.resolve([]) : lerPublicacoes({ todas: true }, eu.id, { limite: 20, soNoPerfil: true }),
   ]);
   const seguidos = new Set(sigo);
 

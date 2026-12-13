@@ -218,3 +218,30 @@ export function FormularioEsqueleto({ voltar = false }: { voltar?: boolean }) {
     </Tela>
   );
 }
+
+/** Um desafio: voltar, nome, datas, o botão de registrar e as linhas do ranking. */
+export function GrupoEsqueleto() {
+  return (
+    <Tela className="space-y-5">
+      <div>
+        <Voltar />
+        <Bloco className="h-7 w-48" />
+        <Bloco className="mt-2 h-3.5 w-56" />
+        <Bloco className="mt-4 h-11 w-full rounded-button" />
+      </div>
+      <div aria-hidden className="divide-y divide-border-soft rounded-card border border-border-soft bg-surface">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="flex items-center gap-3 px-4 py-3">
+            <Bloco className="h-4 w-5" />
+            <Bloco className="size-9 rounded-full" />
+            <div className="flex-1 space-y-2">
+              <Bloco className="h-3.5 w-32" />
+              <Bloco className="h-3 w-16" />
+            </div>
+            <Bloco className="h-4 w-12" />
+          </div>
+        ))}
+      </div>
+    </Tela>
+  );
+}

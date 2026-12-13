@@ -72,18 +72,18 @@ export const O_QUE_MUDOU_TRADUZIDO: Record<
 > = {
   pt: null,
   en: {
-    versao: "2026-11-29",
+    versao: "2026-12-13",
     oQueMudou:
-      "Reps Club became a social network for training. Your profile (name, @, bio and photo) and what you post can now be seen by anyone with a Reps Club account, and followers and points come in. Points are not money: today they record your consistency. The terms and the policy explain each thing.",
+      "Challenge groups and private accounts are here. You choose where each log shows up: on your profile (for everyone, or only friends if your account is private) and/or in a closed group that only members see, with a points leaderboard. The terms and the policy explain who sees what.",
     oQueNaoMuda:
-      "Your account, email and password stay the same. To join the network, confirm that you've read the new text.",
+      "Your account, your logs and your points stay as they are: nothing you've already posted changed who sees it. To continue, confirm that you've read the new text.",
   },
   es: {
-    versao: "2026-11-29",
+    versao: "2026-12-13",
     oQueMudou:
-      "Reps Club se convirtió en una red social de entrenamiento. Tu perfil (nombre, @, bio y foto) y lo que publiques pasan a ser vistos por cualquier persona con cuenta en Reps Club, y llegan los seguidores y los puntos. Los puntos no son dinero: hoy registran tu constancia. Los términos y la política explican cada cosa.",
+      "Llegaron los grupos de desafío y la cuenta privada. Tú eliges dónde aparece cada registro: en tu perfil (para todos, o solo para amigos si tu cuenta es privada) y/o en un grupo cerrado que solo ven sus miembros, con ranking por puntos. Los términos y la política explican quién ve cada cosa.",
     oQueNaoMuda:
-      "Tu cuenta, tu correo y tu contraseña siguen siendo los mismos. Para entrar a la red, confirma que leíste el texto nuevo.",
+      "Tu cuenta, tus registros y tus puntos siguen como están: nada de lo que ya publicaste cambió de quién lo ve. Para seguir, confirma que leíste el texto nuevo.",
   },
 };
 

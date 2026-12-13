@@ -9,7 +9,8 @@
 ## Visão
 
 **Desde 29/11/2026, uma rede social de treino de musculação** (referências: GymRats e
-Hevy). Quem treina posta o treino — a foto, os exercícios e as séries —, segue quem
+Hevy) — **posicionada desde 13/12 como "clube de desafios e diário de treino"**:
+grupos fechados com ranking por desafio e conta privada. Quem treina posta o treino — a foto, os exercícios e as séries —, segue quem
 treina com ela, curte e comenta, e **ganha pontos** a cada dia treinado e postado. A
 estratégia: rede engajada → pontos trocados por produtos fitness ou desconto no
 **cartão Reps** (fintech que nasce da comunidade). Plano e milestones:
@@ -81,6 +82,7 @@ Fatias verticais do `docs/plan/milestones.md`. Todo milestone é validável pelo
 | M3 | Fase 3 · Social e reavaliação | Feed, fotos, reavaliação física, agenda | **validado em campo** |
 | M4 | Fase 4 · Pronto para o piloto | PWA, estados vazios/erro, e-mails, termos | **feito · piloto encerrado no pivô** |
 | M5 | Rede social · 1º corte | Cadastro aberto, perfil, seguir, postar treino, feed, pontos, Hevy | **no ar (29/11) · a validar em campo** |
+| M5.1 | Clube de desafios | Grupos fechados, ranking por desafio, conta privada, landing nova | **no ar (13/12) · a validar em campo** |
 | M6–M10 | Rede social | Garmin, app nativo, desafios, loja de pontos, cartão | planejado (`docs/plan/rede-social.md`) |
 
 > **O M3 foi validado em campo em 15-16/09/2026**, em duas rodadas: 106 de 115 passos
@@ -304,6 +306,25 @@ Provar que funciona sem o Otávio ler código:
   primeira foto da tela com prioridade. Migration **0057**: índices de
   `curtidas.perfil_id` e `comentarios.autor_id`. **Regra daqui em diante: rota nova no
   app nasce com `loading.tsx`, e escrita nova invalida o app.**
+- **[2026-12-13, pedido do Otávio]** **Clube de desafios e diário de treino: grupos
+  fechados, ranking por desafio e conta privada — construídos antes de a landing
+  prometê-los** (`docs/plan/grupos-e-desafios.md`). O texto novo da landing falava
+  de grupo fechado e ranking, que não existiam; o Otávio escolheu construir antes.
+  **Quem vê:** perfil público → todos com conta; conta privada → só **amigos
+  (seguir mútuo, sem fila de pedidos)**; registro num grupo → só o grupo. Cada
+  registro vai ao perfil e/ou a grupos (`no_perfil` + `publicacao_grupos`), e
+  quem decide é o RLS de `publicacoes` (migration **0058**): exercícios, séries,
+  curtidas e comentários herdam a visibilidade por `exists`, e curtir/comentar
+  exige ver. **Desafio tem início e fim** e entra-se por **link de convite** (32
+  hex, trocável pelo dono — o antigo morre na hora); o ranking
+  (`ranking_do_grupo`, invoker) soma os registros feitos no grupo dentro das datas
+  com a regra de sempre, um dia uma vez; empate divide a posição. Membro e vínculo
+  só nascem por função (`entrar_no_grupo`, `publicar_treino`), nunca por insert.
+  32 provas no banco e o fluxo inteiro no navegador com duas contas. **Grupos
+  virou a 2ª aba; Explorar virou a lupa do feed.** O convite atravessa login,
+  cadastro e o link de confirmação (`?proximo=`). Termos e política em
+  **`2026-12-13`**. **Regra daqui em diante: toda leitura nova de publicação passa
+  pelo RLS — nunca filtrar visibilidade só na tela.**
 - **[2026-12-13, do teste no iPhone]** **O topo das telas ficava embaixo do relógio.**
   Instalado na tela inicial, o app roda em tela cheia (`statusBarStyle:
   "black-translucent"` e `viewportFit: "cover"`, `app/layout.tsx`): a barra de status

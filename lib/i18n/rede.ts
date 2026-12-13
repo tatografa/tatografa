@@ -20,6 +20,7 @@ export type TextosDaRede = {
     publicar: string;
     pontos: string;
     perfil: string;
+    grupos: string;
   };
   offline: string;
   carregando: string;
@@ -66,6 +67,7 @@ export type TextosDaRede = {
     apagarTitulo: string;
     apagarApoio: string;
     apagarConfirmar: string;
+    noGrupo: string;
     cancelar: string;
     exercicios: Plural;
     series: Plural;
@@ -103,11 +105,18 @@ export type TextosDaRede = {
     publicando: string;
     previsao: string;
     previsaoSemFoto: string;
+    destino: string;
+    destinoAjuda: string;
+    noPerfil: string;
+    noPerfilPublico: string;
+    noPerfilPrivado: string;
+    noGrupo: string;
     erros: {
       titulo: string;
       foto: string;
       envio: string;
       generico: string;
+      destino: string;
     };
   };
   explorar: {
@@ -136,6 +145,9 @@ export type TextosDaRede = {
     voltarAoPerfil: string;
     semSeguidores: string;
     semSeguindo: string;
+    privada: string;
+    privadaTitulo: string;
+    privadaApoio: string;
   };
   editar: {
     titulo: string;
@@ -155,6 +167,9 @@ export type TextosDaRede = {
     sair: string;
     saindo: string;
     excluir: string;
+    privacidade: string;
+    contaPrivada: string;
+    contaPrivadaAjuda: string;
     erros: {
       nome: string;
       usuario: string;
@@ -191,6 +206,64 @@ export type TextosDaRede = {
     emBreveTitulo: string;
     emBreveApoio: string;
   };
+  grupos: {
+    titulo: string;
+    apoio: string;
+    criar: string;
+    vazioTitulo: string;
+    vazioApoio: string;
+    membros: Plural;
+    faltamParaComecar: Plural;
+    restam: Plural;
+    encerrado: string;
+    periodo: string;
+    novoTitulo: string;
+    nome: string;
+    nomePlaceholder: string;
+    inicio: string;
+    fim: string;
+    criarBotao: string;
+    criando: string;
+    erros: { nome: string; datas: string; generico: string };
+    ranking: string;
+    rankingApoio: string;
+    pts: Plural;
+    dias: Plural;
+    voce: string;
+    registros: string;
+    registrosVazio: string;
+    registrarAqui: string;
+    convidar: string;
+    convidarApoio: string;
+    copiar: string;
+    copiado: string;
+    compartilhar: string;
+    textoDoConvite: string;
+    trocarLink: string;
+    trocarLinkApoio: string;
+    membrosTitulo: string;
+    criou: string;
+    remover: string;
+    removerTitulo: string;
+    removerApoio: string;
+    sair: string;
+    sairTitulo: string;
+    sairApoio: string;
+    apagar: string;
+    apagarTitulo: string;
+    apagarApoio: string;
+    confirmar: string;
+    cancelar: string;
+    entrarTitulo: string;
+    entrarApoio: string;
+    entrar: string;
+    entrando: string;
+    conviteInvalido: string;
+    grupoCheio: string;
+    jaMembro: string;
+    verGrupo: string;
+    voltar: string;
+  };
 };
 
 const pt: TextosDaRede = {
@@ -201,6 +274,7 @@ const pt: TextosDaRede = {
     publicar: "Postar treino",
     pontos: "Pontos",
     perfil: "Perfil",
+    grupos: "Grupos",
   },
   carregando: "Carregando…",
   offline: "Sem conexão. O que você já abriu continua aqui; postar espera o sinal voltar.",
@@ -256,6 +330,7 @@ const pt: TextosDaRede = {
     apagarTitulo: "Apagar esta publicação?",
     apagarApoio: "A foto, os exercícios, as curtidas e os comentários somem. Os pontos que ela rendeu voltam no extrato.",
     apagarConfirmar: "Apagar",
+    noGrupo: "Registrado no grupo {nome}",
     cancelar: "Cancelar",
     exercicios: { um: "1 exercício", outros: "{n} exercícios" },
     series: { um: "1 série", outros: "{n} séries" },
@@ -293,11 +368,18 @@ const pt: TextosDaRede = {
     publicando: "Publicando…",
     previsao: "Se for sua primeira publicação com foto hoje, rende {n} pontos.",
     previsaoSemFoto: "Sem foto, a publicação não rende pontos.",
+    destino: "Onde registrar",
+    destinoAjuda: "Marque um ou mais. Os pontos contam uma vez por dia, onde quer que você registre.",
+    noPerfil: "Meu perfil",
+    noPerfilPublico: "Qualquer pessoa com conta vê",
+    noPerfilPrivado: "Só amigos veem (conta privada)",
+    noGrupo: "Só o grupo vê",
     erros: {
       titulo: "Dê um nome ao treino.",
       foto: "Não conseguimos ler essa foto. Tente outra.",
       envio: "Não conseguimos enviar a foto. Tente de novo.",
       generico: "Não conseguimos publicar agora. Tente de novo.",
+      destino: "Escolha onde registrar.",
     },
   },
   explorar: {
@@ -326,6 +408,9 @@ const pt: TextosDaRede = {
     voltarAoPerfil: "← @{usuario}",
     semSeguidores: "Ninguém segue @{usuario} ainda.",
     semSeguindo: "@{usuario} ainda não segue ninguém.",
+    privada: "Conta privada",
+    privadaTitulo: "Esta conta é privada",
+    privadaApoio: "Os registros aparecem para amigos: quem segue @{usuario} e é seguido de volta.",
   },
   editar: {
     titulo: "Editar perfil",
@@ -345,6 +430,9 @@ const pt: TextosDaRede = {
     sair: "Sair",
     saindo: "Saindo…",
     excluir: "Para excluir sua conta e tudo o que você postou, escreva para contato@repsclub.com.br.",
+    privacidade: "Privacidade",
+    contaPrivada: "Conta privada",
+    contaPrivadaAjuda: "Os registros do seu perfil aparecem só para amigos — quem você segue e te segue de volta. Registro feito num grupo aparece para o grupo de qualquer jeito.",
     erros: {
       nome: "Informe seu nome (até 60 caracteres).",
       usuario: "Use de 3 a 20 caracteres: letras minúsculas, números, ponto e _.",
@@ -381,6 +469,64 @@ const pt: TextosDaRede = {
     emBreveTitulo: "Em breve: trocar pontos",
     emBreveApoio: "Seus pontos vão virar produtos fitness e desconto no cartão Reps. Tudo o que você junta agora conta.",
   },
+  grupos: {
+    titulo: "Grupos",
+    apoio: "Desafios fechados com a sua turma: só quem está no grupo vê os registros e o ranking.",
+    criar: "Criar desafio",
+    vazioTitulo: "Nenhum grupo ainda",
+    vazioApoio: "Crie um desafio, mande o link no WhatsApp e veja quem treina mais.",
+    membros: { um: "1 membro", outros: "{n} membros" },
+    faltamParaComecar: { um: "Começa amanhã", outros: "Começa em {n} dias" },
+    restam: { um: "Último dia", outros: "Faltam {n} dias" },
+    encerrado: "Encerrado",
+    periodo: "{inicio} a {fim}",
+    novoTitulo: "Novo desafio",
+    nome: "Nome do desafio",
+    nomePlaceholder: "Constância de dezembro",
+    inicio: "Começa em",
+    fim: "Termina em",
+    criarBotao: "Criar desafio",
+    criando: "Criando…",
+    erros: { nome: "Dê um nome ao desafio (até 60 caracteres).", datas: "O fim precisa ser no mesmo dia do início ou depois, em até um ano.", generico: "Não conseguimos agora. Tente de novo." },
+    ranking: "Ranking",
+    rankingApoio: "Cada dia com registro no grupo, dentro das datas, vale até 15 pontos: 10 com foto e +5 com exercícios. Um dia conta uma vez.",
+    pts: { um: "1 pt", outros: "{n} pts" },
+    dias: { um: "1 dia", outros: "{n} dias" },
+    voce: "você",
+    registros: "Registros do grupo",
+    registrosVazio: "Ninguém registrou neste desafio ainda. Seja a primeira pessoa.",
+    registrarAqui: "Registrar treino neste desafio",
+    convidar: "Convidar",
+    convidarApoio: "Quem abrir o link entra no grupo.",
+    copiar: "Copiar link",
+    copiado: "Link copiado",
+    compartilhar: "Compartilhar",
+    textoDoConvite: "Bora treinar junto? Entra no meu desafio \"{nome}\" no Reps Club:",
+    trocarLink: "Trocar link",
+    trocarLinkApoio: "O link antigo para de funcionar na hora.",
+    membrosTitulo: "Membros",
+    criou: "criou o desafio",
+    remover: "Remover",
+    removerTitulo: "Remover {nome} do grupo?",
+    removerApoio: "Os registros que essa pessoa já fez continuam no grupo.",
+    sair: "Sair do grupo",
+    sairTitulo: "Sair deste grupo?",
+    sairApoio: "Você deixa de ver os registros e o ranking. O que você já registrou fica no grupo.",
+    apagar: "Apagar grupo",
+    apagarTitulo: "Apagar este grupo?",
+    apagarApoio: "O grupo e o ranking somem para todos. Cada registro continua com quem registrou.",
+    confirmar: "Confirmar",
+    cancelar: "Cancelar",
+    entrarTitulo: "Convite para um desafio",
+    entrarApoio: "{dono} te chamou para treinar junto.",
+    entrar: "Entrar no grupo",
+    entrando: "Entrando…",
+    conviteInvalido: "Este convite não vale mais. Peça um link novo a quem te convidou.",
+    grupoCheio: "Este grupo já tem 100 pessoas.",
+    jaMembro: "Você já está neste grupo.",
+    verGrupo: "Ver o grupo",
+    voltar: "Grupos",
+  },
 };
 
 const en: TextosDaRede = {
@@ -391,6 +537,7 @@ const en: TextosDaRede = {
     publicar: "Post a workout",
     pontos: "Points",
     perfil: "Profile",
+    grupos: "Groups",
   },
   carregando: "Loading…",
   offline: "You're offline. What you've opened stays here; posting waits for the signal.",
@@ -446,6 +593,7 @@ const en: TextosDaRede = {
     apagarTitulo: "Delete this post?",
     apagarApoio: "The photo, exercises, likes and comments go away. The points it earned are reversed in your history.",
     apagarConfirmar: "Delete",
+    noGrupo: "Logged in the group {nome}",
     cancelar: "Cancel",
     exercicios: { um: "1 exercise", outros: "{n} exercises" },
     series: { um: "1 set", outros: "{n} sets" },
@@ -483,11 +631,18 @@ const en: TextosDaRede = {
     publicando: "Posting…",
     previsao: "If it's your first post with a photo today, it earns {n} points.",
     previsaoSemFoto: "Without a photo, the post earns no points.",
+    destino: "Where to log it",
+    destinoAjuda: "Pick one or more. Points count once a day, wherever you log.",
+    noPerfil: "My profile",
+    noPerfilPublico: "Anyone with an account sees it",
+    noPerfilPrivado: "Only friends see it (private account)",
+    noGrupo: "Only the group sees it",
     erros: {
       titulo: "Give the workout a name.",
       foto: "We couldn't read this photo. Try another one.",
       envio: "We couldn't upload the photo. Try again.",
       generico: "We couldn't post right now. Try again.",
+      destino: "Choose where to log it.",
     },
   },
   explorar: {
@@ -516,6 +671,9 @@ const en: TextosDaRede = {
     voltarAoPerfil: "← @{usuario}",
     semSeguidores: "No one follows @{usuario} yet.",
     semSeguindo: "@{usuario} isn't following anyone yet.",
+    privada: "Private account",
+    privadaTitulo: "This account is private",
+    privadaApoio: "Workouts show up for friends: people who follow @{usuario} and are followed back.",
   },
   editar: {
     titulo: "Edit profile",
@@ -535,6 +693,9 @@ const en: TextosDaRede = {
     sair: "Sign out",
     saindo: "Signing out…",
     excluir: "To delete your account and everything you posted, write to contato@repsclub.com.br.",
+    privacidade: "Privacy",
+    contaPrivada: "Private account",
+    contaPrivadaAjuda: "Workouts on your profile show up only for friends — people you follow who follow you back. A workout logged in a group shows up for that group either way.",
     erros: {
       nome: "Enter your name (up to 60 characters).",
       usuario: "Use 3 to 20 characters: lowercase letters, numbers, dot and _.",
@@ -571,6 +732,64 @@ const en: TextosDaRede = {
     emBreveTitulo: "Coming soon: redeem points",
     emBreveApoio: "Your points will turn into fitness products and discounts on the Reps card. Everything you earn now counts.",
   },
+  grupos: {
+    titulo: "Groups",
+    apoio: "Closed challenges with your crew: only group members see the workouts and the ranking.",
+    criar: "Create a challenge",
+    vazioTitulo: "No groups yet",
+    vazioApoio: "Create a challenge, send the link on WhatsApp and see who trains the most.",
+    membros: { um: "1 member", outros: "{n} members" },
+    faltamParaComecar: { um: "Starts tomorrow", outros: "Starts in {n} days" },
+    restam: { um: "Last day", outros: "{n} days left" },
+    encerrado: "Ended",
+    periodo: "{inicio} to {fim}",
+    novoTitulo: "New challenge",
+    nome: "Challenge name",
+    nomePlaceholder: "December consistency",
+    inicio: "Starts on",
+    fim: "Ends on",
+    criarBotao: "Create challenge",
+    criando: "Creating…",
+    erros: { nome: "Give the challenge a name (up to 60 characters).", datas: "The end must be on or after the start, within one year.", generico: "We couldn't do it right now. Try again." },
+    ranking: "Ranking",
+    rankingApoio: "Each day with a workout logged in the group, within the dates, is worth up to 15 points: 10 with a photo and +5 with exercises. A day counts once.",
+    pts: { um: "1 pt", outros: "{n} pts" },
+    dias: { um: "1 day", outros: "{n} days" },
+    voce: "you",
+    registros: "Group workouts",
+    registrosVazio: "No one has logged a workout in this challenge yet. Be the first.",
+    registrarAqui: "Log a workout in this challenge",
+    convidar: "Invite",
+    convidarApoio: "Anyone who opens the link joins the group.",
+    copiar: "Copy link",
+    copiado: "Link copied",
+    compartilhar: "Share",
+    textoDoConvite: "Want to train together? Join my challenge \"{nome}\" on Reps Club:",
+    trocarLink: "Change link",
+    trocarLinkApoio: "The old link stops working right away.",
+    membrosTitulo: "Members",
+    criou: "created the challenge",
+    remover: "Remove",
+    removerTitulo: "Remove {nome} from the group?",
+    removerApoio: "The workouts this person already logged stay in the group.",
+    sair: "Leave group",
+    sairTitulo: "Leave this group?",
+    sairApoio: "You'll stop seeing the workouts and the ranking. What you've logged stays in the group.",
+    apagar: "Delete group",
+    apagarTitulo: "Delete this group?",
+    apagarApoio: "The group and the ranking disappear for everyone. Each workout stays with whoever logged it.",
+    confirmar: "Confirm",
+    cancelar: "Cancel",
+    entrarTitulo: "Challenge invite",
+    entrarApoio: "{dono} invited you to train together.",
+    entrar: "Join group",
+    entrando: "Joining…",
+    conviteInvalido: "This invite is no longer valid. Ask whoever invited you for a new link.",
+    grupoCheio: "This group already has 100 people.",
+    jaMembro: "You're already in this group.",
+    verGrupo: "See the group",
+    voltar: "Groups",
+  },
 };
 
 const es: TextosDaRede = {
@@ -581,6 +800,7 @@ const es: TextosDaRede = {
     publicar: "Publicar entrenamiento",
     pontos: "Puntos",
     perfil: "Perfil",
+    grupos: "Grupos",
   },
   carregando: "Cargando…",
   offline: "Sin conexión. Lo que ya abriste sigue aquí; publicar espera a que vuelva la señal.",
@@ -636,6 +856,7 @@ const es: TextosDaRede = {
     apagarTitulo: "¿Borrar esta publicación?",
     apagarApoio: "La foto, los ejercicios, los me gusta y los comentarios desaparecen. Los puntos que sumó se revierten en tu historial.",
     apagarConfirmar: "Borrar",
+    noGrupo: "Registrado en el grupo {nome}",
     cancelar: "Cancelar",
     exercicios: { um: "1 ejercicio", outros: "{n} ejercicios" },
     series: { um: "1 serie", outros: "{n} series" },
@@ -673,11 +894,18 @@ const es: TextosDaRede = {
     publicando: "Publicando…",
     previsao: "Si es tu primera publicación con foto de hoy, suma {n} puntos.",
     previsaoSemFoto: "Sin foto, la publicación no suma puntos.",
+    destino: "Dónde registrar",
+    destinoAjuda: "Marca uno o más. Los puntos cuentan una vez por día, registres donde registres.",
+    noPerfil: "Mi perfil",
+    noPerfilPublico: "Cualquier persona con cuenta lo ve",
+    noPerfilPrivado: "Solo amigos lo ven (cuenta privada)",
+    noGrupo: "Solo el grupo lo ve",
     erros: {
       titulo: "Ponle un nombre al entrenamiento.",
       foto: "No pudimos leer esta foto. Prueba con otra.",
       envio: "No pudimos subir la foto. Inténtalo de nuevo.",
       generico: "No pudimos publicar ahora. Inténtalo de nuevo.",
+      destino: "Elige dónde registrar.",
     },
   },
   explorar: {
@@ -706,6 +934,9 @@ const es: TextosDaRede = {
     voltarAoPerfil: "← @{usuario}",
     semSeguidores: "Nadie sigue a @{usuario} todavía.",
     semSeguindo: "@{usuario} todavía no sigue a nadie.",
+    privada: "Cuenta privada",
+    privadaTitulo: "Esta cuenta es privada",
+    privadaApoio: "Los registros aparecen para amigos: quien sigue a @{usuario} y es seguido de vuelta.",
   },
   editar: {
     titulo: "Editar perfil",
@@ -725,6 +956,9 @@ const es: TextosDaRede = {
     sair: "Salir",
     saindo: "Saliendo…",
     excluir: "Para borrar tu cuenta y todo lo que publicaste, escribe a contato@repsclub.com.br.",
+    privacidade: "Privacidad",
+    contaPrivada: "Cuenta privada",
+    contaPrivadaAjuda: "Los registros de tu perfil aparecen solo para amigos — quien sigues y te sigue de vuelta. Un registro hecho en un grupo aparece para el grupo de todos modos.",
     erros: {
       nome: "Escribe tu nombre (hasta 60 caracteres).",
       usuario: "Usa de 3 a 20 caracteres: minúsculas, números, punto y _.",
@@ -760,6 +994,64 @@ const es: TextosDaRede = {
     publicacaoApagada: "Publicación borrada",
     emBreveTitulo: "Próximamente: canjear puntos",
     emBreveApoio: "Tus puntos se convertirán en productos fitness y descuentos en la tarjeta Reps. Todo lo que sumas ahora cuenta.",
+  },
+  grupos: {
+    titulo: "Grupos",
+    apoio: "Desafíos cerrados con tu grupo: solo quien está en el grupo ve los registros y el ranking.",
+    criar: "Crear desafío",
+    vazioTitulo: "Todavía no hay grupos",
+    vazioApoio: "Crea un desafío, manda el enlace por WhatsApp y mira quién entrena más.",
+    membros: { um: "1 miembro", outros: "{n} miembros" },
+    faltamParaComecar: { um: "Empieza mañana", outros: "Empieza en {n} días" },
+    restam: { um: "Último día", outros: "Faltan {n} días" },
+    encerrado: "Terminado",
+    periodo: "{inicio} al {fim}",
+    novoTitulo: "Nuevo desafío",
+    nome: "Nombre del desafío",
+    nomePlaceholder: "Constancia de diciembre",
+    inicio: "Empieza el",
+    fim: "Termina el",
+    criarBotao: "Crear desafío",
+    criando: "Creando…",
+    erros: { nome: "Ponle un nombre al desafío (hasta 60 caracteres).", datas: "El fin debe ser el mismo día del inicio o después, en hasta un año.", generico: "No pudimos ahora. Inténtalo de nuevo." },
+    ranking: "Ranking",
+    rankingApoio: "Cada día con registro en el grupo, dentro de las fechas, vale hasta 15 puntos: 10 con foto y +5 con ejercicios. Un día cuenta una vez.",
+    pts: { um: "1 pt", outros: "{n} pts" },
+    dias: { um: "1 día", outros: "{n} días" },
+    voce: "tú",
+    registros: "Registros del grupo",
+    registrosVazio: "Nadie registró en este desafío todavía. Sé la primera persona.",
+    registrarAqui: "Registrar entrenamiento en este desafío",
+    convidar: "Invitar",
+    convidarApoio: "Quien abra el enlace entra al grupo.",
+    copiar: "Copiar enlace",
+    copiado: "Enlace copiado",
+    compartilhar: "Compartir",
+    textoDoConvite: "¿Entrenamos juntos? Entra a mi desafío \"{nome}\" en Reps Club:",
+    trocarLink: "Cambiar enlace",
+    trocarLinkApoio: "El enlace anterior deja de funcionar al instante.",
+    membrosTitulo: "Miembros",
+    criou: "creó el desafío",
+    remover: "Quitar",
+    removerTitulo: "¿Quitar a {nome} del grupo?",
+    removerApoio: "Los registros que esa persona ya hizo siguen en el grupo.",
+    sair: "Salir del grupo",
+    sairTitulo: "¿Salir de este grupo?",
+    sairApoio: "Dejas de ver los registros y el ranking. Lo que ya registraste queda en el grupo.",
+    apagar: "Borrar grupo",
+    apagarTitulo: "¿Borrar este grupo?",
+    apagarApoio: "El grupo y el ranking desaparecen para todos. Cada registro sigue con quien lo hizo.",
+    confirmar: "Confirmar",
+    cancelar: "Cancelar",
+    entrarTitulo: "Invitación a un desafío",
+    entrarApoio: "{dono} te invitó a entrenar juntos.",
+    entrar: "Entrar al grupo",
+    entrando: "Entrando…",
+    conviteInvalido: "Esta invitación ya no vale. Pide un enlace nuevo a quien te invitó.",
+    grupoCheio: "Este grupo ya tiene 100 personas.",
+    jaMembro: "Ya estás en este grupo.",
+    verGrupo: "Ver el grupo",
+    voltar: "Grupos",
   },
 };
 

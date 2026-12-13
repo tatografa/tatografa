@@ -17,7 +17,7 @@
  * Corrigir uma vírgula não é mudar a versão. Mudar o que se coleta, com quem
  * se compartilha ou por quanto tempo se guarda, é.
  */
-export const VERSAO_DOS_DOCUMENTOS = "2026-11-29";
+export const VERSAO_DOS_DOCUMENTOS = "2026-12-13";
 
 /**
  * O que mudou nesta versão, em uma frase, para o portão de re-aceite.
@@ -25,14 +25,15 @@ export const VERSAO_DOS_DOCUMENTOS = "2026-11-29";
  * Fica junto da versão porque é a mesma decisão: quem sobe a data escreve a
  * frase. Portão que diz "atualizamos os documentos" e mais nada faz o usuário
  * clicar sem ler, o que é o contrário de consentimento. Com o pivô para a rede
- * (29/11) não há mais dois papéis, e a frase é uma só.
+ * (29/11) não há mais dois papéis, e a frase é uma só. Versão de 13/12: grupos
+ * de desafio e conta privada (migration 0058).
  */
 export const O_QUE_MUDOU =
-  "O Reps Club virou uma rede social de treino. Seu perfil (nome, @, bio e foto) e o que você postar passam a ser vistos por qualquer pessoa com conta no Reps Club, e chegam os seguidores e os pontos. Ponto não é dinheiro: hoje ele registra a sua constância. Os termos e a política explicam cada coisa.";
+  "Chegaram os grupos de desafio e a conta privada. Você escolhe onde cada registro aparece: no seu perfil (para todo mundo, ou só para amigos se a conta for privada) e/ou num grupo fechado, que só os membros veem, com ranking por pontos. Os termos e a política explicam quem vê cada coisa.";
 
 /** O que **não** muda — a frase que o portão mostra abaixo de `O_QUE_MUDOU`. */
 export const O_QUE_NAO_MUDA =
-  "Sua conta, seu e-mail e sua senha continuam os mesmos. Para entrar na rede, confirme que você leu o texto novo.";
+  "Sua conta, seus registros e seus pontos continuam como estão: nada que você já postou mudou de quem vê. Para seguir, confirme que você leu o texto novo.";
 
 /**
  * Quem responde pelo dado.

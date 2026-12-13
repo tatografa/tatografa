@@ -15,7 +15,7 @@ export const TERMOS_EN: Documento = {
     {
       titulo: "What Reps Club is",
       paragrafos: [
-        "A social network for training. You post the workout you did — the photo, the exercises, the sets —, follow people who train with you, like and comment. Each day you train and post earns points.",
+        "A training diary with challenges. You log the workout you did — the photo, the exercises, the sets —, follow people who train with you, like, comment and create closed groups to challenge your crew. Each day you train and log earns points.",
         `The service is run by ${OPERADOR.nome}. To reach us: ${OPERADOR.contato}.`,
       ],
     },
@@ -37,7 +37,8 @@ export const TERMOS_EN: Documento = {
     {
       titulo: "What you post",
       paragrafos: [
-        "**What you post is visible to anyone with a Reps Club account**: the photo, title, caption, exercises and sets, plus your profile (name, @, bio and photo). Only post what you're fine with the network seeing.",
+        "**You choose where each log shows up.** On your profile, it's visible to anyone with a Reps Club account — or only to friends (people you follow who follow you back) if your account is private. In a group, to the group's members. You can pick both. Your profile (name, @, bio and photo) is seen by everyone with an account. Only log what you're fine with those people seeing.",
+        "People in a group with you see what you log in it, even if they leave or are removed later — what's already been logged stays in the group until you delete it.",
         "The content is still yours. You allow us to store, show and resize the photos to display them on the network, and only for that. Once deleted, it leaves the network.",
         "Don't post: photos of other people without their permission, nudity, sexual content, violence, hate, harassment, misleading advertising or anything illegal. We remove what breaks this, and may suspend accounts that keep doing it.",
       ],
@@ -46,6 +47,7 @@ export const TERMOS_EN: Documento = {
       titulo: "Points",
       paragrafos: [
         "Points record your consistency. Today: **10 points for each day you train and post with a photo, plus 5 when the post lists the exercises**. One post counts per day. Delete the post and its points come off your balance.",
+        "**Challenges:** a group's leaderboard adds up the points of the logs made in it, between the challenge's start and end, with the same rule — a day counts once. Whoever creates the group picks the dates, changes the invite link, removes members and can delete the group. Challenges carry no prize from Reps Club; anything the members agree on is between them.",
         "**Points are not money.** They can't be bought, sold, transferred to someone else or exchanged for cash. Today the balance doesn't buy anything.",
         "When points can be redeemed for products or discounts, that will come with its own rules — what can be redeemed, for how many points and until when — and you'll be told beforehand.",
         "We may change the scoring rules, always with notice in the app. **Made-up workouts, photos that aren't from the workout, duplicate accounts or any way of gaming the score** cancel the points earned that way, and may get the account suspended.",
@@ -61,7 +63,7 @@ export const TERMOS_EN: Documento = {
     {
       titulo: "What is not allowed",
       paragrafos: [
-        "Trying to access other people's data, automating accounts, scraping the network, overloading the service or getting around the security and scoring safeguards.",
+        "Trying to access other people's data or logs from groups you're not part of, automating accounts, scraping the network, overloading the service or getting around the security and scoring safeguards.",
       ],
     },
     {
@@ -81,6 +83,7 @@ export const TERMOS_EN: Documento = {
       titulo: "Changes to these terms",
       paragrafos: [
         "If we change something relevant, we let you know in the app and ask for your acceptance again. The version date is at the bottom of this page.",
+        "**Changed on December 13, 2026:** challenge groups, with a points leaderboard, and private accounts arrived. Each log shows up where you choose.",
         "**Changed on November 29, 2026:** Reps Club stopped being a trainer-and-client tool and became a social network for training, with public profiles, followers and points.",
       ],
     },
@@ -110,23 +113,26 @@ export const PRIVACIDADE_EN: Documento = {
         "**Account:** email and password (the password is stored encrypted; no one reads it).",
         "**Profile:** name, @username, bio and profile photo — the last three if you fill them in.",
         "**Posts:** the photo, title, caption, duration, exercises and sets (reps and weight) and the date.",
-        "**Network:** who you follow and who follows you, your likes and your comments.",
+        "**Network:** who you follow and who follows you, your likes and your comments, and whether your account is private.",
+        "**Groups:** the challenge groups you created or joined (name, dates and members) and which groups each of your logs was made in.",
         "**Points:** the history of what you earned and what was reversed.",
       ],
     },
     {
       titulo: "Who sees each thing",
       paragrafos: [
-        "**Anyone with a Reps Club account sees** your profile (name, @, bio, photo, how many workouts, followers and following), your posts in full, likes and comments. People without an account see none of it.",
-        "**Only you see** your email and your points balance and history.",
-        "Private accounts and blocking don't exist yet. Until they do, only post what you're fine with the network seeing.",
+        "**Your profile** (name, @, bio, photo, how many workouts, followers and following) is seen by anyone with a Reps Club account, even with a private account. People without an account see nothing.",
+        "**The logs on your profile**, with likes and comments, are seen by anyone with an account — or, with a **private account** turned on, only by friends: people you follow who follow you back.",
+        "**A log made in a group** is seen by that group's members, and only by them if you don't also tick your profile. **The group** (name, dates, members and leaderboard) is seen only by its members. Someone with the invite link sees the name, the dates, how many members and who created it, before joining.",
+        "**Only you see** your email and your points balance and history. A group's leaderboard shows only the points of the logs made in it, within the challenge dates.",
+        "Blocking people doesn't exist yet.",
         "We sell no data and show no ads.",
       ],
     },
     {
       titulo: "What we use it for",
       paragrafos: [
-        "To make the network work: show what you post, build your feed from the people you follow, and count points. The legal basis is the performance of the contract these terms describe.",
+        "To make the network work: show what you post to the people who can see it, build your feed from the people you follow and your groups, count points and build the challenge leaderboards. The legal basis is the performance of the contract these terms describe.",
         "We don't use your data to train artificial intelligence or for advertising profiles.",
       ],
     },
@@ -140,6 +146,7 @@ export const PRIVACIDADE_EN: Documento = {
       titulo: "For how long",
       paragrafos: [
         "For as long as your account exists. A deleted post goes away right away, with its photo. The points history keeps the reversal of a deleted post (the number, not the post).",
+        "Someone who leaves a group, or is removed by its creator, stops seeing the group; the logs they already made in it remain visible to the members until deleted. A deleted group disappears for everyone, and each log stays with whoever logged it.",
         "When the account is closed, we delete everything that's yours within 15 days, except what the law requires us to keep.",
       ],
     },
@@ -181,6 +188,7 @@ export const PRIVACIDADE_EN: Documento = {
       titulo: "Changes to this policy",
       paragrafos: [
         "If we change what we keep, what for, who we share it with or for how long, we let you know in the app and ask for your acceptance again. The version date is at the bottom of this page.",
+        "**Changed on December 13, 2026:** challenge groups and private accounts arrived. Each log shows up where you choose — on your profile and/or in closed groups —, and a private account shows your profile logs only to friends.",
         "**Changed on November 29, 2026:** Reps Club became a social network for training. Profiles and posts are now visible to anyone with an account, and followers and points come in.",
       ],
     },

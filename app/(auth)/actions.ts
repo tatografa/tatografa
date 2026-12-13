@@ -137,6 +137,9 @@ export async function cadastrar(
 
   const supabase = await createClient();
   const origem = await getSiteOrigin();
+  // O convite de grupo que trouxe a pessoa: vale para a sessão pronta e para o
+  // link do e-mail de confirmação. Passa por `destinoSeguro`, como o login.
+  const destino = destinoSeguro(formData.get("proximo"));
 
   /*
    * O @ é conferido antes de criar a conta: o gatilho cria o perfil só se o @
@@ -172,14 +175,14 @@ export async function cadastrar(
          */
         termos_versao: VERSAO_DOS_DOCUMENTOS,
       },
-      emailRedirectTo: `${origem}/auth/confirmar?proximo=/app`,
+      emailRedirectTo: `${origem}/auth/confirmar?proximo=${encodeURIComponent(destino)}`,
     },
   });
 
   if (error) return { erro: traduzErro(error.message, idioma), campos };
 
   // Confirmação de e-mail desligada: o Supabase já devolve sessão pronta.
-  if (data.session) redirect("/app");
+  if (data.session) redirect(destino);
 
   // E-mail já cadastrado: o Supabase devolve usuário sem identidades em vez de
   // erro, de propósito, para não revelar quem tem conta. Mostramos a mesma tela.
