@@ -18,6 +18,8 @@ import { CompaniesReels } from "./companies/CompaniesReels";
 import { TOTAL_FRAMES_COMPANIES } from "./companies/data";
 import { AITrendsReels } from "./aitrends/AITrendsReels";
 import { TOTAL_FRAMES_AITRENDS } from "./aitrends/data";
+import { EconomistReels } from "./economist/EconomistReels";
+import { TOTAL_FRAMES_ECONOMIST } from "./economist/data";
 
 const GREEN = "#76B900";
 const RED = "#ff3b3b";
@@ -215,6 +217,19 @@ const THUMBS: (ThumbProps & { id: string })[] = [
     photoTop: 420,
     noLogo: true,
   },
+  // The Economist · World Ahead 2027: ícones próprios, não reproduz a arte da capa
+  {
+    id: "ThumbEconomist",
+    part: 1,
+    tag: "THE ECONOMIST",
+    headline: ["WHAT THE 2027", "COVER", "WARNS ABOUT"],
+    bigNumber: "10",
+    numberLabel: "REAL PREDICTIONS INSIDE",
+    accent: "#E3120B",
+    photo: "assets/economist/thumb-bg.jpg",
+    photoTop: 420,
+    noLogo: true,
+  },
   // Warren Buffett: foto real (Wikimedia Commons, Mark Hirschey, CC BY-SA 2.0)
   {
     id: "ThumbBuffett1",
@@ -381,6 +396,16 @@ export const RemotionRoot: React.FC = () => {
         id="AITrends2027"
         component={AITrendsReels}
         durationInFrames={TOTAL_FRAMES_AITRENDS}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+
+      {/* The Economist · World Ahead 2027 (ícones próprios, Remotion) */}
+      <Composition
+        id="EconomistWorldAhead2027"
+        component={EconomistReels}
+        durationInFrames={TOTAL_FRAMES_ECONOMIST}
         fps={FPS}
         width={WIDTH}
         height={HEIGHT}
