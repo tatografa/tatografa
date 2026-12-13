@@ -325,6 +325,23 @@ Provar que funciona sem o Otávio ler código:
   cadastro e o link de confirmação (`?proximo=`). Termos e política em
   **`2026-12-13`**. **Regra daqui em diante: toda leitura nova de publicação passa
   pelo RLS — nunca filtrar visibilidade só na tela.**
+- **[2026-12-13, pedido do Otávio]** **Comentários no padrão do Instagram: um campo
+  só, numa folha que abre por cima da tela.** A página da publicação tinha dois
+  lugares de comentário (o botão do cartão e a caixa de baixo); a caixa saiu, e o
+  "N comentários" ao lado das curtidas abre a folha (`components/rede/comentarios.tsx`)
+  em qualquer cartão — feed, perfil, grupo e detalhe —, sem sair da tela. A folha
+  busca a conversa **no toque** (`lerConversa`), e comentar ou apagar devolvem a
+  conversa nova. **Respostas de um nível só** (migration **0059**,
+  `comentarios.resposta_a`): "Responder" põe "@usuario " no campo e mostra
+  "Respondendo a…"; responder a uma resposta pendura no comentário de cima; as
+  respostas ficam atrás de "Ver N respostas"; apagar um comentário leva as respostas
+  (cascata); o @ vira link para o perfil (`lib/domain/comentarios.ts`). A trava do
+  pai (mesma publicação, comentário de topo) é `private.resposta_valida`, **e não um
+  `exists` direto**: subconsulta a `comentarios` dentro da policy de `comentarios`
+  estoura **42P17 (recursão)** — e estourou no primeiro apply, derrubando todo
+  comentário por um minuto. **Regra: policy que precisa olhar a própria tabela
+  passa por helper `security definer` no `private`.** 10 provas no banco (3 de
+  burla) e o fluxo com duas contas no navegador.
 - **[2026-12-13, do teste no iPhone]** **O topo das telas ficava embaixo do relógio.**
   Instalado na tela inicial, o app roda em tela cheia (`statusBarStyle:
   "black-translucent"` e `viewportFit: "cover"`, `app/layout.tsx`): a barra de status

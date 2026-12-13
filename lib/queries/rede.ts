@@ -301,16 +301,23 @@ export async function lerPerfil(usuario: string, meuId: string): Promise<PerfilP
   };
 }
 
-export type Comentario = { id: string; autor: Pessoa; texto: string; criadoEm: string };
+export type Comentario = {
+  id: string;
+  autor: Pessoa;
+  texto: string;
+  criadoEm: string;
+  /** O comentário de topo a que este responde (um nível só, 0059). */
+  respostaA: string | null;
+};
 
 export async function lerComentarios(publicacaoId: string): Promise<Comentario[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("comentarios")
-    .select("id, autor_id, texto, created_at, autor:perfis!comentarios_autor_id_fkey(id, usuario, nome, avatar_path)")
+    .select("id, autor_id, texto, created_at, resposta_a, autor:perfis!comentarios_autor_id_fkey(id, usuario, nome, avatar_path)")
     .eq("publicacao_id", publicacaoId)
     .order("created_at")
-    .limit(200);
+    .limit(500);
   if (error) throw error;
   const fotos = await urlsAssinadas("avatares", (data ?? []).map((c) => c.autor?.avatar_path));
   return (data ?? []).map((c) => ({
@@ -318,8 +325,21 @@ export async function lerComentarios(publicacaoId: string): Promise<Comentario[]
     autor: pessoaDe(c.autor, c.autor_id, fotos),
     texto: c.texto,
     criadoEm: c.created_at,
+    respostaA: c.resposta_a,
   }));
 }
+
+/**
+ * O que a folha de comentários precisa: a conversa com a data já escrita no
+ * idioma de quem lê, quem pode apagar tudo (o dono da publicação) e quem está
+ * escrevendo (o avatar ao lado do campo). Nulo quando a publicação não existe
+ * ou não é visível para quem pergunta — o RLS decide.
+ */
+export type Conversa = {
+  comentarios: (Comentario & { quando: string })[];
+  souDonoDaPublicacao: boolean;
+  eu: Pessoa;
+};
 
 export type LinhaDoExtrato = {
   id: string;

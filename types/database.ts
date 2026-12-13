@@ -130,6 +130,7 @@ export type Database = {
           created_at: string
           id: string
           publicacao_id: string
+          resposta_a: string | null
           texto: string
         }
         ComputedFields: never
@@ -138,6 +139,7 @@ export type Database = {
           created_at?: string
           id?: string
           publicacao_id: string
+          resposta_a?: string | null
           texto: string
         }
         Update: {
@@ -145,6 +147,7 @@ export type Database = {
           created_at?: string
           id?: string
           publicacao_id?: string
+          resposta_a?: string | null
           texto?: string
         }
         Relationships: [
@@ -160,6 +163,13 @@ export type Database = {
             columns: ["publicacao_id"]
             isOneToOne: false
             referencedRelation: "publicacoes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comentarios_resposta_a_fkey"
+            columns: ["resposta_a"]
+            isOneToOne: false
+            referencedRelation: "comentarios"
             referencedColumns: ["id"]
           },
         ]

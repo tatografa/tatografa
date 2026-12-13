@@ -5,6 +5,9 @@ import { redirect } from "next/navigation";
 
 import { exigirPerfil } from "@/lib/auth/session";
 import { pareceUuid } from "@/lib/domain/id";
+import { textosDaRede } from "@/lib/i18n/rede-servidor";
+import { urlAssinada } from "@/lib/queries/avatar";
+import { lerComentarios, type Conversa } from "@/lib/queries/rede";
 import { createClient } from "@/lib/supabase/server";
 
 /*
@@ -49,28 +52,57 @@ export async function seguir(perfilId: string, seguindo: boolean): Promise<boole
   return !error;
 }
 
-export type EstadoDoComentario = { erro?: boolean; ok?: number };
-
-export async function comentar(_anterior: EstadoDoComentario, formData: FormData): Promise<EstadoDoComentario> {
+/**
+ * A conversa de uma publicação, para a folha de comentários (que abre por cima
+ * do feed, como no Instagram, e por isso busca na hora de abrir, não com a
+ * página). É uma leitura e não muda nada; mora aqui porque a folha é cliente.
+ */
+export async function lerConversa(publicacaoId: string): Promise<Conversa | null> {
   const eu = await exigirPerfil();
-  const publicacaoId = String(formData.get("publicacao") ?? "");
-  const texto = String(formData.get("texto") ?? "").trim();
-  if (!pareceUuid(publicacaoId) || !texto || texto.length > 500) return { erro: true };
+  if (!pareceUuid(publicacaoId)) return null;
+  const supabase = await createClient();
+  const [{ data: publicacao }, comentarios, { f }, minhaFoto] = await Promise.all([
+    supabase.from("publicacoes").select("perfil_id").eq("id", publicacaoId).maybeSingle(),
+    lerComentarios(publicacaoId),
+    textosDaRede(),
+    urlAssinada("avatares", eu.avatar_path),
+  ]);
+  if (!publicacao) return null;
+  return {
+    comentarios: comentarios.map((c) => ({ ...c, quando: f.quando(c.criadoEm) })),
+    souDonoDaPublicacao: publicacao.perfil_id === eu.id,
+    eu: { id: eu.id, usuario: eu.usuario, nome: eu.nome, foto: minhaFoto },
+  };
+}
+
+/**
+ * Comenta, ou responde a um comentário (`respostaA`, o comentário de topo — um
+ * nível só, como no Instagram). Quem confere que o pai é desta publicação e
+ * não é ele próprio uma resposta é o RLS (0059). Devolve a conversa nova, ou
+ * nulo se não gravou.
+ */
+export async function comentar(publicacaoId: string, texto: string, respostaA: string | null): Promise<Conversa | null> {
+  const eu = await exigirPerfil();
+  const limpo = texto.trim();
+  if (!pareceUuid(publicacaoId) || !limpo || limpo.length > 500) return null;
+  if (respostaA !== null && !pareceUuid(respostaA)) return null;
   const supabase = await createClient();
   const { error } = await supabase
     .from("comentarios")
-    .insert({ publicacao_id: publicacaoId, autor_id: eu.id, texto });
-  if (error) return { erro: true };
+    .insert({ publicacao_id: publicacaoId, autor_id: eu.id, texto: limpo, resposta_a: respostaA });
+  if (error) return null;
   invalidarOApp();
-  return { ok: Date.now() };
+  return lerConversa(publicacaoId);
 }
 
-export async function apagarComentario(comentarioId: string, publicacaoId: string): Promise<void> {
+/** Apaga um comentário (e as respostas dele, por cascata). Quem pode: quem escreveu e o dono da publicação. */
+export async function apagarComentario(comentarioId: string, publicacaoId: string): Promise<Conversa | null> {
   await exigirPerfil();
-  if (!pareceUuid(comentarioId) || !pareceUuid(publicacaoId)) return;
+  if (!pareceUuid(comentarioId) || !pareceUuid(publicacaoId)) return null;
   const supabase = await createClient();
   await supabase.from("comentarios").delete().eq("id", comentarioId);
   invalidarOApp();
+  return lerConversa(publicacaoId);
 }
 
 /**

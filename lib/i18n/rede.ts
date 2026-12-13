@@ -63,6 +63,18 @@ export type TextosDaRede = {
     enviar: string;
     apagarComentario: string;
     semComentarios: string;
+    comentariosTitulo: string;
+    semComentariosApoio: string;
+    responder: string;
+    respondendoA: string;
+    cancelarResposta: string;
+    verRespostas: Plural;
+    ocultarRespostas: string;
+    publicarComentario: string;
+    erroAoComentar: string;
+    erroAoCarregar: string;
+    tentarDeNovo: string;
+    fechar: string;
     apagar: string;
     apagarTitulo: string;
     apagarApoio: string;
@@ -325,7 +337,19 @@ const pt: TextosDaRede = {
     comentarioPlaceholder: "Escreva um comentário…",
     enviar: "Enviar",
     apagarComentario: "Apagar comentário",
-    semComentarios: "Ninguém comentou ainda.",
+    semComentarios: "Ainda não há comentários",
+    comentariosTitulo: "Comentários",
+    semComentariosApoio: "Comece a conversa.",
+    responder: "Responder",
+    respondendoA: "Respondendo a @{usuario}",
+    cancelarResposta: "Cancelar resposta",
+    verRespostas: { um: "Ver 1 resposta", outros: "Ver {n} respostas" },
+    ocultarRespostas: "Ocultar respostas",
+    publicarComentario: "Publicar",
+    erroAoComentar: "Não conseguimos publicar. Tente de novo.",
+    erroAoCarregar: "Não conseguimos abrir os comentários.",
+    tentarDeNovo: "Tentar de novo",
+    fechar: "Fechar",
     apagar: "Apagar publicação",
     apagarTitulo: "Apagar esta publicação?",
     apagarApoio: "A foto, os exercícios, as curtidas e os comentários somem. Os pontos que ela rendeu voltam no extrato.",
@@ -588,7 +612,19 @@ const en: TextosDaRede = {
     comentarioPlaceholder: "Write a comment…",
     enviar: "Send",
     apagarComentario: "Delete comment",
-    semComentarios: "No comments yet.",
+    semComentarios: "No comments yet",
+    comentariosTitulo: "Comments",
+    semComentariosApoio: "Start the conversation.",
+    responder: "Reply",
+    respondendoA: "Replying to @{usuario}",
+    cancelarResposta: "Cancel reply",
+    verRespostas: { um: "View 1 reply", outros: "View {n} replies" },
+    ocultarRespostas: "Hide replies",
+    publicarComentario: "Post",
+    erroAoComentar: "We couldn't post that. Try again.",
+    erroAoCarregar: "We couldn't open the comments.",
+    tentarDeNovo: "Try again",
+    fechar: "Close",
     apagar: "Delete post",
     apagarTitulo: "Delete this post?",
     apagarApoio: "The photo, exercises, likes and comments go away. The points it earned are reversed in your history.",
@@ -851,7 +887,19 @@ const es: TextosDaRede = {
     comentarioPlaceholder: "Escribe un comentario…",
     enviar: "Enviar",
     apagarComentario: "Borrar comentario",
-    semComentarios: "Nadie comentó todavía.",
+    semComentarios: "Todavía no hay comentarios",
+    comentariosTitulo: "Comentarios",
+    semComentariosApoio: "Empieza la conversación.",
+    responder: "Responder",
+    respondendoA: "Respondiendo a @{usuario}",
+    cancelarResposta: "Cancelar respuesta",
+    verRespostas: { um: "Ver 1 respuesta", outros: "Ver {n} respuestas" },
+    ocultarRespostas: "Ocultar respuestas",
+    publicarComentario: "Publicar",
+    erroAoComentar: "No pudimos publicarlo. Inténtalo de nuevo.",
+    erroAoCarregar: "No pudimos abrir los comentarios.",
+    tentarDeNovo: "Intentar de nuevo",
+    fechar: "Cerrar",
     apagar: "Borrar publicación",
     apagarTitulo: "¿Borrar esta publicación?",
     apagarApoio: "La foto, los ejercicios, los me gusta y los comentarios desaparecen. Los puntos que sumó se revierten en tu historial.",

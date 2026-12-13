@@ -6,13 +6,14 @@ import { exigirUsuario } from "@/lib/auth/session";
 import { pareceUuid } from "@/lib/domain/id";
 import { textosDaRede } from "@/lib/i18n/rede-servidor";
 import { preencher } from "@/lib/i18n/texto";
-import { lerComentarios, lerPublicacoes } from "@/lib/queries/rede";
+import { lerPublicacoes } from "@/lib/queries/rede";
 
 import { ApagarPublicacao } from "./apagar";
-import { Comentarios } from "./comentarios";
 
 /**
- * Uma publicação inteira: todos os exercícios e séries, e a conversa. Logo
+ * Uma publicação inteira: todos os exercícios e séries. A conversa abre na
+ * folha de comentários, pelo botão ao lado das curtidas — o mesmo do feed, e um
+ * campo de comentário só (pedido do Otávio, 13/12). Logo
  * depois de publicar, `?pontos=` diz quanto ela rendeu — é o momento em que a
  * pessoa olha para isso.
  */
@@ -22,7 +23,7 @@ export default async function Publicacao({ params, searchParams }: PageProps<"/a
   const { id } = await params;
   if (!pareceUuid(id)) notFound();
 
-  const [[p], comentarios] = await Promise.all([lerPublicacoes({ id }, eu.id, { limite: 1 }), lerComentarios(id)]);
+  const [p] = await lerPublicacoes({ id }, eu.id, { limite: 1 });
   if (!p) notFound();
 
   const recemPublicada = (await searchParams).pontos;
@@ -40,13 +41,6 @@ export default async function Publicacao({ params, searchParams }: PageProps<"/a
       ) : null}
 
       <CartaoDaPublicacao p={p} t={t} f={f} completo prioridade />
-
-      <Comentarios
-        publicacaoId={p.id}
-        meuId={eu.id}
-        donoDaPublicacao={meu}
-        comentarios={comentarios.map((c) => ({ ...c, quando: f.quando(c.criadoEm) }))}
-      />
 
       {meu ? <ApagarPublicacao publicacaoId={p.id} /> : null}
     </main>

@@ -1,4 +1,4 @@
-import { MessageCircle, Users } from "lucide-react";
+import { Users } from "lucide-react";
 import Link from "next/link";
 
 import { Avatar } from "@/components/avatar";
@@ -10,13 +10,14 @@ import { plural, preencher } from "@/lib/i18n/texto";
 import type { CartaoDaPublicacao as Dados } from "@/lib/queries/rede";
 
 import { BotaoCurtir } from "./botao-curtir";
+import { BotaoDosComentarios } from "./comentarios";
 
 /** Quantos exercícios o cartão do feed mostra antes do "+N". O detalhe mostra todos. */
 const EXERCICIOS_NO_CARTAO = 3;
 
 /**
  * Uma publicação no feed, no perfil e no explorar. Componente servidor: só o
- * coração é cliente.
+ * coração e o botão dos comentários (que abre a folha da conversa) são cliente.
  *
  * O que faz este feed ser diferente de qualquer outro está no meio do cartão:
  * **o treino**, exercício por exercício, com a série mais pesada. A foto é o
@@ -170,13 +171,7 @@ export function CartaoDaPublicacao({
 
       <footer className="flex items-center gap-4 px-4 pt-1 pb-2">
         <BotaoCurtir publicacaoId={p.id} curtiEu={p.curtiEu} curtidas={p.curtidas} />
-        <Link
-          href={`/app/p/${p.id}#comentarios`}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-[13.5px] font-semibold text-ink-2 transition hover:bg-canvas-sunken"
-        >
-          <MessageCircle aria-hidden size={20} className="text-ink-3" />
-          <span className="tabular-nums">{plural(p.comentarios, t.publicacao.comentarios)}</span>
-        </Link>
+        <BotaoDosComentarios publicacaoId={p.id} total={p.comentarios} />
       </footer>
     </article>
   );
