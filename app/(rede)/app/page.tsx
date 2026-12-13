@@ -5,7 +5,7 @@ import { Cabecalho } from "@/components/rede/cabecalho";
 import { CartaoDaPublicacao } from "@/components/rede/cartao-da-publicacao";
 import { LinhaDePessoa } from "@/components/rede/linha-de-pessoa";
 import { Card, classesDeBotao } from "@/components/ui";
-import { exigirPerfil } from "@/lib/auth/session";
+import { exigirUsuario } from "@/lib/auth/session";
 import { textosDaRede } from "@/lib/i18n/rede-servidor";
 import { lerFeed, sugestoesParaSeguir } from "@/lib/queries/rede";
 
@@ -14,7 +14,7 @@ import { lerFeed, sugestoesParaSeguir } from "@/lib/queries/rede";
  * postando, com o botão de seguir ali mesmo, e o caminho para o primeiro post.
  */
 export default async function Feed() {
-  const eu = await exigirPerfil();
+  const eu = await exigirUsuario();
   const { t, f } = await textosDaRede();
   const [publicacoes, sugestoes] = await Promise.all([lerFeed(eu.id), sugestoesParaSeguir(eu.id)]);
   const soMinhas = publicacoes.every((p) => p.autor.id === eu.id);
@@ -51,8 +51,8 @@ export default async function Feed() {
       ) : null}
 
       <div className="space-y-4">
-        {publicacoes.map((p) => (
-          <CartaoDaPublicacao key={p.id} p={p} t={t} f={f} />
+        {publicacoes.map((p, i) => (
+          <CartaoDaPublicacao key={p.id} p={p} t={t} f={f} prioridade={i === 0} />
         ))}
       </div>
       {publicacoes.length ? <p className="mt-6 text-center text-[13px] text-ink-4">{t.feed.fimDoFeed}</p> : null}

@@ -44,10 +44,13 @@ export async function updateSession(request: NextRequest) {
     },
   );
 
-  // Não troque por `getSession()`: só o `getUser()` valida o token no servidor.
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // Não troque por `getSession()`: ela lê o cookie sem conferir nada.
+  // `getClaims()` confere a assinatura do token com a chave pública do projeto
+  // (ES256), em memória, e renova a sessão quando o token está vencendo — sem a
+  // ida ao servidor de autenticação que `getUser()` fazia em toda requisição,
+  // inclusive nos pré-carregamentos de rota (docs/plan/fluidez.md).
+  const { data } = await supabase.auth.getClaims();
+  const user = data?.claims?.sub ? { id: data.claims.sub } : null;
 
   return { response, user };
 }

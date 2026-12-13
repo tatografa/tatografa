@@ -27,12 +27,19 @@ export function CartaoDaPublicacao({
   t,
   f,
   completo = false,
+  prioridade = false,
 }: {
   p: Dados;
   t: TextosDaRede;
   f: Formatos;
   /** Na página da publicação: todos os exercícios e todas as séries. */
   completo?: boolean;
+  /**
+   * O primeiro cartão da tela: a foto dele é a maior coisa acima da dobra, e
+   * esperar o carregamento preguiçoso atrasa justamente o que se vê primeiro.
+   * As outras continuam preguiçosas.
+   */
+  prioridade?: boolean;
 }) {
   const exercicios = completo ? p.exercicios : p.exercicios.slice(0, EXERCICIOS_NO_CARTAO);
   const resto = p.exercicios.length - exercicios.length;
@@ -76,7 +83,14 @@ export function CartaoDaPublicacao({
       {p.fotoUrl ? (
         <Link href={`/app/p/${p.id}`} className="block bg-canvas-sunken">
           {/* eslint-disable-next-line @next/next/no-img-element -- URL assinada de bucket privado */}
-          <img src={p.fotoUrl} alt="" className="aspect-[4/5] w-full object-cover" loading="lazy" />
+          <img
+            src={p.fotoUrl}
+            alt=""
+            className="aspect-[4/5] w-full object-cover"
+            loading={prioridade ? "eager" : "lazy"}
+            fetchPriority={prioridade ? "high" : "auto"}
+            decoding="async"
+          />
         </Link>
       ) : null}
 

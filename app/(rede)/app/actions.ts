@@ -11,7 +11,17 @@ import { createClient } from "@/lib/supabase/server";
  * As ações sociais. Cada uma confere o perfil (`exigirPerfil`) e manda o id que
  * ele devolveu; o RLS da 0055 confere de novo — `perfil_id = auth.uid()` em
  * curtir, seguir e comentar. O id que vem da tela é só o alvo.
+ *
+ * **Toda escrita invalida o app inteiro** (`revalidatePath("/app", "layout")`).
+ * O navegador guarda por 30 s as telas já vistas (`staleTimes` em
+ * next.config.ts), para trocar de aba ser instantâneo; sem invalidar, voltar ao
+ * feed logo depois de curtir mostraria o coração vazio de novo — e o
+ * `useOptimistic` desfaria a curtida na tela (docs/plan/fluidez.md).
  */
+
+function invalidarOApp() {
+  revalidatePath("/app", "layout");
+}
 
 export async function curtir(publicacaoId: string, curtida: boolean): Promise<boolean> {
   const eu = await exigirPerfil();
@@ -22,6 +32,7 @@ export async function curtir(publicacaoId: string, curtida: boolean): Promise<bo
         .from("curtidas")
         .upsert({ publicacao_id: publicacaoId, perfil_id: eu.id }, { ignoreDuplicates: true })
     : await supabase.from("curtidas").delete().eq("publicacao_id", publicacaoId).eq("perfil_id", eu.id);
+  invalidarOApp();
   return !error;
 }
 
@@ -34,7 +45,7 @@ export async function seguir(perfilId: string, seguindo: boolean): Promise<boole
         .from("seguidores")
         .upsert({ seguidor_id: eu.id, seguido_id: perfilId }, { ignoreDuplicates: true })
     : await supabase.from("seguidores").delete().eq("seguidor_id", eu.id).eq("seguido_id", perfilId);
-  revalidatePath("/app");
+  invalidarOApp();
   return !error;
 }
 
@@ -50,7 +61,7 @@ export async function comentar(_anterior: EstadoDoComentario, formData: FormData
     .from("comentarios")
     .insert({ publicacao_id: publicacaoId, autor_id: eu.id, texto });
   if (error) return { erro: true };
-  revalidatePath(`/app/p/${publicacaoId}`);
+  invalidarOApp();
   return { ok: Date.now() };
 }
 
@@ -59,7 +70,7 @@ export async function apagarComentario(comentarioId: string, publicacaoId: strin
   if (!pareceUuid(comentarioId) || !pareceUuid(publicacaoId)) return;
   const supabase = await createClient();
   await supabase.from("comentarios").delete().eq("id", comentarioId);
-  revalidatePath(`/app/p/${publicacaoId}`);
+  invalidarOApp();
 }
 
 /**
@@ -79,6 +90,6 @@ export async function apagarPublicacao(publicacaoId: string): Promise<void> {
     .select("foto_path")
     .maybeSingle();
   if (data?.foto_path) await supabase.storage.from("publicacoes").remove([data.foto_path]);
-  revalidatePath("/app", "layout");
+  invalidarOApp();
   redirect(`/app/u/${eu.usuario}`);
 }

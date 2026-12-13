@@ -30,6 +30,7 @@ export function Avatar({
         src={foto}
         alt=""
         aria-hidden
+        decoding="async"
         className={cn("shrink-0 rounded-full object-cover", className)}
       />
     );

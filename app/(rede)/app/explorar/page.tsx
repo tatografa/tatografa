@@ -3,7 +3,7 @@ import { Search } from "lucide-react";
 import { Cabecalho } from "@/components/rede/cabecalho";
 import { CartaoDaPublicacao } from "@/components/rede/cartao-da-publicacao";
 import { LinhaDePessoa } from "@/components/rede/linha-de-pessoa";
-import { exigirPerfil } from "@/lib/auth/session";
+import { exigirUsuario } from "@/lib/auth/session";
 import { textosDaRede } from "@/lib/i18n/rede-servidor";
 import { buscarPessoas, idsQueSigo, lerPublicacoes } from "@/lib/queries/rede";
 
@@ -13,7 +13,7 @@ import { buscarPessoas, idsQueSigo, lerPublicacoes } from "@/lib/queries/rede";
  * (`?q=`): funciona sem JavaScript e o voltar do navegador volta para ela.
  */
 export default async function Explorar({ searchParams }: PageProps<"/app/explorar">) {
-  const eu = await exigirPerfil();
+  const eu = await exigirUsuario();
   const { t, f } = await textosDaRede();
   const bruto = (await searchParams).q;
   const q = (Array.isArray(bruto) ? bruto[0] : bruto ?? "").trim();
@@ -69,8 +69,8 @@ export default async function Explorar({ searchParams }: PageProps<"/app/explora
           </h2>
           {recentes.length ? (
             <div className="space-y-4">
-              {recentes.map((p) => (
-                <CartaoDaPublicacao key={p.id} p={p} t={t} f={f} />
+              {recentes.map((p, i) => (
+                <CartaoDaPublicacao key={p.id} p={p} t={t} f={f} prioridade={i === 0} />
               ))}
             </div>
           ) : (

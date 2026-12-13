@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Cabecalho } from "@/components/rede/cabecalho";
 import { LinhaDePessoa } from "@/components/rede/linha-de-pessoa";
 import { LinkDeVoltar } from "@/components/rede/link-de-voltar";
-import { exigirPerfil } from "@/lib/auth/session";
+import { exigirUsuario } from "@/lib/auth/session";
 import { textosDaRede } from "@/lib/i18n/rede-servidor";
 import { preencher } from "@/lib/i18n/texto";
 import { idsQueSigo, lerConexoes, lerPerfil } from "@/lib/queries/rede";
@@ -15,7 +15,7 @@ import { idsQueSigo, lerConexoes, lerPerfil } from "@/lib/queries/rede";
  * O endereço é `/app/u/<usuario>/seguidores` ou `/seguindo`; outro nome é 404.
  */
 export default async function Conexoes({ params }: PageProps<"/app/u/[usuario]/[lista]">) {
-  const eu = await exigirPerfil();
+  const eu = await exigirUsuario();
   const { t } = await textosDaRede();
   const { usuario, lista } = await params;
   if (lista !== "seguidores" && lista !== "seguindo") notFound();

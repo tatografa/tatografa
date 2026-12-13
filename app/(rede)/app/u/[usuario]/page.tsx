@@ -6,7 +6,7 @@ import { Avatar } from "@/components/avatar";
 import { BotaoSeguir } from "@/components/rede/botao-seguir";
 import { CartaoDaPublicacao } from "@/components/rede/cartao-da-publicacao";
 import { classesDeBotao } from "@/components/ui";
-import { exigirPerfil } from "@/lib/auth/session";
+import { exigirUsuario } from "@/lib/auth/session";
 import { iniciaisDe } from "@/lib/domain/nome";
 import { textosDaRede } from "@/lib/i18n/rede-servidor";
 import { forma } from "@/lib/i18n/texto";
@@ -18,14 +18,19 @@ import { lerPerfil, lerPublicacoes } from "@/lib/queries/rede";
  * porque é assim que os outros me veem.
  */
 export default async function PerfilPublico({ params }: PageProps<"/app/u/[usuario]">) {
-  const eu = await exigirPerfil();
+  const eu = await exigirUsuario();
   const { t, f } = await textosDaRede();
   const { usuario } = await params;
-  const perfil = await lerPerfil(decodeURIComponent(usuario), eu.id);
+  const alvo = decodeURIComponent(usuario);
+  // Cabeçalho e publicações ao mesmo tempo: as publicações filtram pelo @ na
+  // própria consulta e não esperam o id do dono.
+  const [perfil, publicacoes] = await Promise.all([
+    lerPerfil(alvo, eu.id),
+    lerPublicacoes({ usuario: alvo }, eu.id),
+  ]);
   if (!perfil) notFound();
 
   const meu = perfil.id === eu.id;
-  const publicacoes = await lerPublicacoes({ autores: [perfil.id] }, eu.id);
 
   // Seguidores e seguindo abrem a lista de quem é; treinos já estão logo abaixo.
   const numeros = [
@@ -94,8 +99,8 @@ export default async function PerfilPublico({ params }: PageProps<"/app/u/[usuar
 
       {publicacoes.length ? (
         <div className="space-y-4">
-          {publicacoes.map((p) => (
-            <CartaoDaPublicacao key={p.id} p={p} t={t} f={f} />
+          {publicacoes.map((p, i) => (
+            <CartaoDaPublicacao key={p.id} p={p} t={t} f={f} prioridade={i === 0} />
           ))}
         </div>
       ) : (

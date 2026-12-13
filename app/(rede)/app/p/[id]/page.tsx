@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 
 import { LinkDeVoltar } from "@/components/rede/link-de-voltar";
 import { CartaoDaPublicacao } from "@/components/rede/cartao-da-publicacao";
-import { exigirPerfil } from "@/lib/auth/session";
+import { exigirUsuario } from "@/lib/auth/session";
 import { pareceUuid } from "@/lib/domain/id";
 import { textosDaRede } from "@/lib/i18n/rede-servidor";
 import { preencher } from "@/lib/i18n/texto";
@@ -17,7 +17,7 @@ import { Comentarios } from "./comentarios";
  * pessoa olha para isso.
  */
 export default async function Publicacao({ params, searchParams }: PageProps<"/app/p/[id]">) {
-  const eu = await exigirPerfil();
+  const eu = await exigirUsuario();
   const { t, f } = await textosDaRede();
   const { id } = await params;
   if (!pareceUuid(id)) notFound();
@@ -39,7 +39,7 @@ export default async function Publicacao({ params, searchParams }: PageProps<"/a
         </p>
       ) : null}
 
-      <CartaoDaPublicacao p={p} t={t} f={f} completo />
+      <CartaoDaPublicacao p={p} t={t} f={f} completo prioridade />
 
       <Comentarios
         publicacaoId={p.id}

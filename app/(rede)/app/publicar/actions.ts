@@ -2,11 +2,12 @@
 
 import { randomUUID } from "node:crypto";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import { exigirPerfil } from "@/lib/auth/session";
-import { MAXIMO_DE_EXERCICIOS, MAXIMO_DE_SERIES } from "@/lib/domain/publicacao";
+import { CACHE_DA_FOTO, MAXIMO_DE_EXERCICIOS, MAXIMO_DE_SERIES } from "@/lib/domain/publicacao";
 import { textosDaRede } from "@/lib/i18n/rede-servidor";
 import { createClient } from "@/lib/supabase/server";
 
@@ -86,7 +87,7 @@ export async function publicar(_anterior: EstadoDaPublicacao, formData: FormData
     fotoPath = `${eu.id}/${randomUUID()}.${extensao}`;
     const { error } = await supabase.storage
       .from("publicacoes")
-      .upload(fotoPath, foto, { contentType: foto.type, upsert: false });
+      .upload(fotoPath, foto, { contentType: foto.type, upsert: false, cacheControl: CACHE_DA_FOTO });
     if (error) return { erro: e.envio };
   }
 
@@ -111,5 +112,8 @@ export async function publicar(_anterior: EstadoDaPublicacao, formData: FormData
   }
 
   const resultado = data as { id: string; pontos: number };
+  // O feed, o perfil e os pontos guardados no navegador (staleTimes) não podem
+  // voltar sem a publicação nova.
+  revalidatePath("/app", "layout");
   redirect(`/app/p/${resultado.id}?pontos=${resultado.pontos}`);
 }

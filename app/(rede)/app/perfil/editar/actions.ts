@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { exigirPerfil } from "@/lib/auth/session";
+import { CACHE_DA_FOTO } from "@/lib/domain/publicacao";
 import { normalizarUsuario, usuarioValido } from "@/lib/domain/usuario";
 import { textosDaRede } from "@/lib/i18n/rede-servidor";
 import { createClient } from "@/lib/supabase/server";
@@ -67,7 +68,7 @@ export async function trocarFoto(formData: FormData): Promise<EstadoDaFoto> {
   const caminho = `${eu.id}/${randomUUID()}.jpg`;
   const { error: erroDoEnvio } = await supabase.storage
     .from("avatares")
-    .upload(caminho, foto, { contentType: "image/jpeg", upsert: false });
+    .upload(caminho, foto, { contentType: "image/jpeg", upsert: false, cacheControl: CACHE_DA_FOTO });
   if (erroDoEnvio) return { erro: t.editar.erros.foto };
 
   const { error } = await supabase.from("perfis").update({ avatar_path: caminho }).eq("id", eu.id);

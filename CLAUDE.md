@@ -167,9 +167,10 @@ Provar que funciona sem o Otávio ler código:
 1. `npm run typecheck && npm run lint && npm run build` — os três limpos.
 2. Lógica de banco (RLS, gatilho, constraint) testada por SQL, incluindo os casos de burla.
 3. Interface conferida no navegador, com screenshot dos estados: vazio, erro, carregando, sucesso.
-4. **Limite conhecido deste ambiente remoto:** o host do Supabase é bloqueado pela política
-   de rede (403 no CONNECT). Fluxo que depende de sessão real só é validável na máquina do
-   Otávio. Interface que precisa de dado se confere com props fixas numa rota descartável.
+4. **Fluxo com sessão real se confere daqui** desde 30/11: o host do Supabase está na
+   lista do ambiente remoto, e o servidor local precisa de `NODE_USE_ENV_PROXY=1` para as
+   chamadas do Node passarem pelo proxy. Cada ida ao banco custa de 170 a 400 ms deste
+   ambiente — tempo medido aqui é teto, não o de produção.
 
 ## Cards
 
@@ -278,6 +279,31 @@ Provar que funciona sem o Otávio ler código:
   exercício se chama "Exercício N" para o leitor de tela, e o idioma em Editar perfil
   ganhou título. **Não é defeito:** os buracos brancos numa captura de página inteira da
   landing são o surgir ao rolar (`lp-surge`); rolando, os blocos aparecem.
+- **[2026-12-13, pedido do Otávio]** **Fluidez: o toque responde na hora, e o servidor
+  roda ao lado do banco** (`docs/plan/fluidez.md`, com a medida antes e depois). O
+  "travado" do teste no celular era a soma de quatro coisas: **funções na região padrão
+  da Vercel (EUA) e banco em São Paulo**, com 6 a 8 idas em fila por tela; **duas idas
+  ao servidor de autenticação** por tela (`getUser()` no proxy e no layout); **nenhum
+  `loading.tsx`** (no Next 16, rota dinâmica sem ele não é pré-carregada e o toque
+  espera o servidor inteiro); e **o menu acendendo a aba só quando a tela nova chegava**.
+  O que mudou: `vercel.json` com `regions: ["gru1"]`; **`getClaims()`** no lugar de
+  `getUser()` (o projeto assina com ES256, então o token se confere em memória — sessão
+  encerrada em outro aparelho vale até o token vencer, como já valia para o banco);
+  **página que só precisa do id usa `exigirUsuario()`**, que sai do token, e a consulta
+  dela começa junto com a do layout — quem barra conta sem perfil continua sendo o
+  layout; autor **embutido** nas consultas de publicações, comentários, sugestões e
+  listas, perfil e portão dos termos em paralelo, `idsQueSigo` com `cache()`, e o perfil
+  público filtra as publicações pelo @ na própria consulta (`!inner`); **esqueletos em
+  toda rota do app** (`components/rede/esqueletos.tsx`, com a forma da tela que
+  substituem); **o menu acende no toque**; **`staleTimes.dynamic = 30`**, e por isso
+  **toda Server Action que escreve chama `revalidatePath("/app", "layout")`** — sem
+  isso, voltar ao feed logo depois de curtir mostraria o coração vazio e o
+  `useOptimistic` desfaria a curtida na tela; **URL assinada reaproveitada** enquanto
+  vale (memória da instância, só para caminho que a consulta da própria pessoa
+  devolveu) e foto nova sobe com cache de um ano (`CACHE_DA_FOTO`; o nome é aleatório);
+  primeira foto da tela com prioridade. Migration **0057**: índices de
+  `curtidas.perfil_id` e `comentarios.autor_id`. **Regra daqui em diante: rota nova no
+  app nasce com `loading.tsx`, e escrita nova invalida o app.**
 
 - **[2026-08-23]** Um projeto Next.js serve as duas interfaces, com route groups
   `(marketing)`, `(auth)`, `(personal)`, `(aluno)`. Não são dois apps.

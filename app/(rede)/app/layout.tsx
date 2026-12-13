@@ -4,7 +4,7 @@ import { ProvedorDaRede } from "@/components/rede/provedor";
 import { PortaoDeAceite } from "@/components/portao-de-aceite";
 
 import { aceitarAtualizacao } from "../acoes-de-aceite";
-import { exigirPerfil } from "@/lib/auth/session";
+import { exigirPerfil, exigirUsuario } from "@/lib/auth/session";
 import { langDe } from "@/lib/domain/idioma";
 import { textosDaRede } from "@/lib/i18n/rede-servidor";
 import { O_QUE_MUDOU, O_QUE_NAO_MUDA, VERSAO_DOS_DOCUMENTOS } from "@/lib/legal/documentos";
@@ -21,10 +21,16 @@ import { aceiteEstaEmDia } from "@/lib/queries/aceite";
  * aceitar.
  */
 export default async function LayoutDaRede({ children }: Readonly<{ children: React.ReactNode }>) {
-  const perfil = await exigirPerfil();
-  const { idioma, t } = await textosDaRede();
+  // O perfil e o portão dos termos não dependem um do outro — só do id, que
+  // sai do token sem ida ao banco. Juntos, são uma viagem ao banco, não duas.
+  const usuario = await exigirUsuario();
+  const [perfil, emDia, { idioma, t }] = await Promise.all([
+    exigirPerfil(),
+    aceiteEstaEmDia(usuario.id),
+    textosDaRede(),
+  ]);
 
-  if (!(await aceiteEstaEmDia(perfil.id))) {
+  if (!emDia) {
     const traducao = oQueMudouNoIdioma(idioma);
     return (
       <div lang={langDe(idioma)} className="min-h-dvh bg-canvas">

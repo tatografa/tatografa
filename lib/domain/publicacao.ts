@@ -28,3 +28,12 @@ export function resumoDasSeries(series: readonly Serie[]): {
 export function totalDeSeries(exercicios: readonly { series: readonly Serie[] }[]): number {
   return exercicios.reduce((soma, e) => soma + e.series.length, 0);
 }
+
+/**
+ * Por quanto tempo (segundos) o navegador pode guardar uma foto enviada — a do
+ * treino e a de perfil. Um ano: o nome do arquivo é aleatório a cada envio, então
+ * o conteúdo de um endereço nunca muda; foto trocada é arquivo novo. Com o
+ * padrão do Supabase (1 h), o celular baixava de novo fotos que já tinha
+ * (docs/plan/fluidez.md).
+ */
+export const CACHE_DA_FOTO = "31536000";

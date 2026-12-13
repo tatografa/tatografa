@@ -22,6 +22,7 @@ export type TextosDaRede = {
     perfil: string;
   };
   offline: string;
+  carregando: string;
   erro: { titulo: string; apoio: string; tentar: string; codigo: string };
   naoEncontrado: { titulo: string; apoio: string; voltar: string };
   portao: {
@@ -201,6 +202,7 @@ const pt: TextosDaRede = {
     pontos: "Pontos",
     perfil: "Perfil",
   },
+  carregando: "Carregando…",
   offline: "Sem conexão. O que você já abriu continua aqui; postar espera o sinal voltar.",
   erro: {
     titulo: "Não conseguimos carregar isto",
@@ -390,6 +392,7 @@ const en: TextosDaRede = {
     pontos: "Points",
     perfil: "Profile",
   },
+  carregando: "Loading…",
   offline: "You're offline. What you've opened stays here; posting waits for the signal.",
   erro: {
     titulo: "We couldn't load this",
@@ -579,6 +582,7 @@ const es: TextosDaRede = {
     pontos: "Puntos",
     perfil: "Perfil",
   },
+  carregando: "Cargando…",
   offline: "Sin conexión. Lo que ya abriste sigue aquí; publicar espera a que vuelva la señal.",
   erro: {
     titulo: "No pudimos cargar esto",

@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { Cabecalho } from "@/components/rede/cabecalho";
 import { Card } from "@/components/ui";
-import { exigirPerfil } from "@/lib/auth/session";
+import { exigirUsuario } from "@/lib/auth/session";
 import { textosDaRede } from "@/lib/i18n/rede-servidor";
 import { forma } from "@/lib/i18n/texto";
 import { lerPontos } from "@/lib/queries/rede";
@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
  * não uma linha apagada), e é assim que ele aparece: cada ganho e cada volta.
  */
 export default async function Pontos() {
-  const eu = await exigirPerfil();
+  const eu = await exigirUsuario();
   const { t, f } = await textosDaRede();
   const { saldo, extrato } = await lerPontos(eu.id);
 

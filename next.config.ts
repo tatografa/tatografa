@@ -41,6 +41,15 @@ const nextConfig: NextConfig = {
 
   experimental: {
     /*
+     * Tela já vista nos últimos 30 s volta **na hora**, sem ir ao servidor:
+     * Feed → Perfil → Feed não paga o feed duas vezes (o padrão do Next 15+ é
+     * 0 s para página dinâmica). Para isso não mostrar dado velho, toda Server
+     * Action que escreve chama `revalidatePath("/app", "layout")`, que esvazia
+     * esse cache no navegador (docs/plan/fluidez.md).
+     */
+    staleTimes: { dynamic: 30 },
+
+    /*
      * Detecção de conexão e **reenvio automático** de navegação, prefetch e
      * Server Action que falharam por rede (Next 16). É o que faz o app do aluno
      * se recuperar sozinho quando o sinal da academia volta, em vez de deixar a

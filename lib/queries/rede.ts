@@ -1,14 +1,18 @@
 import "server-only";
 
+import { cache } from "react";
+
 import { createClient } from "@/lib/supabase/server";
 
 import { urlsAssinadas } from "./avatar";
 
 /**
- * Leitura da rede. Tudo em lote: uma ida para as publicações (com exercícios,
- * séries e contagens embutidas), uma para os autores, uma para as minhas
- * curtidas e uma por bucket para as URLs — o mesmo número de idas para 1 ou 30
- * publicações. Quem decide o que cada pessoa vê é o RLS (0055).
+ * Leitura da rede. Tudo em lote: uma ida para as publicações (com autor,
+ * exercícios, séries e contagens embutidos) e, **em paralelo**, as minhas
+ * curtidas e as URLs das fotos — o mesmo número de idas para 1 ou 30
+ * publicações. Cada ida em fila custa uma viagem inteira ao banco, então o que
+ * pode ir junto vai junto (docs/plan/fluidez.md). Quem decide o que cada pessoa
+ * vê é o RLS (0055).
  */
 
 export type Pessoa = { id: string; usuario: string; nome: string; foto: string | null };
@@ -30,30 +34,32 @@ export type CartaoDaPublicacao = {
   comentarios: number;
 };
 
+/** As colunas de uma pessoa, embutidas onde ela aparece (autor, comentário). */
+type PerfilEmbutido = { id: string; usuario: string; nome: string; avatar_path: string | null };
+
 const COLUNAS = `id, perfil_id, titulo, legenda, foto_path, duracao_min, created_at, fonte, pontos_ganhos,
+  autor:perfis!publicacoes_perfil_id_fkey(id, usuario, nome, avatar_path),
   publicacao_exercicios(nome, posicao, publicacao_series(posicao, repeticoes, carga_kg)),
   curtidas(count), comentarios(count)` as const;
 
-/** Pessoas por id, com a foto já assinada. */
-export async function pessoas(ids: readonly string[]): Promise<Map<string, Pessoa>> {
-  const unicos = Array.from(new Set(ids));
-  if (!unicos.length) return new Map();
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("perfis")
-    .select("id, usuario, nome, avatar_path")
-    .in("id", unicos);
-  if (error) throw error;
-  const fotos = await urlsAssinadas("avatares", (data ?? []).map((p) => p.avatar_path));
-  return new Map(
-    (data ?? []).map((p) => [
-      p.id,
-      { id: p.id, usuario: p.usuario, nome: p.nome, foto: p.avatar_path ? fotos.get(p.avatar_path) ?? null : null },
-    ]),
-  );
+/** As mesmas, com o autor obrigatório (`!inner`): é o que deixa filtrar pelo @. */
+const COLUNAS_POR_USUARIO = `id, perfil_id, titulo, legenda, foto_path, duracao_min, created_at, fonte, pontos_ganhos,
+  autor:perfis!publicacoes_perfil_id_fkey!inner(id, usuario, nome, avatar_path),
+  publicacao_exercicios(nome, posicao, publicacao_series(posicao, repeticoes, carga_kg)),
+  curtidas(count), comentarios(count)` as const;
+
+/** Monta a pessoa com a foto já assinada (o mapa vem de `urlsAssinadas`). */
+function pessoaDe(p: PerfilEmbutido | null, id: string, fotos: Map<string, string>): Pessoa {
+  if (!p) return { id, usuario: "", nome: "", foto: null };
+  return { id: p.id, usuario: p.usuario, nome: p.nome, foto: p.avatar_path ? fotos.get(p.avatar_path) ?? null : null };
 }
 
-type Filtro = { autores: readonly string[] } | { todas: true } | { id: string };
+/**
+ * `usuario` filtra pelo @ do autor dentro da própria consulta (junção com
+ * `perfis`): o perfil público busca as publicações **ao mesmo tempo** que o
+ * cabeçalho, em vez de esperar o id do dono para começar.
+ */
+type Filtro = { autores: readonly string[] } | { todas: true } | { id: string } | { usuario: string };
 
 export async function lerPublicacoes(
   filtro: Filtro,
@@ -65,11 +71,12 @@ export async function lerPublicacoes(
 
   let consulta = supabase
     .from("publicacoes")
-    .select(COLUNAS)
+    .select("usuario" in filtro ? COLUNAS_POR_USUARIO : COLUNAS)
     .order("created_at", { ascending: false })
     .limit(limite);
   if ("autores" in filtro) consulta = consulta.in("perfil_id", [...filtro.autores]);
   if ("id" in filtro) consulta = consulta.eq("id", filtro.id);
+  if ("usuario" in filtro) consulta = consulta.eq("autor.usuario", filtro.usuario.toLowerCase());
 
   const { data, error } = await consulta;
   if (error) throw error;
@@ -77,8 +84,8 @@ export async function lerPublicacoes(
   if (!linhas.length) return [];
 
   const ids = linhas.map((l) => l.id);
-  const [autores, fotos, minhas] = await Promise.all([
-    pessoas(linhas.map((l) => l.perfil_id)),
+  const [avatares, fotos, minhas] = await Promise.all([
+    urlsAssinadas("avatares", linhas.map((l) => l.autor?.avatar_path)),
     urlsAssinadas("publicacoes", linhas.map((l) => l.foto_path)),
     supabase.from("curtidas").select("publicacao_id").eq("perfil_id", meuId).in("publicacao_id", ids),
   ]);
@@ -86,7 +93,7 @@ export async function lerPublicacoes(
 
   return linhas.map((l) => ({
     id: l.id,
-    autor: autores.get(l.perfil_id) ?? { id: l.perfil_id, usuario: "", nome: "", foto: null },
+    autor: pessoaDe(l.autor, l.perfil_id, avatares),
     titulo: l.titulo,
     legenda: l.legenda,
     fotoUrl: l.foto_path ? fotos.get(l.foto_path) ?? null : null,
@@ -108,13 +115,16 @@ export async function lerPublicacoes(
   }));
 }
 
-/** Quem eu sigo, por id. */
-export async function idsQueSigo(meuId: string): Promise<string[]> {
+/**
+ * Quem eu sigo, por id. `cache()` por requisição: o feed e as sugestões
+ * perguntam a mesma coisa na mesma tela, e uma pergunta basta.
+ */
+export const idsQueSigo = cache(async function idsQueSigo(meuId: string): Promise<string[]> {
   const supabase = await createClient();
   const { data, error } = await supabase.from("seguidores").select("seguido_id").eq("seguidor_id", meuId);
   if (error) throw error;
   return (data ?? []).map((s) => s.seguido_id);
-}
+});
 
 /** O feed: quem eu sigo e eu, mais recentes primeiro. */
 export async function lerFeed(meuId: string): Promise<CartaoDaPublicacao[]> {
@@ -131,17 +141,21 @@ export async function sugestoesParaSeguir(meuId: string, quantas = 6): Promise<P
   const supabase = await createClient();
   const [sigo, { data, error }] = await Promise.all([
     idsQueSigo(meuId),
-    supabase.from("publicacoes").select("perfil_id").order("created_at", { ascending: false }).limit(100),
+    supabase
+      .from("publicacoes")
+      .select("perfil_id, autor:perfis!publicacoes_perfil_id_fkey(id, usuario, nome, avatar_path)")
+      .order("created_at", { ascending: false })
+      .limit(100),
   ]);
   if (error) throw error;
   const fora = new Set([meuId, ...sigo]);
-  const ordem: string[] = [];
-  for (const { perfil_id } of data ?? []) {
-    if (!fora.has(perfil_id) && !ordem.includes(perfil_id)) ordem.push(perfil_id);
-    if (ordem.length === quantas) break;
+  const escolhidos: PerfilEmbutido[] = [];
+  for (const { perfil_id, autor } of data ?? []) {
+    if (autor && !fora.has(perfil_id) && !escolhidos.some((p) => p.id === perfil_id)) escolhidos.push(autor);
+    if (escolhidos.length === quantas) break;
   }
-  const mapa = await pessoas(ordem);
-  return ordem.map((id) => mapa.get(id)).filter((p): p is Pessoa => Boolean(p));
+  const fotos = await urlsAssinadas("avatares", escolhidos.map((p) => p.avatar_path));
+  return escolhidos.map((p) => pessoaDe(p, p.id, fotos));
 }
 
 /**
@@ -155,19 +169,19 @@ export async function buscarPessoas(termo: string): Promise<Pessoa[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("perfis")
-    .select("id")
+    .select("id, usuario, nome, avatar_path")
     .or(`usuario.ilike.%${limpo.toLowerCase()}%,nome.ilike.%${limpo}%`)
     .order("usuario")
     .limit(20);
   if (error) throw error;
-  const ids = (data ?? []).map((p) => p.id);
-  const mapa = await pessoas(ids);
-  return ids.map((id) => mapa.get(id)).filter((p): p is Pessoa => Boolean(p));
+  const fotos = await urlsAssinadas("avatares", (data ?? []).map((p) => p.avatar_path));
+  return (data ?? []).map((p) => pessoaDe(p, p.id, fotos));
 }
 
 /**
  * Quem segue alguém, ou quem esse alguém segue — mais recentes primeiro. Duas
- * idas: as ligações e as pessoas (com a foto assinada), para 1 ou 200 linhas.
+ * idas: as ligações com a pessoa embutida, e as fotos assinadas — para 1 ou 200
+ * linhas.
  * O teto existe porque o corte de página do PostgREST é silencioso: melhor uma
  * lista que para em 200 do que uma que para em 1000 sem dizer.
  */
@@ -176,18 +190,22 @@ export async function lerConexoes(
   lista: "seguidores" | "seguindo",
 ): Promise<Pessoa[]> {
   const supabase = await createClient();
-  const [minha, outra] =
-    lista === "seguidores" ? (["seguido_id", "seguidor_id"] as const) : (["seguidor_id", "seguido_id"] as const);
-  const { data, error } = await supabase
-    .from("seguidores")
-    .select("seguidor_id, seguido_id")
-    .eq(minha, perfilId)
-    .order("created_at", { ascending: false })
-    .limit(200);
+  // A tabela tem duas chaves para `perfis`; a dica diz qual ponta embutir.
+  const consulta =
+    lista === "seguidores"
+      ? supabase
+          .from("seguidores")
+          .select("pessoa:perfis!seguidores_seguidor_id_fkey(id, usuario, nome, avatar_path)")
+          .eq("seguido_id", perfilId)
+      : supabase
+          .from("seguidores")
+          .select("pessoa:perfis!seguidores_seguido_id_fkey(id, usuario, nome, avatar_path)")
+          .eq("seguidor_id", perfilId);
+  const { data, error } = await consulta.order("created_at", { ascending: false }).limit(200);
   if (error) throw error;
-  const ids = (data ?? []).map((l) => l[outra]);
-  const mapa = await pessoas(ids);
-  return ids.map((id) => mapa.get(id)).filter((p): p is Pessoa => Boolean(p));
+  const gente = (data ?? []).map((l) => l.pessoa).filter((p): p is PerfilEmbutido => Boolean(p));
+  const fotos = await urlsAssinadas("avatares", gente.map((p) => p.avatar_path));
+  return gente.map((p) => pessoaDe(p, p.id, fotos));
 }
 
 export type PerfilPublico = Pessoa & {
@@ -240,15 +258,15 @@ export async function lerComentarios(publicacaoId: string): Promise<Comentario[]
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("comentarios")
-    .select("id, autor_id, texto, created_at")
+    .select("id, autor_id, texto, created_at, autor:perfis!comentarios_autor_id_fkey(id, usuario, nome, avatar_path)")
     .eq("publicacao_id", publicacaoId)
     .order("created_at")
     .limit(200);
   if (error) throw error;
-  const autores = await pessoas((data ?? []).map((c) => c.autor_id));
+  const fotos = await urlsAssinadas("avatares", (data ?? []).map((c) => c.autor?.avatar_path));
   return (data ?? []).map((c) => ({
     id: c.id,
-    autor: autores.get(c.autor_id) ?? { id: c.autor_id, usuario: "", nome: "", foto: null },
+    autor: pessoaDe(c.autor, c.autor_id, fotos),
     texto: c.texto,
     criadoEm: c.created_at,
   }));

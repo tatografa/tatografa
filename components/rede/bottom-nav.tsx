@@ -3,6 +3,7 @@
 import { Compass, House, Plus, Trophy, User } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -31,10 +32,17 @@ const VAO = 6;
  * anuncia. A aba ativa é a de prefixo mais longo, porque `/app` (o feed) casa
  * com toda rota do app; o perfil acende também no perfil público da própria
  * pessoa, que é onde "Perfil" leva.
+ *
+ * **A aba acende no toque**, não quando a tela nova chega: a URL só muda no fim
+ * da navegação, e esperar por ela deixava o toque sem resposta nenhuma por um
+ * ou dois segundos — o "travado" do teste no celular (docs/plan/fluidez.md). O
+ * toque fica guardado junto do endereço de onde saiu; quando o endereço muda,
+ * quem decide volta a ser a URL. Sem efeito nem `setState` em efeito.
  */
 export function BottomNav({ usuario }: { usuario: string }) {
   const caminho = usePathname();
   const { t } = useRede();
+  const [toque, setToque] = useState<{ de: string; para: Rotulo } | null>(null);
 
   const abas: { rotulo: Rotulo; href: string; tambem?: string[] }[] = [
     { rotulo: "feed", href: "/app" },
@@ -55,6 +63,8 @@ export function BottomNav({ usuario }: { usuario: string }) {
       }
     }
   }
+  // Enquanto a navegação não termina (a URL ainda é a de onde se saiu), vale o toque.
+  if (toque && toque.de === caminho) ativa = toque.para;
   const indice = abas.findIndex((a) => a.rotulo === ativa);
 
   return (
@@ -79,6 +89,11 @@ export function BottomNav({ usuario }: { usuario: string }) {
                 href={href}
                 aria-label={t.nav[rotulo]}
                 aria-current={atual ? "page" : undefined}
+                onClick={(e) => {
+                  // Abrir em outra aba (ctrl, cmd, shift, botão do meio) não muda esta tela.
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  setToque({ de: caminho, para: rotulo });
+                }}
                 className={cn(
                   "relative z-10 flex size-[52px] items-center justify-center rounded-full transition-colors duration-250 focus-visible:outline-surface",
                   atual ? "text-white" : "text-dark-muted hover:text-dark-text",
