@@ -10,6 +10,7 @@ import { plural, preencher } from "@/lib/i18n/texto";
 import type { CartaoDaPublicacao as Dados } from "@/lib/queries/rede";
 
 import { BotaoCurtir } from "./botao-curtir";
+import { BotaoSeguir } from "./botao-seguir";
 import { BotaoDosComentarios } from "./comentarios";
 
 /** Quantos exercícios o cartão do feed mostra antes do "+N". O detalhe mostra todos. */
@@ -17,7 +18,8 @@ const EXERCICIOS_NO_CARTAO = 3;
 
 /**
  * Uma publicação no feed, no perfil e no explorar. Componente servidor: só o
- * coração e o botão dos comentários (que abre a folha da conversa) são cliente.
+ * coração, o seguir e o botão dos comentários (que abre a folha da conversa)
+ * são cliente.
  *
  * O que faz este feed ser diferente de qualquer outro está no meio do cartão:
  * **o treino**, exercício por exercício, com a série mais pesada. A foto é o
@@ -29,6 +31,7 @@ export function CartaoDaPublicacao({
   f,
   completo = false,
   prioridade = false,
+  mostrarSeguir = true,
 }: {
   p: Dados;
   t: TextosDaRede;
@@ -41,6 +44,11 @@ export function CartaoDaPublicacao({
    * As outras continuam preguiçosas.
    */
   prioridade?: boolean;
+  /**
+   * O botão "Seguindo"/"+ Seguir" ao lado do autor. Sai no perfil da própria
+   * pessoa, onde o cabeçalho já tem o botão e repetir em cada cartão é ruído.
+   */
+  mostrarSeguir?: boolean;
 }) {
   const exercicios = completo ? p.exercicios : p.exercicios.slice(0, EXERCICIOS_NO_CARTAO);
   const resto = p.exercicios.length - exercicios.length;
@@ -67,6 +75,9 @@ export function CartaoDaPublicacao({
             </span>
           </span>
         </Link>
+        {mostrarSeguir && !p.minha ? (
+          <BotaoSeguir perfilId={p.autor.id} sigo={p.sigoAutor} pilula nome={p.autor.usuario} />
+        ) : null}
       </header>
 
       {/*
@@ -103,7 +114,21 @@ export function CartaoDaPublicacao({
         {meta.length ? <p className="mt-0.5 text-[13px] text-ink-3">{meta.join(" · ")}</p> : null}
       </Link>
 
-      {p.fotoUrl ? (
+      {p.fotoUrl && p.video ? (
+        // O vídeo fica fora do link: os controles dele (tocar, som, tela
+        // cheia) não podem virar um toque que abre a publicação. `#t=0.1` faz
+        // o Safari do iPhone mostrar o primeiro quadro em vez de um retângulo
+        // preto; `preload="metadata"` não baixa o vídeo inteiro só por rolar.
+        <div className="bg-ink">
+          <video
+            src={`${p.fotoUrl}#t=0.1`}
+            controls
+            playsInline
+            preload="metadata"
+            className="aspect-[4/5] w-full object-contain"
+          />
+        </div>
+      ) : p.fotoUrl ? (
         <Link href={`/app/p/${p.id}`} className="block bg-canvas-sunken">
           {/* eslint-disable-next-line @next/next/no-img-element -- URL assinada de bucket privado */}
           <img

@@ -22,7 +22,7 @@ export const PRIVACIDADE: Documento = {
       paragrafos: [
         "**Conta:** e-mail e senha (a senha é guardada cifrada; ninguém a lê).",
         "**Perfil:** nome, @usuario, bio e foto de perfil — os três últimos, se você preencher.",
-        "**Publicações:** a foto, o título, a legenda, a duração, os exercícios e as séries (repetições e carga) e a data.",
+        "**Publicações:** a foto ou o vídeo, o título, a legenda, a duração, os exercícios e as séries (repetições e carga) e a data.",
         "**Rede:** quem você segue e quem segue você, suas curtidas e seus comentários, e se a sua conta é privada.",
         "**Grupos:** os grupos de desafio que você criou ou em que entrou (nome, datas e membros) e em que grupos cada registro seu foi feito.",
         "**Pontos:** o extrato do que você ganhou e do que foi estornado.",
@@ -32,7 +32,7 @@ export const PRIVACIDADE: Documento = {
       titulo: "Quem vê cada coisa",
       paragrafos: [
         "**O seu perfil** (nome, @, bio, foto, quantos treinos, seguidores e seguindo) é visto por qualquer pessoa com conta no Reps Club, mesmo com a conta privada. Quem não tem conta não vê nada.",
-        "**Os registros do seu perfil**, com as curtidas e os comentários, são vistos por qualquer pessoa com conta — ou, com a **conta privada** ligada, só por amigos: quem você segue e segue você de volta.",
+        "**Os registros do seu perfil**, com as curtidas e os comentários, são vistos por qualquer pessoa com conta — ou, com a **conta privada** ligada, só por amigos: quem você segue e segue você de volta. Eles aparecem também no feed de quem não te segue — a conta privada tira você dali.",
         "**O registro feito num grupo** é visto pelos membros daquele grupo, e só por eles se você não marcar também o perfil. **O grupo** (nome, datas, membros e ranking) só os membros veem. Quem tem o link de convite vê o nome, as datas, quantos membros e quem criou, antes de entrar.",
         "**Só você vê** o seu e-mail, o seu saldo e o extrato de pontos. O ranking de um grupo mostra só os pontos dos registros feitos nele, dentro das datas do desafio.",
         "Bloqueio de pessoas ainda não existe.",
@@ -49,13 +49,13 @@ export const PRIVACIDADE: Documento = {
     {
       titulo: "Quem nos ajuda a guardar",
       paragrafos: [
-        "O banco de dados e as fotos ficam no Supabase, em servidores em São Paulo. O site roda na Vercel, e os e-mails da conta (confirmação e recuperação de senha) saem pela Hostinger. Eles guardam e transportam os dados por nós, e não os usam para nada próprio."
+        "O banco de dados, as fotos e os vídeos ficam no Supabase, em servidores em São Paulo. O site roda na Vercel, e os e-mails da conta (confirmação e recuperação de senha) saem pela Hostinger. Eles guardam e transportam os dados por nós, e não os usam para nada próprio."
       ],
     },
     {
       titulo: "Por quanto tempo",
       paragrafos: [
-        "Enquanto a sua conta existir. Uma publicação apagada sai na hora, com a foto. O extrato de pontos guarda o estorno de uma publicação apagada (o número, não a publicação).",
+        "Enquanto a sua conta existir. Uma publicação apagada sai na hora, com a foto ou o vídeo. O extrato de pontos guarda o estorno de uma publicação apagada (o número, não a publicação).",
         "Quem sai de um grupo, ou é removido por quem o criou, deixa de ver o grupo; os registros que já fez nele continuam visíveis para os membros até serem apagados. Um grupo apagado some para todos, e cada registro continua com quem registrou.",
         "Quando a conta é encerrada, apagamos tudo o que é seu em até 15 dias, salvo o que a lei obrigar a manter.",
       ],

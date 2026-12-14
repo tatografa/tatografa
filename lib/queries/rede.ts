@@ -2,6 +2,7 @@ import "server-only";
 
 import { cache } from "react";
 
+import { ehVideo } from "@/lib/domain/midia";
 import { createClient } from "@/lib/supabase/server";
 
 import { urlsAssinadas } from "./avatar";
@@ -22,7 +23,9 @@ export type CartaoDaPublicacao = {
   autor: Pessoa;
   titulo: string;
   legenda: string | null;
+  /** A mídia da publicação: foto ou vídeo (o vídeo ocupa o lugar da foto). */
   fotoUrl: string | null;
+  video: boolean;
   duracaoMin: number | null;
   criadaEm: string;
   fonte: string;
@@ -32,6 +35,10 @@ export type CartaoDaPublicacao = {
   curtidas: number;
   curtiEu: boolean;
   comentarios: number;
+  /** A publicação é de quem olha. */
+  minha: boolean;
+  /** Quem olha segue o autor? (o botão "Seguindo"/"+ Seguir" do cartão). */
+  sigoAutor: boolean;
   /** Está no perfil do autor (além de, ou em vez de, grupos). */
   noPerfil: boolean;
   /** Os grupos onde foi registrado — só os de que quem olha é membro (RLS). */
@@ -106,12 +113,14 @@ export async function lerPublicacoes(
   if (!linhas.length) return [];
 
   const ids = linhas.map((l) => l.id);
-  const [avatares, fotos, minhas] = await Promise.all([
+  const [avatares, fotos, minhas, sigo] = await Promise.all([
     urlsAssinadas("avatares", linhas.map((l) => l.autor?.avatar_path)),
     urlsAssinadas("publicacoes", linhas.map((l) => l.foto_path)),
     supabase.from("curtidas").select("publicacao_id").eq("perfil_id", meuId).in("publicacao_id", ids),
+    idsQueSigo(meuId),
   ]);
   const curti = new Set((minhas.data ?? []).map((c) => c.publicacao_id));
+  const sigoQuem = new Set(sigo);
 
   return linhas.map((l) => ({
     id: l.id,
@@ -119,6 +128,7 @@ export async function lerPublicacoes(
     titulo: l.titulo,
     legenda: l.legenda,
     fotoUrl: l.foto_path ? fotos.get(l.foto_path) ?? null : null,
+    video: ehVideo(l.foto_path),
     duracaoMin: l.duracao_min,
     criadaEm: l.created_at,
     fonte: l.fonte,
@@ -134,6 +144,8 @@ export async function lerPublicacoes(
     curtidas: l.curtidas[0]?.count ?? 0,
     curtiEu: curti.has(l.id),
     comentarios: l.comentarios[0]?.count ?? 0,
+    minha: l.perfil_id === meuId,
+    sigoAutor: sigoQuem.has(l.perfil_id),
     noPerfil: l.no_perfil,
     grupos: l.publicacao_grupos
       .map((pg) => pg.grupo)
@@ -142,8 +154,8 @@ export async function lerPublicacoes(
 }
 
 /**
- * Quem eu sigo, por id. `cache()` por requisição: o feed e as sugestões
- * perguntam a mesma coisa na mesma tela, e uma pergunta basta.
+ * Quem eu sigo, por id. `cache()` por requisição: os cartões de uma tela
+ * perguntam a mesma coisa, e uma pergunta basta.
  */
 export const idsQueSigo = cache(async function idsQueSigo(meuId: string): Promise<string[]> {
   const supabase = await createClient();
@@ -152,10 +164,14 @@ export const idsQueSigo = cache(async function idsQueSigo(meuId: string): Promis
   return (data ?? []).map((s) => s.seguido_id);
 });
 
-/** O feed: eu, quem eu sigo e os meus grupos, mais recentes primeiro. */
+/**
+ * O feed: o que eu posso ver da rede inteira, com a preferência para o meu, o
+ * de quem eu sigo e o dos meus grupos.
+ */
 export async function lerFeed(meuId: string): Promise<CartaoDaPublicacao[]> {
-  // Quem escolhe é o banco (`feed_ids`, 0058): os meus, os do perfil de quem eu
-  // sigo que eu posso ver, e os dos meus grupos.
+  // Quem escolhe é o banco (`feed_ids`, 0062): os registros de perfil que o
+  // RLS deixa ver, mais os dos meus grupos; os "conectados" (meus, de quem eu
+  // sigo, dos meus grupos) contam como dois dias mais novos na ordenação.
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("feed_ids", { p_limite: 30 });
   if (error) throw error;

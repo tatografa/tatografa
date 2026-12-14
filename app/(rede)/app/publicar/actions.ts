@@ -8,6 +8,7 @@ import { z } from "zod";
 
 import { exigirPerfil } from "@/lib/auth/session";
 import { pareceUuid } from "@/lib/domain/id";
+import { TAMANHO_MAXIMO_DO_VIDEO, TIPOS_DE_VIDEO, caminhoDeVideoValido } from "@/lib/domain/midia";
 import { CACHE_DA_FOTO, MAXIMO_DE_EXERCICIOS, MAXIMO_DE_SERIES } from "@/lib/domain/publicacao";
 import { textosDaRede } from "@/lib/i18n/rede-servidor";
 import type { TextosDaRede } from "@/lib/i18n/rede";
@@ -113,7 +114,60 @@ async function comCatalogo(supabase: Cliente, lista: DadosComuns["lista"]) {
 }
 
 /**
- * Publicar: sobe a foto (se houver) para a pasta da pessoa e entrega o resto a
+ * O endereço de envio de um vídeo. O vídeo **não passa pela Server Action**
+ * (que corta o corpo em 6 MB): o navegador sobe o arquivo direto para o bucket
+ * com o token devolvido aqui, e depois manda só o caminho para publicar ou
+ * editar. Quem escolhe o caminho é o servidor — a pasta da pessoa e um nome
+ * aleatório —, e criar o token já passa pela policy de escrita do bucket. O
+ * tamanho e o tipo são conferidos de novo pelo próprio bucket (0062).
+ */
+export async function prepararEnvioDeVideo(
+  tipo: string,
+  tamanho: number,
+): Promise<{ caminho: string; token: string } | null> {
+  const eu = await exigirPerfil();
+  const extensao = TIPOS_DE_VIDEO[tipo];
+  if (!extensao || !(tamanho > 0) || tamanho > TAMANHO_MAXIMO_DO_VIDEO) return null;
+  const supabase = await createClient();
+  const caminho = `${eu.id}/${randomUUID()}.${extensao}`;
+  const { data, error } = await supabase.storage.from("publicacoes").createSignedUploadUrl(caminho);
+  if (error || !data) return null;
+  return { caminho, token: data.token };
+}
+
+/**
+ * A mídia nova que veio do formulário: o vídeo que o navegador já subiu
+ * (`video_path`) ou a foto reduzida (`foto`), que sobe aqui. Devolve o caminho
+ * e se foi **esta ação** que subiu o arquivo (`subiuAqui`): só esse sai quando a
+ * função recusa. O vídeo fica — o formulário guarda o caminho e o reaproveita
+ * se a pessoa corrigir e tentar de novo, em vez de subir 50 MB outra vez.
+ */
+async function midiaNova(
+  supabase: Cliente,
+  formData: FormData,
+  perfilId: string,
+  e: TextosDaRede["publicar"]["erros"],
+): Promise<{ caminho: string | null; subiuAqui: boolean } | { erro: EstadoDaPublicacao }> {
+  if (formData.get("foto_acao") === "video") {
+    const caminho = String(formData.get("video_path") ?? "");
+    if (!caminhoDeVideoValido(caminho, perfilId)) return { erro: { erro: e.video } };
+    return { caminho, subiuAqui: false };
+  }
+  const foto = formData.get("foto");
+  if (!(foto instanceof File) || foto.size === 0) return { caminho: null, subiuAqui: false };
+  const extensao = TIPOS.get(foto.type);
+  if (!extensao || foto.size > TAMANHO_MAXIMO) return { erro: { erro: e.foto } };
+  const caminho = `${perfilId}/${randomUUID()}.${extensao}`;
+  const { error } = await supabase.storage
+    .from("publicacoes")
+    .upload(caminho, foto, { contentType: foto.type, upsert: false, cacheControl: CACHE_DA_FOTO });
+  if (error) return { erro: { erro: e.envio } };
+  return { caminho, subiuAqui: true };
+}
+
+/**
+ * Publicar: sobe a foto (se houver; o vídeo já subiu do navegador) para a
+ * pasta da pessoa e entrega o resto a
  * `publicar_treino`, que grava tudo numa transação e calcula os pontos. Se a
  * função recusa, a foto que acabou de subir sai — senão ficaria um arquivo que
  * nenhuma publicação aponta e ninguém mais lê.
@@ -130,17 +184,9 @@ export async function publicar(_anterior: EstadoDaPublicacao, formData: FormData
   const supabase = await createClient();
   const eu = await exigirPerfil();
 
-  let fotoPath: string | null = null;
-  const foto = formData.get("foto");
-  if (foto instanceof File && foto.size > 0) {
-    const extensao = TIPOS.get(foto.type);
-    if (!extensao || foto.size > TAMANHO_MAXIMO) return { erro: e.foto };
-    fotoPath = `${eu.id}/${randomUUID()}.${extensao}`;
-    const { error } = await supabase.storage
-      .from("publicacoes")
-      .upload(fotoPath, foto, { contentType: foto.type, upsert: false, cacheControl: CACHE_DA_FOTO });
-    if (error) return { erro: e.envio };
-  }
+  const midia = await midiaNova(supabase, formData, eu.id, e);
+  if ("erro" in midia) return midia.erro;
+  const fotoPath = midia.caminho;
 
   const { data, error } = await supabase.rpc("publicar_treino", {
     p: {
@@ -158,7 +204,7 @@ export async function publicar(_anterior: EstadoDaPublicacao, formData: FormData
   });
 
   if (error || !data) {
-    if (fotoPath) await supabase.storage.from("publicacoes").remove([fotoPath]);
+    if (fotoPath && midia.subiuAqui) await supabase.storage.from("publicacoes").remove([fotoPath]);
     return { erro: error?.message.includes("sem_destino") ? e.destino : e.generico };
   }
 
@@ -206,17 +252,12 @@ export async function editarPublicacao(_anterior: EstadoDaPublicacao, formData: 
   let subiuNova = false;
   if (fotoAcao === "remover") {
     fotoPath = null;
-  } else if (fotoAcao === "trocar") {
-    const foto = formData.get("foto");
-    if (foto instanceof File && foto.size > 0) {
-      const extensao = TIPOS.get(foto.type);
-      if (!extensao || foto.size > TAMANHO_MAXIMO) return { erro: e.foto };
-      fotoPath = `${eu.id}/${randomUUID()}.${extensao}`;
-      const { error } = await supabase.storage
-        .from("publicacoes")
-        .upload(fotoPath, foto, { contentType: foto.type, upsert: false, cacheControl: CACHE_DA_FOTO });
-      if (error) return { erro: e.envio };
-      subiuNova = true;
+  } else if (fotoAcao === "trocar" || fotoAcao === "video") {
+    const midia = await midiaNova(supabase, formData, eu.id, e);
+    if ("erro" in midia) return midia.erro;
+    if (midia.caminho) {
+      fotoPath = midia.caminho;
+      subiuNova = midia.subiuAqui;
     }
   }
 

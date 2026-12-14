@@ -14,7 +14,7 @@ export const TERMOS_ES: Documento = {
     {
       titulo: "Qué es Reps Club",
       paragrafos: [
-        "Un diario de entrenamiento con desafíos. Registras el entrenamiento que hiciste — la foto, los ejercicios, las series —, sigues a quien entrena contigo, das me gusta, comentas y creas grupos cerrados para desafiar a tu grupo. Cada día entrenado y registrado suma puntos.",
+        "Un diario de entrenamiento con desafíos. Registras el entrenamiento que hiciste — la foto o el video, los ejercicios, las series —, sigues a quien entrena contigo, das me gusta, comentas y creas grupos cerrados para desafiar a tu grupo. Cada día entrenado y registrado suma puntos.",
         `Quien opera el servicio es ${OPERADOR.nome}. Para hablar con nosotros: ${OPERADOR.contato}.`,
       ],
     },
@@ -38,18 +38,18 @@ export const TERMOS_ES: Documento = {
       paragrafos: [
         "**Tú eliges dónde aparece cada registro.** En tu perfil, lo ve cualquier persona con cuenta en Reps Club — o solo tus amigos (a quien sigues y te sigue de vuelta), si tu cuenta es privada. En un grupo, los miembros del grupo. Puedes marcar los dos. Tu perfil (nombre, @, bio y foto) lo ve todo el que tiene cuenta. Registra solo lo que aceptas que esas personas vean.",
         "Quien está en un grupo contigo ve lo que registras en él, incluso si después sale o lo eliminan — lo ya registrado queda en el grupo hasta que lo borres.",
-        "El contenido sigue siendo tuyo. Nos das permiso para guardar, mostrar y reducir el tamaño de las fotos para exhibirlas en la red, y solo para eso. Si lo borras, sale de la red.",
-        "No publiques: fotos de otra persona sin su autorización, desnudez, contenido sexual, violencia, odio, acoso, publicidad engañosa ni nada ilegal. Quitamos lo que no respete esto, y podemos suspender la cuenta de quien insista.",
+        "El contenido sigue siendo tuyo. Nos das permiso para guardar y mostrar las fotos y los videos en la red, y reducir el tamaño de las fotos para exhibirlas, y solo para eso. Si lo borras, sale de la red.",
+        "No publiques: fotos o videos de otra persona sin su autorización, desnudez, contenido sexual, violencia, odio, acoso, publicidad engañosa ni nada ilegal. Quitamos lo que no respete esto, y podemos suspender la cuenta de quien insista.",
       ],
     },
     {
       titulo: "Puntos",
       paragrafos: [
-        "Los puntos registran tu constancia. Hoy: **10 puntos por cada día entrenado y publicado con foto, y 5 más cuando la publicación lista los ejercicios**. Cuenta una publicación por día. Si borras la publicación, sus puntos salen del saldo.",
+        "Los puntos registran tu constancia. Hoy: **10 puntos por cada día entrenado y publicado con foto o video, y 5 más cuando la publicación lista los ejercicios**. Cuenta una publicación por día. Si borras la publicación, sus puntos salen del saldo.",
         "**Desafíos:** el ranking de un grupo suma los puntos de los registros hechos en él, entre el inicio y el fin del desafío, con la misma regla — un día cuenta una vez. Quien crea el grupo elige las fechas, cambia el enlace de invitación, elimina miembros y puede borrar el grupo. Los desafíos no tienen premio de Reps Club; lo que acuerden los miembros queda entre ellos.",
         "**Los puntos no son dinero.** No se compran, no se venden, no se transfieren a otra persona y no se cambian por dinero. Hoy el saldo no compra nada.",
         "Cuando los puntos puedan canjearse por productos o descuentos, eso vendrá con un reglamento propio, que dice qué se canjea, por cuánto y hasta cuándo — y se te avisará antes.",
-        "Podemos cambiar la regla de puntuación, siempre avisando en la app. **Un entrenamiento inventado, una foto que no es del entrenamiento, una cuenta duplicada o cualquier forma de engañar la puntuación** cancela los puntos ganados así, y puede suspender la cuenta.",
+        "Podemos cambiar la regla de puntuación, siempre avisando en la app. **Un entrenamiento inventado, una foto o un video que no es del entrenamiento, una cuenta duplicada o cualquier forma de engañar la puntuación** cancela los puntos ganados así, y puede suspender la cuenta.",
       ],
     },
     {
@@ -111,7 +111,7 @@ export const PRIVACIDADE_ES: Documento = {
       paragrafos: [
         "**Cuenta:** correo y contraseña (la contraseña se guarda cifrada; nadie la lee).",
         "**Perfil:** nombre, @usuario, bio y foto de perfil — los tres últimos, si los completas.",
-        "**Publicaciones:** la foto, el título, la descripción, la duración, los ejercicios y las series (repeticiones y peso) y la fecha.",
+        "**Publicaciones:** la foto o el video, el título, la descripción, la duración, los ejercicios y las series (repeticiones y peso) y la fecha.",
         "**Red:** a quién sigues y quién te sigue, tus me gusta y tus comentarios, y si tu cuenta es privada.",
         "**Grupos:** los grupos de desafío que creaste o a los que entraste (nombre, fechas y miembros) y en qué grupos se hizo cada uno de tus registros.",
         "**Puntos:** el historial de lo que ganaste y de lo que se revirtió.",
@@ -121,7 +121,7 @@ export const PRIVACIDADE_ES: Documento = {
       titulo: "Quién ve cada cosa",
       paragrafos: [
         "**Tu perfil** (nombre, @, bio, foto, cuántos entrenamientos, seguidores y seguidos) lo ve cualquier persona con cuenta en Reps Club, incluso con la cuenta privada. Quien no tiene cuenta no ve nada.",
-        "**Los registros de tu perfil**, con los me gusta y los comentarios, los ve cualquier persona con cuenta — o, con la **cuenta privada** activada, solo tus amigos: a quien sigues y te sigue de vuelta.",
+        "**Los registros de tu perfil**, con los me gusta y los comentarios, los ve cualquier persona con cuenta — o, con la **cuenta privada** activada, solo tus amigos: a quien sigues y te sigue de vuelta. También aparecen en el feed de quien no te sigue — la cuenta privada te saca de ahí.",
         "**El registro hecho en un grupo** lo ven los miembros de ese grupo, y solo ellos si no marcas también el perfil. **El grupo** (nombre, fechas, miembros y ranking) solo lo ven sus miembros. Quien tiene el enlace de invitación ve el nombre, las fechas, cuántos miembros hay y quién lo creó, antes de entrar.",
         "**Solo tú ves** tu correo y tu saldo e historial de puntos. El ranking de un grupo muestra solo los puntos de los registros hechos en él, dentro de las fechas del desafío.",
         "El bloqueo de personas todavía no existe.",
@@ -138,13 +138,13 @@ export const PRIVACIDADE_ES: Documento = {
     {
       titulo: "Quién nos ayuda a guardarlo",
       paragrafos: [
-        "La base de datos y las fotos están en Supabase, en servidores en São Paulo. El sitio funciona en Vercel, y los correos de la cuenta (confirmación y recuperación de contraseña) salen por Hostinger. Ellos guardan y transportan los datos por nosotros, y no los usan para nada propio."
+        "La base de datos, las fotos y los videos están en Supabase, en servidores en São Paulo. El sitio funciona en Vercel, y los correos de la cuenta (confirmación y recuperación de contraseña) salen por Hostinger. Ellos guardan y transportan los datos por nosotros, y no los usan para nada propio."
       ],
     },
     {
       titulo: "Por cuánto tiempo",
       paragrafos: [
-        "Mientras exista tu cuenta. Una publicación borrada sale en el acto, con la foto. El historial de puntos guarda la reversión de una publicación borrada (el número, no la publicación).",
+        "Mientras exista tu cuenta. Una publicación borrada sale en el acto, con la foto o el video. El historial de puntos guarda la reversión de una publicación borrada (el número, no la publicación).",
         "Quien sale de un grupo, o es eliminado por quien lo creó, deja de ver el grupo; los registros que ya hizo en él siguen visibles para los miembros hasta que se borren. Un grupo borrado desaparece para todos, y cada registro sigue con quien lo registró.",
         "Cuando la cuenta se cierra, borramos todo lo que es tuyo en hasta 15 días, salvo lo que la ley obligue a conservar.",
       ],

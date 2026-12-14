@@ -52,6 +52,7 @@ export default async function EditarPublicacao({ params }: PageProps<"/app/p/[id
           legenda: pub.legenda ?? "",
           duracao: pub.duracaoMin != null ? String(pub.duracaoMin) : "",
           fotoUrl: pub.fotoUrl,
+          video: pub.video,
           exercicios: pub.exercicios.map((ex) => ({
             nome: ex.nome,
             series: ex.series.map((s) => ({

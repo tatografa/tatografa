@@ -21,7 +21,7 @@ const POLITICA_DE_CONTEUDO = [
   `script-src 'self' 'unsafe-inline'${emDesenvolvimento ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://*.supabase.co",
-  "media-src 'self' data: blob:",
+  "media-src 'self' data: blob: https://*.supabase.co",
   "font-src 'self' data:",
   `connect-src 'self' https://*.supabase.co wss://*.supabase.co${emDesenvolvimento ? " ws:" : ""}`,
   "frame-src https://www.youtube-nocookie.com https://player.vimeo.com",

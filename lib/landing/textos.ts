@@ -63,7 +63,7 @@ const pt: TextosDaLanding = {
     titulo: "Constância vira pontuação.",
     texto: "Os pontos medem sua disciplina dia após dia e definem sua posição nos desafios. Regra simples, a mesma para todo mundo:",
     regras: [
-      "+10 por dia treinado, registrado com foto",
+      "+10 por dia treinado, registrado com foto ou vídeo",
       "+5 quando o registro lista os exercícios e cargas",
       "Conta um registro por dia",
     ],
@@ -132,7 +132,7 @@ const en: TextosDaLanding = {
     titulo: "Consistency becomes a score.",
     texto: "Points measure your discipline day after day and set your place in the challenges. A simple rule, the same for everyone:",
     regras: [
-      "+10 for each day you train, logged with a photo",
+      "+10 for each day you train, logged with a photo or video",
       "+5 when the log lists the exercises and weights",
       "One log counts per day",
     ],
@@ -201,7 +201,7 @@ const es: TextosDaLanding = {
     titulo: "La constancia se vuelve puntuación.",
     texto: "Los puntos miden tu disciplina día tras día y definen tu posición en los desafíos. Una regla simple, la misma para todos:",
     regras: [
-      "+10 por cada día entrenado, registrado con foto",
+      "+10 por cada día entrenado, registrado con foto o video",
       "+5 cuando el registro lista los ejercicios y pesos",
       "Cuenta un registro por día",
     ],

@@ -119,7 +119,7 @@ export default async function PerfilPublico({ params }: PageProps<"/app/u/[usuar
       ) : registros.length ? (
         <div className="space-y-4">
           {registros.map((p, i) => (
-            <CartaoDaPublicacao key={p.id} p={p} t={t} f={f} prioridade={i === 0} />
+            <CartaoDaPublicacao key={p.id} p={p} t={t} f={f} prioridade={i === 0} mostrarSeguir={false} />
           ))}
         </div>
       ) : (

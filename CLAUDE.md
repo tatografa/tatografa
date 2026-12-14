@@ -367,6 +367,30 @@ Provar que funciona sem o Otávio ler código:
   alheio recusados; delta +5/−5/±15, saldo fecha) e o fluxo com duas contas no navegador.
   **Regra: escrita que recalcula pontos lança o delta como `ajuste`, nunca reescreve
   `treino`/`estorno`.** `/app/p/[id]/editar` nasceu com `loading.tsx`.
+- **[2026-12-14, pedido do Otávio]** **O feed nunca fica vazio, e a publicação aceita
+  vídeo** (migration **0062**). *Feed:* `feed_ids` passou a trazer também os registros
+  de perfil de **quem eu não sigo** — o que o RLS deixa ver (conta privada continua só
+  para amigos) —, e a preferência fica com o "conectado" (o meu, o de quem eu sigo, o
+  dos meus grupos), que na ordenação **conta como dois dias mais novo**: o de ontem de
+  quem eu sigo vem antes do de agora de um estranho, e o da semana passada não trava o
+  topo. Cada cartão ganhou **"+ Seguir" / "✓ Seguindo"** ao lado do autor
+  (`BotaoSeguir pilula`), fora do perfil da própria pessoa (o cabeçalho já tem) e das
+  minhas. *Vídeo:* MP4, MOV ou WebM, até 1 minuto e 50 MB (o teto de arquivo do
+  Supabase), no mesmo campo e na mesma coluna da foto (`foto_path`; o tipo sai da
+  extensão, `lib/domain/midia.ts`) e pontuando igual. **O vídeo não passa pela Server
+  Action** (corta em 6 MB): `prepararEnvioDeVideo` escolhe o caminho na pasta da pessoa
+  e devolve um token de envio, o navegador sobe direto para o bucket e a ação recebe só
+  o caminho — que o banco confere de novo (`foto_inexistente`). O vídeo sobe no envio,
+  não na escolha, e o caminho fica guardado para uma nova tentativa; se a função
+  recusa, **o vídeo fica** (a foto, que a ação subiu, sai). No cartão o vídeo fica
+  **fora do link** (os controles não abrem a publicação), com `#t=0.1` para o Safari
+  mostrar o primeiro quadro; a CSP ganhou o Supabase em `media-src`. Termos e política
+  em **`2026-12-14`** (vídeo no que se coleta, e o aviso de que os registros do perfil
+  aparecem a quem não te segue). Provas: a ordem do feed para três contas (quem segue,
+  quem não segue ninguém, conta privada) e, no navegador, vídeo longo recusado, vídeo
+  publicado rendendo 10, seguir pelo cartão. **Limite aceito:** MOV em HEVC do iPhone
+  pode não tocar no Chrome do Android; e quem desiste depois de uma recusa deixa o
+  vídeo órfão no bucket.
 - **[2026-12-14, do teste de cadastro]** **O cadastro falhou com "Não conseguimos
   enviar o e-mail agora", e a causa é a Hostinger, não o código.** O log de auth do
   Supabase traz o erro do SMTP: `553 5.7.1 <contato@repsclub.com.br>: Sender address

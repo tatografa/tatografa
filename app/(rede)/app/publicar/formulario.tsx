@@ -6,11 +6,14 @@ import { useActionState, useEffect, useId, useRef, useState, useTransition } fro
 import { useRede } from "@/components/rede/provedor";
 import { Button, Input, Textarea } from "@/components/ui";
 import { MAXIMO_DE_EXERCICIOS, MAXIMO_DE_SERIES } from "@/lib/domain/publicacao";
+import { DURACAO_MAXIMA_DO_VIDEO, TAMANHO_MAXIMO_DO_VIDEO, TIPOS_DE_VIDEO } from "@/lib/domain/midia";
 import { pontosPrevistos } from "@/lib/domain/pontos";
+import { CACHE_DA_FOTO } from "@/lib/domain/publicacao";
 import { prepararFoto } from "@/lib/imagem";
 import { preencher } from "@/lib/i18n/texto";
+import { createClient } from "@/lib/supabase/client";
 
-import { publicar, type EstadoDaPublicacao } from "./actions";
+import { prepararEnvioDeVideo, publicar, type EstadoDaPublicacao } from "./actions";
 
 const INICIAL: EstadoDaPublicacao = {};
 
@@ -23,6 +26,8 @@ export type Preenchimento = {
   legenda: string;
   duracao: string;
   fotoUrl: string | null;
+  /** A mídia atual é um vídeo. */
+  video: boolean;
   exercicios: { nome: string; series: { repeticoes: string; cargaKg: string }[] }[];
   noPerfil: boolean;
   gruposMarcados: string[];
@@ -39,7 +44,33 @@ function numero(texto: string, inteiro: boolean): number | null {
 let proximaChave = 1;
 
 /**
+ * A duração do vídeo, lida no aparelho. Nulo quando o navegador não consegue
+ * ler (um MOV em HEVC no Chrome, por exemplo): aí vale só o teto de tamanho,
+ * que o bucket confere de novo.
+ */
+function duracaoDoVideo(arquivo: File): Promise<number | null> {
+  return new Promise((resolve) => {
+    const url = URL.createObjectURL(arquivo);
+    const video = document.createElement("video");
+    const fim = (valor: number | null) => {
+      URL.revokeObjectURL(url);
+      resolve(valor);
+    };
+    video.preload = "metadata";
+    video.onloadedmetadata = () => fim(Number.isFinite(video.duration) ? video.duration : null);
+    video.onerror = () => fim(null);
+    video.src = url;
+  });
+}
+
+/**
  * O formulário de postar treino — e, com `inicial`/`publicacaoId`, o de editar.
+ *
+ * **Foto ou vídeo.** A foto é reduzida no aparelho e vai no `FormData` para a
+ * ação. O vídeo não cabe numa Server Action: no envio, ele sobe do navegador
+ * direto para o bucket (`prepararEnvioDeVideo` dá o endereço) e a ação recebe
+ * só o caminho (`video_path`). O caminho fica guardado: se a ação recusar (nome
+ * vazio, sem destino), tentar de novo não sobe o vídeo outra vez.
  *
  * **A foto vai no `FormData` montado aqui, não num campo do formulário** — a
  * lição de 08/10: o arquivo que conta é o reduzido por `prepararFoto`, e um
@@ -80,7 +111,11 @@ export function FormularioDePublicar({
   // atual (URL assinada) sem haver blob novo.
   const [foto, setFoto] = useState<File | null>(null);
   const [previa, setPrevia] = useState<string | null>(inicial?.fotoUrl ?? null);
-  const [erroDaFoto, setErroDaFoto] = useState(false);
+  const [previaEhVideo, setPreviaEhVideo] = useState(inicial?.video ?? false);
+  const [erroDaFoto, setErroDaFoto] = useState<string | null>(null);
+  const [enviandoVideo, setEnviandoVideo] = useState(false);
+  // O vídeo que já subiu (e para onde): reaproveitado numa nova tentativa.
+  const videoEnviado = useRef<{ arquivo: File; caminho: string } | null>(null);
   const [exercicios, setExercicios] = useState<ExercicioEditavel[]>(() =>
     (inicial?.exercicios ?? []).map((ex) => ({ chave: proximaChave++, nome: ex.nome, series: ex.series.map((s) => ({ ...s })) })),
   );
@@ -100,21 +135,58 @@ export function FormularioDePublicar({
 
   async function escolherFoto(arquivo: File | undefined) {
     if (!arquivo) return;
-    setErroDaFoto(false);
+    setErroDaFoto(null);
+    if (arquivo.type.startsWith("video/")) {
+      if (!TIPOS_DE_VIDEO[arquivo.type] || arquivo.size > TAMANHO_MAXIMO_DO_VIDEO) {
+        setErroDaFoto(p.erros.video);
+        return;
+      }
+      const duracao = await duracaoDoVideo(arquivo);
+      // Meio segundo de folga: o celular grava "1:00" com 60,3 s.
+      if (duracao != null && duracao > DURACAO_MAXIMA_DO_VIDEO + 0.5) {
+        setErroDaFoto(p.erros.video);
+        return;
+      }
+      setFoto(arquivo);
+      setPreviaEhVideo(true);
+      setPrevia((anterior) => {
+        if (anterior?.startsWith("blob:")) URL.revokeObjectURL(anterior);
+        return URL.createObjectURL(arquivo);
+      });
+      return;
+    }
     try {
       const pronta = await prepararFoto(arquivo);
       setFoto(pronta);
+      setPreviaEhVideo(false);
       setPrevia((anterior) => {
         if (anterior?.startsWith("blob:")) URL.revokeObjectURL(anterior);
         return URL.createObjectURL(pronta);
       });
     } catch {
-      setErroDaFoto(true);
+      setErroDaFoto(p.erros.foto);
     }
+  }
+
+  /** Sobe o vídeo escolhido (uma vez só) e devolve o caminho no bucket. */
+  async function subirVideo(arquivo: File): Promise<string | null> {
+    if (videoEnviado.current?.arquivo === arquivo) return videoEnviado.current.caminho;
+    const destino = await prepararEnvioDeVideo(arquivo.type, arquivo.size);
+    if (!destino) return null;
+    const { error } = await createClient()
+      .storage.from("publicacoes")
+      .uploadToSignedUrl(destino.caminho, destino.token, arquivo, {
+        contentType: arquivo.type,
+        cacheControl: CACHE_DA_FOTO,
+      });
+    if (error) return null;
+    videoEnviado.current = { arquivo, caminho: destino.caminho };
+    return destino.caminho;
   }
 
   function removerFoto() {
     setFoto(null);
+    setPreviaEhVideo(false);
     setPrevia((anterior) => {
       if (anterior?.startsWith("blob:")) URL.revokeObjectURL(anterior);
       return null;
@@ -129,11 +201,26 @@ export function FormularioDePublicar({
     setExercicios((lista) => lista.map((e) => (e.chave === chave ? mudar(e) : e)));
   }
 
-  function enviar(evento: React.FormEvent<HTMLFormElement>) {
+  async function enviar(evento: React.FormEvent<HTMLFormElement>) {
     evento.preventDefault();
     setTituloMexido(false);
+    setErroDaFoto(null);
     const dados = new FormData(evento.currentTarget);
-    if (foto) {
+    if (foto && previaEhVideo) {
+      // Sem nome, a ação recusa antes de olhar a mídia: não vale subir 50 MB
+      // para ouvir "dê um nome ao treino".
+      if (String(dados.get("titulo") ?? "").trim()) {
+        setEnviandoVideo(true);
+        const caminho = await subirVideo(foto);
+        setEnviandoVideo(false);
+        if (!caminho) {
+          setErroDaFoto(p.erros.envioVideo);
+          return;
+        }
+        dados.set("video_path", caminho);
+      }
+      dados.set("foto_acao", "video");
+    } else if (foto) {
       dados.set("foto", foto);
       dados.set("foto_acao", "trocar");
     } else if (!temFoto) {
@@ -165,7 +252,7 @@ export function FormularioDePublicar({
         <input
           ref={seletor}
           type="file"
-          accept="image/*"
+          accept="image/*,video/*"
           className="sr-only"
           tabIndex={-1}
           aria-hidden
@@ -173,8 +260,19 @@ export function FormularioDePublicar({
         />
         {previa ? (
           <div className="overflow-hidden rounded-card border border-border-soft">
-            {/* eslint-disable-next-line @next/next/no-img-element -- prévia local (blob:) ou URL assinada */}
-            <img src={previa} alt="" className="aspect-[4/5] w-full object-cover" />
+            {previaEhVideo ? (
+              <video
+                // `#t=0.1`: o Safari mostra o primeiro quadro, não um retângulo preto.
+                src={previa.startsWith("blob:") ? previa : `${previa}#t=0.1`}
+                controls
+                playsInline
+                preload="metadata"
+                className="aspect-[4/5] w-full bg-ink object-contain"
+              />
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element -- prévia local (blob:) ou URL assinada
+              <img src={previa} alt="" className="aspect-[4/5] w-full object-cover" />
+            )}
             <div className="flex divide-x divide-border-soft">
               <Button type="button" variant="ghost" block onClick={() => seletor.current?.click()}>
                 {p.trocarFoto}
@@ -199,7 +297,7 @@ export function FormularioDePublicar({
         )}
         {erroDaFoto ? (
           <p role="alert" className="mt-1.5 text-[12.5px] font-semibold text-danger">
-            {p.erros.foto}
+            {erroDaFoto}
           </p>
         ) : null}
       </section>
@@ -406,8 +504,16 @@ export function FormularioDePublicar({
         <p className="text-center text-[13px] text-ink-3">
           {previstos ? preencher(p.previsao, { n: previstos }) : p.previsaoSemFoto}
         </p>
-        <Button type="submit" size="lg" block disabled={enviando}>
-          {enviando ? (editando ? p.salvando : p.publicando) : editando ? p.botaoEditar : p.botao}
+        <Button type="submit" size="lg" block disabled={enviando || enviandoVideo}>
+          {enviandoVideo
+            ? p.enviandoVideo
+            : enviando
+              ? editando
+                ? p.salvando
+                : p.publicando
+              : editando
+                ? p.botaoEditar
+                : p.botao}
         </Button>
       </div>
     </form>

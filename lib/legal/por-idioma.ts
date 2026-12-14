@@ -72,18 +72,18 @@ export const O_QUE_MUDOU_TRADUZIDO: Record<
 > = {
   pt: null,
   en: {
-    versao: "2026-12-13",
+    versao: "2026-12-14",
     oQueMudou:
-      "Challenge groups and private accounts are here. You choose where each log shows up: on your profile (for everyone, or only friends if your account is private) and/or in a closed group that only members see, with a points leaderboard. The terms and the policy explain who sees what.",
+      "You can now post your workout with a video, not just a photo, and the feed also shows logs from people you don't follow yet — the people you follow come first. With a private account, your logs stay friends-only and don't show up for strangers.",
     oQueNaoMuda:
-      "Your account, your logs and your points stay as they are: nothing you've already posted changed who sees it. To continue, confirm that you've read the new text.",
+      "Your account, your logs and your points stay as they are, and who can see each log hasn't changed. To continue, confirm that you've read the new text.",
   },
   es: {
-    versao: "2026-12-13",
+    versao: "2026-12-14",
     oQueMudou:
-      "Llegaron los grupos de desafío y la cuenta privada. Tú eliges dónde aparece cada registro: en tu perfil (para todos, o solo para amigos si tu cuenta es privada) y/o en un grupo cerrado que solo ven sus miembros, con ranking por puntos. Los términos y la política explican quién ve cada cosa.",
+      "Ahora puedes publicar el entrenamiento con video, además de foto, y el feed muestra también registros de quien todavía no sigues — los de quien sigues aparecen primero. Con la cuenta privada, tus registros siguen solo para amigos y no les aparecen a desconocidos.",
     oQueNaoMuda:
-      "Tu cuenta, tus registros y tus puntos siguen como están: nada de lo que ya publicaste cambió de quién lo ve. Para seguir, confirma que leíste el texto nuevo.",
+      "Tu cuenta, tus registros y tus puntos siguen como están, y quién puede ver cada registro no cambió. Para seguir, confirma que leíste el texto nuevo.",
   },
 };
 

@@ -14,7 +14,7 @@ export const TERMOS: Documento = {
     {
       titulo: "O que é o Reps Club",
       paragrafos: [
-        "Um diário de treino com desafios. Você registra o treino que fez — a foto, os exercícios, as séries —, segue quem treina com você, curte, comenta e cria grupos fechados para desafiar a sua turma. Cada dia treinado e registrado rende pontos.",
+        "Um diário de treino com desafios. Você registra o treino que fez — a foto ou o vídeo, os exercícios, as séries —, segue quem treina com você, curte, comenta e cria grupos fechados para desafiar a sua turma. Cada dia treinado e registrado rende pontos.",
         `Quem opera o serviço é ${OPERADOR.nome}. Para falar com a gente: ${OPERADOR.contato}.`,
       ],
     },
@@ -38,18 +38,18 @@ export const TERMOS: Documento = {
       paragrafos: [
         "**Você escolhe onde cada registro aparece.** No seu perfil, ele fica visível para qualquer pessoa com conta no Reps Club — ou só para amigos (quem você segue e segue você de volta), se a sua conta for privada. Num grupo, para os membros do grupo. Pode marcar os dois. O seu perfil (nome, @, bio e foto) é visto por todo mundo com conta. Registre só o que você aceita que essas pessoas vejam.",
         "Quem está num grupo com você vê o que você registra nele, inclusive se sair ou for removido depois — o que já foi registrado fica no grupo até você apagar.",
-        "O conteúdo continua sendo seu. Você nos dá permissão para guardar, mostrar e reduzir o tamanho das fotos para exibir na rede, e só para isso. Apagou, sai da rede.",
-        "Não poste: foto de outra pessoa sem a autorização dela, nudez, conteúdo sexual, violência, ódio, assédio, propaganda enganosa, nem nada ilegal. Removemos o que desrespeitar isto, e podemos suspender a conta de quem insistir.",
+        "O conteúdo continua sendo seu. Você nos dá permissão para guardar e mostrar as fotos e os vídeos na rede, e reduzir o tamanho das fotos para exibir, e só para isso. Apagou, sai da rede.",
+        "Não poste: foto ou vídeo de outra pessoa sem a autorização dela, nudez, conteúdo sexual, violência, ódio, assédio, propaganda enganosa, nem nada ilegal. Removemos o que desrespeitar isto, e podemos suspender a conta de quem insistir.",
       ],
     },
     {
       titulo: "Pontos",
       paragrafos: [
-        "Os pontos registram a sua constância. Hoje: **10 pontos por dia treinado e postado com foto, e mais 5 quando a publicação lista os exercícios**. Conta uma publicação por dia. Apagou a publicação, os pontos dela saem do saldo.",
+        "Os pontos registram a sua constância. Hoje: **10 pontos por dia treinado e postado com foto ou vídeo, e mais 5 quando a publicação lista os exercícios**. Conta uma publicação por dia. Apagou a publicação, os pontos dela saem do saldo.",
         "**Desafios:** o ranking de um grupo soma os pontos dos registros feitos nele, entre o início e o fim do desafio, com a mesma regra — um dia conta uma vez. Quem cria o grupo escolhe as datas, troca o link de convite, remove membros e pode apagar o grupo. Desafio não tem prêmio do Reps Club; combinado entre os membros é entre eles.",
         "**Ponto não é dinheiro.** Não se compra, não se vende, não se transfere para outra pessoa e não se troca por dinheiro. Hoje o saldo não compra nada.",
         "Quando os pontos puderem ser trocados por produtos ou descontos, isso virá com um regulamento próprio, que diz o que se troca, por quanto e até quando — e você será avisado antes.",
-        "Podemos mudar a regra de pontuação, sempre avisando no app. **Treino inventado, foto que não é do treino, conta duplicada ou qualquer forma de enganar a pontuação** cancela os pontos ganhos assim, e pode suspender a conta.",
+        "Podemos mudar a regra de pontuação, sempre avisando no app. **Treino inventado, foto ou vídeo que não é do treino, conta duplicada ou qualquer forma de enganar a pontuação** cancela os pontos ganhos assim, e pode suspender a conta.",
       ],
     },
     {
