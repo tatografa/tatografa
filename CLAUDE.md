@@ -352,6 +352,17 @@ Provar que funciona sem o Otávio ler código:
   postando" e os botões "Encontrar pessoas" e "Postar meu primeiro treino",
   pedido do Otávio): mostra só os registros. Achar gente é a lupa do cabeçalho;
   postar é o + do menu. Saiu junto `sugestoesParaSeguir`, que só o quadro usava.
+- **[2026-12-14, do teste de cadastro]** **O cadastro falhou com "Não conseguimos
+  enviar o e-mail agora", e a causa é a Hostinger, não o código.** O log de auth do
+  Supabase traz o erro do SMTP: `553 5.7.1 <contato@repsclub.com.br>: Sender address
+  rejected: not owned by user contato@repsclub.com.br`. A caixa existe na Hostinger;
+  quem recusa é o servidor de envio, e o conserto é no painel (SMTP do Supabase e a
+  caixa na Hostinger), fora do repositório. Sem o e-mail **nenhuma conta nova
+  nasce** — o Supabase desfaz o cadastro quando o envio falha. **De quebra, um defeito
+  real:** com `action={acao}` o React reseta o formulário ao fim da ação, e o reset
+  desmarcava a caixinha do aceite **na tela** (o estado continuava marcado) e apagava a
+  senha. O cadastro passou a enviar por `onSubmit` + `startTransition`, que não reseta.
+  **Regra: formulário com campo controlado não usa `action={...}` direto.**
 - **[2026-12-13, do teste no iPhone]** **O topo das telas ficava embaixo do relógio.**
   Instalado na tela inicial, o app roda em tela cheia (`statusBarStyle:
   "black-translucent"` e `viewportFit: "cover"`, `app/layout.tsx`): a barra de status

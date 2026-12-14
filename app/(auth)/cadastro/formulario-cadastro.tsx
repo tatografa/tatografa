@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { startTransition, useActionState, useState } from "react";
 
 import { Button, Input } from "@/components/ui";
 
@@ -25,9 +25,9 @@ export function FormularioCadastro({
   proximo?: string;
 }) {
   const [estado, acao, enviando] = useActionState(cadastrar, INICIAL);
-  // Controlado para a marcação sobreviver a um erro do servidor: o React reseta
-  // o formulário depois da ação, e ter que remarcar o aceite por causa de um
-  // e-mail inválido é o tipo de atrito que faz a pessoa clicar sem ler.
+  // Controlado para a marcação sobreviver a um erro do servidor. Ter que
+  // remarcar o aceite por causa de um e-mail inválido é o tipo de atrito que
+  // faz a pessoa clicar sem ler.
   const [aceitouTermos, setAceitouTermos] = useState(false);
 
   if (estado.sucesso === "confirme-email") {
@@ -54,7 +54,21 @@ export function FormularioCadastro({
   }
 
   return (
-    <form action={acao} noValidate className="space-y-7">
+    <form
+      noValidate
+      className="space-y-7"
+      // Envio por `onSubmit`, e não por `action={acao}`: com `action` o React
+      // reseta o formulário quando a ação termina, e o reset desmarcava a
+      // caixinha do aceite **na tela** (o estado continuava marcado) e apagava a
+      // senha — achado no teste de 14/12, quando o e-mail de confirmação falhou e
+      // a pessoa voltou a um formulário pela metade. Assim, quem tenta de novo
+      // encontra tudo como deixou.
+      onSubmit={(e) => {
+        e.preventDefault();
+        const dados = new FormData(e.currentTarget);
+        startTransition(() => acao(dados));
+      }}
+    >
       {proximo ? <input type="hidden" name="proximo" value={proximo} /> : null}
       <header className="space-y-2">
         <h1 className="text-[25px] font-extrabold tracking-[-0.02em] text-ink">
