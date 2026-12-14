@@ -14,7 +14,7 @@ export const TERMOS: Documento = {
     {
       titulo: "O que é o Reps Club",
       paragrafos: [
-        "Um diário de treino com desafios. Você registra o treino que fez — a foto ou o vídeo, os exercícios, as séries —, segue quem treina com você, curte, comenta e cria grupos fechados para desafiar a sua turma. Cada dia treinado e registrado rende pontos.",
+        "Um diário de treino com desafios. Você registra o treino que fez — a foto ou o vídeo, os exercícios, as séries —, segue quem treina com você, curte, comenta e cria grupos de desafio — abertos ou fechados — para desafiar a sua turma. Cada dia treinado e registrado rende pontos.",
         `Quem opera o serviço é ${OPERADOR.nome}. Para falar com a gente: ${OPERADOR.contato}.`,
       ],
     },
@@ -46,7 +46,7 @@ export const TERMOS: Documento = {
       titulo: "Pontos",
       paragrafos: [
         "Os pontos registram a sua constância. Hoje: **10 pontos por dia treinado e postado com foto ou vídeo, e mais 5 quando a publicação lista os exercícios**. Conta uma publicação por dia. Apagou a publicação, os pontos dela saem do saldo.",
-        "**Desafios:** o ranking de um grupo soma os pontos dos registros feitos nele, entre o início e o fim do desafio, com a mesma regra — um dia conta uma vez. Quem cria o grupo escolhe as datas, troca o link de convite, remove membros e pode apagar o grupo. Desafio não tem prêmio do Reps Club; combinado entre os membros é entre eles.",
+        "**Desafios:** o ranking de um grupo soma os pontos dos registros feitos nele, entre o início e o fim do desafio, com a mesma regra — um dia conta uma vez. Quem cria o grupo escolhe as datas, o nome, a foto e se ele é aberto (qualquer pessoa entra pela busca) ou fechado (quem acha o grupo pede para entrar, e quem criou aceita ou recusa); troca o link de convite, remove membros e pode apagar o grupo. O nome, a foto e o tipo do grupo aparecem na busca para toda a rede: escolha um nome e uma foto que todos possam ver. Desafio não tem prêmio do Reps Club; combinado entre os membros é entre eles.",
         "**Ponto não é dinheiro.** Não se compra, não se vende, não se transfere para outra pessoa e não se troca por dinheiro. Hoje o saldo não compra nada.",
         "Quando os pontos puderem ser trocados por produtos ou descontos, isso virá com um regulamento próprio, que diz o que se troca, por quanto e até quando — e você será avisado antes.",
         "Podemos mudar a regra de pontuação, sempre avisando no app. **Treino inventado, foto ou vídeo que não é do treino, conta duplicada ou qualquer forma de enganar a pontuação** cancela os pontos ganhos assim, e pode suspender a conta.",
@@ -82,6 +82,7 @@ export const TERMOS: Documento = {
       titulo: "Mudanças nestes termos",
       paragrafos: [
         "Se mudarmos algo relevante, avisamos no app e pedimos seu aceite de novo. A data da versão está no fim desta página.",
+        "**Mudou em 14 de dezembro de 2026:** a publicação aceita vídeo, além de foto; o feed mostra também registros de quem você não segue; e os grupos ganharam foto, busca e o tipo aberto ou fechado, com pedido para entrar.",
         "**Mudou em 13 de dezembro de 2026:** chegaram os grupos de desafio, com ranking por pontos, e a conta privada. Cada registro aparece onde você escolher.",
         "**Mudou em 29 de novembro de 2026:** o Reps Club deixou de ser uma ferramenta de personal e aluno e virou uma rede social de treino, com perfil público, seguidores e pontos.",
       ],

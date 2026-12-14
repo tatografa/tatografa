@@ -1,9 +1,10 @@
-import { Plus, Users } from "lucide-react";
+import { Lock, Pencil, Plus, Users } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Avatar } from "@/components/avatar";
 import { CartaoDaPublicacao } from "@/components/rede/cartao-da-publicacao";
+import { FotoDoGrupo } from "@/components/rede/foto-do-grupo";
 import { LinkDeVoltar } from "@/components/rede/link-de-voltar";
 import { SituacaoDoDesafio } from "@/components/rede/situacao-do-desafio";
 import { Card, classesDeBotao } from "@/components/ui";
@@ -13,17 +14,20 @@ import { aceitaRegistro, linkDoConvite, posicoesDoRanking } from "@/lib/domain/g
 import { pareceUuid } from "@/lib/domain/id";
 import { iniciaisDe } from "@/lib/domain/nome";
 import { textosDaRede } from "@/lib/i18n/rede-servidor";
-import { plural } from "@/lib/i18n/texto";
-import { lerGrupo } from "@/lib/queries/grupos";
+import { plural, preencher } from "@/lib/i18n/texto";
+import { lerGrupo, resumoDoGrupo } from "@/lib/queries/grupos";
 import { lerPublicacoes } from "@/lib/queries/rede";
 import { cn } from "@/lib/utils";
 
+import { BotaoDeEntrar, PedidosParaEntrar } from "../entrada";
 import { ConvidarParaOGrupo, MembrosDoGrupo, SairOuApagar } from "./controles";
 
 /**
  * Um desafio: o ranking (o motivo de abrir a tela), o convite, os registros
- * feitos no grupo e os membros. Quem não é membro recebe 404 — o RLS não
- * devolve o grupo, e a tela não confirma nem que ele existe.
+ * feitos no grupo e os membros; para o dono, os pedidos para entrar e "Editar".
+ * Quem não é membro (chegou pela busca) vê só o resumo — foto, nome, datas,
+ * quantos membros, quem criou — e o botão de entrar ou pedir (0063): o RLS não
+ * devolve ranking, membros nem registros a quem não está no grupo.
  */
 export default async function GrupoPagina({ params }: PageProps<"/app/grupos/[id]">) {
   const eu = await exigirUsuario();
@@ -35,7 +39,30 @@ export default async function GrupoPagina({ params }: PageProps<"/app/grupos/[id
     lerPublicacoes({ grupo: id }, eu.id),
     getSiteOrigin(),
   ]);
-  if (!grupo) notFound();
+  if (!grupo) {
+    const resumo = await resumoDoGrupo(id);
+    if (!resumo) notFound();
+    return (
+      <main className="space-y-5">
+        <LinkDeVoltar href="/app/grupos">← {t.grupos.voltar}</LinkDeVoltar>
+        <Card className="space-y-4 p-5">
+          <FotoDoGrupo foto={resumo.foto} className="size-20" />
+          <div>
+            <h1 className="text-[22px] font-extrabold tracking-[-0.02em] text-ink">{resumo.nome}</h1>
+            <SituacaoDoDesafio inicio={resumo.inicio} fim={resumo.fim} t={t} f={f} className="mt-1" />
+            <p className="mt-1 flex items-center gap-1.5 text-[13px] text-ink-3">
+              {resumo.privado ? <Lock aria-hidden size={14} /> : <Users aria-hidden size={14} />}
+              {resumo.privado ? t.grupos.fechado : t.grupos.aberto} · {plural(resumo.membros, t.grupos.membros)}
+            </p>
+          </div>
+          <p className="text-[14px] leading-relaxed text-ink-2">
+            {preencher(resumo.privado ? t.grupos.previaFechado : t.grupos.previaAberto, { dono: resumo.dono })}
+          </p>
+          <BotaoDeEntrar grupoId={resumo.id} privado={resumo.privado} souMembro={resumo.souMembro} pedi={resumo.pedi} block />
+        </Card>
+      </main>
+    );
+  }
   const posicoes = posicoesDoRanking(grupo.ranking.map((r) => r.pontos));
 
   const aberto = aceitaRegistro(grupo.fim);
@@ -44,17 +71,33 @@ export default async function GrupoPagina({ params }: PageProps<"/app/grupos/[id
     <main className="space-y-5">
       <div>
         <LinkDeVoltar href="/app/grupos">← {t.grupos.voltar}</LinkDeVoltar>
-        <h1 className="mt-1 text-[24px] font-extrabold tracking-[-0.02em] text-ink">{grupo.nome}</h1>
-        <SituacaoDoDesafio inicio={grupo.inicio} fim={grupo.fim} t={t} f={f} className="mt-1" />
-        <p className="mt-1 flex items-center gap-1.5 text-[13px] text-ink-3">
-          <Users aria-hidden size={15} /> {plural(grupo.membros, t.grupos.membros)}
-        </p>
+        <div className="mt-2 flex items-start gap-4">
+          <FotoDoGrupo foto={grupo.foto} className="size-[72px]" />
+          <div className="min-w-0 flex-1">
+            <h1 className="text-[24px] leading-tight font-extrabold tracking-[-0.02em] text-ink">{grupo.nome}</h1>
+            <SituacaoDoDesafio inicio={grupo.inicio} fim={grupo.fim} t={t} f={f} className="mt-1" />
+            <p className="mt-1 flex items-center gap-1.5 text-[13px] text-ink-3">
+              {grupo.privado ? <Lock aria-hidden size={14} /> : <Users aria-hidden size={15} />}
+              {grupo.privado ? t.grupos.fechado : t.grupos.aberto} · {plural(grupo.membros, t.grupos.membros)}
+            </p>
+          </div>
+        </div>
+        {grupo.souDono ? (
+          <Link
+            href={`/app/grupos/${grupo.id}/editar`}
+            className={classesDeBotao({ variant: "secondary", block: true, className: "mt-4" })}
+          >
+            <Pencil aria-hidden size={16} /> {t.grupos.editar}
+          </Link>
+        ) : null}
         {aberto ? (
           <Link href={`/app/publicar?grupo=${grupo.id}`} className={classesDeBotao({ block: true, className: "mt-4" })}>
             <Plus aria-hidden size={18} /> {t.grupos.registrarAqui}
           </Link>
         ) : null}
       </div>
+
+      {grupo.souDono ? <PedidosParaEntrar grupoId={grupo.id} pedidos={grupo.pedidos} /> : null}
 
       <section aria-labelledby="ranking">
         <h2 id="ranking" className="eyebrow mb-2 text-ink-4">

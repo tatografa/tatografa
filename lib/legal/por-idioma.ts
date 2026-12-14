@@ -74,14 +74,14 @@ export const O_QUE_MUDOU_TRADUZIDO: Record<
   en: {
     versao: "2026-12-14",
     oQueMudou:
-      "You can now post your workout with a video, not just a photo, and the feed also shows logs from people you don't follow yet — the people you follow come first. With a private account, your logs stay friends-only and don't show up for strangers.",
+      "You can now post your workout with a video, not just a photo, and the feed also shows logs from people you don't follow yet — the people you follow come first. Groups got a photo and search: the name, photo and dates of any group show up for the whole network, and closed groups get requests to join. With a private account, your logs stay friends-only.",
     oQueNaoMuda:
       "Your account, your logs and your points stay as they are, and who can see each log hasn't changed. To continue, confirm that you've read the new text.",
   },
   es: {
     versao: "2026-12-14",
     oQueMudou:
-      "Ahora puedes publicar el entrenamiento con video, además de foto, y el feed muestra también registros de quien todavía no sigues — los de quien sigues aparecen primero. Con la cuenta privada, tus registros siguen solo para amigos y no les aparecen a desconocidos.",
+      "Ahora puedes publicar el entrenamiento con video, además de foto, y el feed muestra también registros de quien todavía no sigues — los de quien sigues aparecen primero. Los grupos ganaron foto y búsqueda: el nombre, la foto y las fechas de cualquier grupo aparecen para toda la red, y los grupos cerrados reciben solicitudes para entrar. Con la cuenta privada, tus registros siguen solo para amigos.",
     oQueNaoMuda:
       "Tu cuenta, tus registros y tus puntos siguen como están, y quién puede ver cada registro no cambió. Para seguir, confirma que leíste el texto nuevo.",
   },

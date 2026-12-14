@@ -410,15 +410,51 @@ export type Database = {
           },
         ]
       }
+      grupo_pedidos: {
+        Row: {
+          criado_em: string
+          grupo_id: string
+          perfil_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          criado_em?: string
+          grupo_id: string
+          perfil_id: string
+        }
+        Update: {
+          criado_em?: string
+          grupo_id?: string
+          perfil_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "grupo_pedidos_grupo_id_fkey"
+            columns: ["grupo_id"]
+            isOneToOne: false
+            referencedRelation: "grupos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "grupo_pedidos_perfil_id_fkey"
+            columns: ["perfil_id"]
+            isOneToOne: false
+            referencedRelation: "perfis"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       grupos: {
         Row: {
           convite: string
           created_at: string
           dono_id: string
           fim: string
+          foto_path: string | null
           id: string
           inicio: string
           nome: string
+          privado: boolean
         }
         ComputedFields: never
         Insert: {
@@ -426,18 +462,22 @@ export type Database = {
           created_at?: string
           dono_id: string
           fim: string
+          foto_path?: string | null
           id?: string
           inicio: string
           nome: string
+          privado?: boolean
         }
         Update: {
           convite?: string
           created_at?: string
           dono_id?: string
           fim?: string
+          foto_path?: string | null
           id?: string
           inicio?: string
           nome?: string
+          privado?: boolean
         }
         Relationships: [
           {
@@ -1377,6 +1417,21 @@ export type Database = {
         Args: { p_mesocycle_id: string }
         Returns: undefined
       }
+      buscar_grupos: {
+        Args: { p_termo?: string }
+        Returns: {
+          dono: string
+          fim: string
+          foto_path: string
+          id: string
+          inicio: string
+          membros: number
+          nome: string
+          pedi: boolean
+          privado: boolean
+          sou_membro: boolean
+        }[]
+      }
       caminhos_dos_avatares: {
         Args: { p_ids: string[] }
         Returns: {
@@ -1412,6 +1467,7 @@ export type Database = {
         | { Args: { p_email: string }; Returns: undefined }
         | { Args: { p_email: string; p_perfil: string }; Returns: undefined }
       entrar_no_grupo: { Args: { p_convite: string }; Returns: string }
+      entrar_ou_pedir: { Args: { p_grupo: string }; Returns: string }
       enviar_reavaliacao: {
         Args: {
           p_assessment_id: string
@@ -1472,6 +1528,25 @@ export type Database = {
           dias: number
           perfil_id: string
           pontos: number
+        }[]
+      }
+      responder_pedido: {
+        Args: { p_aceitar: boolean; p_grupo: string; p_perfil: string }
+        Returns: undefined
+      }
+      resumo_do_grupo: {
+        Args: { p_grupo: string }
+        Returns: {
+          dono: string
+          fim: string
+          foto_path: string
+          id: string
+          inicio: string
+          membros: number
+          nome: string
+          pedi: boolean
+          privado: boolean
+          sou_membro: boolean
         }[]
       }
       series_por_exercicio: {

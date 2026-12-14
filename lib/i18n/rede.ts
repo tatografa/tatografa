@@ -282,6 +282,33 @@ export type TextosDaRede = {
     grupoCheio: string;
     jaMembro: string;
     verGrupo: string;
+    busca: string;
+    buscaVazia: string;
+    resultados: string;
+    meus: string;
+    foto: string;
+    escolherFoto: string;
+    trocarFoto: string;
+    removerFoto: string;
+    erroFoto: string;
+    tipo: string;
+    fechado: string;
+    fechadoApoio: string;
+    aberto: string;
+    abertoApoio: string;
+    conviteSempre: string;
+    pedirParaEntrar: string;
+    pedidoEnviado: string;
+    cancelarPedido: string;
+    previaFechado: string;
+    previaAberto: string;
+    pedidos: string;
+    aceitar: string;
+    recusar: string;
+    editar: string;
+    salvar: string;
+    salvando: string;
+    grupoInexistente: string;
     voltar: string;
   };
 };
@@ -565,6 +592,33 @@ const pt: TextosDaRede = {
     grupoCheio: "Este grupo já tem 100 pessoas.",
     jaMembro: "Você já está neste grupo.",
     verGrupo: "Ver o grupo",
+    busca: "Buscar grupos",
+    buscaVazia: "Nenhum grupo com esse nome.",
+    resultados: "Grupos encontrados",
+    meus: "Meus grupos",
+    foto: "Foto do grupo",
+    escolherFoto: "Escolher foto",
+    trocarFoto: "Trocar foto",
+    removerFoto: "Remover foto",
+    erroFoto: "Não conseguimos ler essa foto. Tente outra.",
+    tipo: "Quem pode entrar",
+    fechado: "Fechado",
+    fechadoApoio: "Quem achar o grupo na busca pede para entrar, e você aceita ou recusa.",
+    aberto: "Aberto",
+    abertoApoio: "Quem achar o grupo na busca entra na hora.",
+    conviteSempre: "Quem recebe o seu link de convite entra direto, nos dois casos.",
+    pedirParaEntrar: "Pedir para entrar",
+    pedidoEnviado: "Pedido enviado",
+    cancelarPedido: "Cancelar pedido",
+    previaFechado: "Este grupo é fechado: peça para entrar, e {dono} aceita ou recusa. O ranking e os registros aparecem depois que você entrar.",
+    previaAberto: "Este grupo é aberto: entre e comece a registrar no desafio. Quem criou: {dono}.",
+    pedidos: "Pedidos para entrar",
+    aceitar: "Aceitar",
+    recusar: "Recusar",
+    editar: "Editar grupo",
+    salvar: "Salvar",
+    salvando: "Salvando…",
+    grupoInexistente: "Este grupo não existe mais.",
     voltar: "Grupos",
   },
 };
@@ -848,6 +902,33 @@ const en: TextosDaRede = {
     grupoCheio: "This group already has 100 people.",
     jaMembro: "You're already in this group.",
     verGrupo: "See the group",
+    busca: "Search groups",
+    buscaVazia: "No group with that name.",
+    resultados: "Groups found",
+    meus: "My groups",
+    foto: "Group photo",
+    escolherFoto: "Choose photo",
+    trocarFoto: "Change photo",
+    removerFoto: "Remove photo",
+    erroFoto: "We couldn't read this photo. Try another one.",
+    tipo: "Who can join",
+    fechado: "Closed",
+    fechadoApoio: "People who find the group in search ask to join, and you accept or decline.",
+    aberto: "Open",
+    abertoApoio: "People who find the group in search join right away.",
+    conviteSempre: "People who get your invite link join directly, either way.",
+    pedirParaEntrar: "Ask to join",
+    pedidoEnviado: "Request sent",
+    cancelarPedido: "Cancel request",
+    previaFechado: "This group is closed: ask to join, and {dono} accepts or declines. The ranking and the workouts show up after you join.",
+    previaAberto: "This group is open: join and start logging in the challenge. Created by {dono}.",
+    pedidos: "Requests to join",
+    aceitar: "Accept",
+    recusar: "Decline",
+    editar: "Edit group",
+    salvar: "Save",
+    salvando: "Saving…",
+    grupoInexistente: "This group no longer exists.",
     voltar: "Groups",
   },
 };
@@ -1131,6 +1212,33 @@ const es: TextosDaRede = {
     grupoCheio: "Este grupo ya tiene 100 personas.",
     jaMembro: "Ya estás en este grupo.",
     verGrupo: "Ver el grupo",
+    busca: "Buscar grupos",
+    buscaVazia: "Ningún grupo con ese nombre.",
+    resultados: "Grupos encontrados",
+    meus: "Mis grupos",
+    foto: "Foto del grupo",
+    escolherFoto: "Elegir foto",
+    trocarFoto: "Cambiar foto",
+    removerFoto: "Quitar foto",
+    erroFoto: "No pudimos leer esta foto. Prueba con otra.",
+    tipo: "Quién puede entrar",
+    fechado: "Cerrado",
+    fechadoApoio: "Quien encuentre el grupo en la búsqueda pide entrar, y tú aceptas o rechazas.",
+    aberto: "Abierto",
+    abertoApoio: "Quien encuentre el grupo en la búsqueda entra en el acto.",
+    conviteSempre: "Quien recibe tu enlace de invitación entra directo, en los dos casos.",
+    pedirParaEntrar: "Pedir entrar",
+    pedidoEnviado: "Solicitud enviada",
+    cancelarPedido: "Cancelar solicitud",
+    previaFechado: "Este grupo es cerrado: pide entrar, y {dono} acepta o rechaza. El ranking y los registros aparecen después de que entres.",
+    previaAberto: "Este grupo es abierto: entra y empieza a registrar en el desafío. Lo creó {dono}.",
+    pedidos: "Solicitudes para entrar",
+    aceitar: "Aceptar",
+    recusar: "Rechazar",
+    editar: "Editar grupo",
+    salvar: "Guardar",
+    salvando: "Guardando…",
+    grupoInexistente: "Este grupo ya no existe.",
     voltar: "Grupos",
   },
 };

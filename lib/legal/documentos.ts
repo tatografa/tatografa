@@ -29,7 +29,7 @@ export const VERSAO_DOS_DOCUMENTOS = "2026-12-14";
  * na publicação e o feed aberto a quem você não segue (migration 0062).
  */
 export const O_QUE_MUDOU =
-  "Agora dá para postar o treino com vídeo, além de foto, e o feed mostra também registros de quem você ainda não segue — os de quem você segue vêm primeiro. Com a conta privada, os seus registros continuam só para amigos e não aparecem para estranhos.";
+  "Agora dá para postar o treino com vídeo, além de foto, e o feed mostra também registros de quem você ainda não segue — os de quem você segue vêm primeiro. Os grupos ganharam foto e busca: nome, foto e datas de qualquer grupo aparecem para toda a rede, e grupo fechado recebe pedidos para entrar. Com a conta privada, os seus registros continuam só para amigos.";
 
 /** O que **não** muda — a frase que o portão mostra abaixo de `O_QUE_MUDOU`. */
 export const O_QUE_NAO_MUDA =

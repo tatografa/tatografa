@@ -5,9 +5,9 @@ import { diaLocal, diaSomandoDias } from "@/lib/domain/fuso";
 import { DIAS_PADRAO_DO_DESAFIO } from "@/lib/domain/grupo";
 import { textosDaRede } from "@/lib/i18n/rede-servidor";
 
-import { FormularioDoGrupo } from "./formulario";
+import { FormularioDoGrupo } from "../formulario";
 
-/** Criar um desafio: nome e datas. Sugere 30 dias a partir de hoje (fuso do produto). */
+/** Criar um desafio: nome, foto, quem pode entrar e datas. Sugere 30 dias a partir de hoje (fuso do produto). */
 export default async function NovoGrupo() {
   await exigirUsuario();
   const { t } = await textosDaRede();

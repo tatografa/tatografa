@@ -15,7 +15,7 @@ export const TERMOS_EN: Documento = {
     {
       titulo: "What Reps Club is",
       paragrafos: [
-        "A training diary with challenges. You log the workout you did — the photo or video, the exercises, the sets —, follow people who train with you, like, comment and create closed groups to challenge your crew. Each day you train and log earns points.",
+        "A training diary with challenges. You log the workout you did — the photo or video, the exercises, the sets —, follow people who train with you, like, comment and create challenge groups — open or closed — to challenge your crew. Each day you train and log earns points.",
         `The service is run by ${OPERADOR.nome}. To reach us: ${OPERADOR.contato}.`,
       ],
     },
@@ -47,7 +47,7 @@ export const TERMOS_EN: Documento = {
       titulo: "Points",
       paragrafos: [
         "Points record your consistency. Today: **10 points for each day you train and post with a photo or video, plus 5 when the post lists the exercises**. One post counts per day. Delete the post and its points come off your balance.",
-        "**Challenges:** a group's leaderboard adds up the points of the logs made in it, between the challenge's start and end, with the same rule — a day counts once. Whoever creates the group picks the dates, changes the invite link, removes members and can delete the group. Challenges carry no prize from Reps Club; anything the members agree on is between them.",
+        "**Challenges:** a group's leaderboard adds up the points of the logs made in it, between the challenge's start and end, with the same rule — a day counts once. Whoever creates the group picks the dates, the name, the photo and whether it's open (anyone joins from search) or closed (people who find it ask to join, and the creator accepts or declines); changes the invite link, removes members and can delete the group. The group's name, photo and type show up in search for the whole network: pick a name and photo everyone can see. Challenges carry no prize from Reps Club; anything the members agree on is between them.",
         "**Points are not money.** They can't be bought, sold, transferred to someone else or exchanged for cash. Today the balance doesn't buy anything.",
         "When points can be redeemed for products or discounts, that will come with its own rules — what can be redeemed, for how many points and until when — and you'll be told beforehand.",
         "We may change the scoring rules, always with notice in the app. **Made-up workouts, photos or videos that aren't from the workout, duplicate accounts or any way of gaming the score** cancel the points earned that way, and may get the account suspended.",
@@ -83,6 +83,7 @@ export const TERMOS_EN: Documento = {
       titulo: "Changes to these terms",
       paragrafos: [
         "If we change something relevant, we let you know in the app and ask for your acceptance again. The version date is at the bottom of this page.",
+        "**Changed on December 14, 2026:** posts accept video, not just photos; the feed also shows logs from people you don't follow; and groups got a photo, search and an open or closed type, with requests to join.",
         "**Changed on December 13, 2026:** challenge groups, with a points leaderboard, and private accounts arrived. Each log shows up where you choose.",
         "**Changed on November 29, 2026:** Reps Club stopped being a trainer-and-client tool and became a social network for training, with public profiles, followers and points.",
       ],
@@ -114,7 +115,7 @@ export const PRIVACIDADE_EN: Documento = {
         "**Profile:** name, @username, bio and profile photo — the last three if you fill them in.",
         "**Posts:** the photo or video, title, caption, duration, exercises and sets (reps and weight) and the date.",
         "**Network:** who you follow and who follows you, your likes and your comments, and whether your account is private.",
-        "**Groups:** the challenge groups you created or joined (name, dates and members) and which groups each of your logs was made in.",
+        "**Groups:** the challenge groups you created or joined (name, photo, dates, whether it's open or closed and members), the requests to join you made and which groups each of your logs was made in.",
         "**Points:** the history of what you earned and what was reversed.",
       ],
     },
@@ -123,7 +124,7 @@ export const PRIVACIDADE_EN: Documento = {
       paragrafos: [
         "**Your profile** (name, @, bio, photo, how many workouts, followers and following) is seen by anyone with a Reps Club account, even with a private account. People without an account see nothing.",
         "**The logs on your profile**, with likes and comments, are seen by anyone with an account — or, with a **private account** turned on, only by friends: people you follow who follow you back. They also show up in the feed of people who don't follow you — a private account keeps you out of it.",
-        "**A log made in a group** is seen by that group's members, and only by them if you don't also tick your profile. **The group** (name, dates, members and leaderboard) is seen only by its members. Someone with the invite link sees the name, the dates, how many members and who created it, before joining.",
+        "**A log made in a group** is seen by that group's members, and only by them if you don't also tick your profile. **The group:** its name, photo, dates, how many members it has, who created it and whether it's open or closed show up in group search for anyone with an account. Who the members are and the leaderboard are seen only by members. When you ask to join a closed group, its creator sees your request.",
         "**Only you see** your email and your points balance and history. A group's leaderboard shows only the points of the logs made in it, within the challenge dates.",
         "Blocking people doesn't exist yet.",
         "We sell no data and show no ads.",
@@ -188,6 +189,7 @@ export const PRIVACIDADE_EN: Documento = {
       titulo: "Changes to this policy",
       paragrafos: [
         "If we change what we keep, what for, who we share it with or for how long, we let you know in the app and ask for your acceptance again. The version date is at the bottom of this page.",
+        "**Changed on December 14, 2026:** posts accept video; your profile logs also show up in the feed of people who don't follow you (a private account keeps you out of it); and groups show up in search — name, photo, dates, how many members, who created it and whether it's open or closed.",
         "**Changed on December 13, 2026:** challenge groups and private accounts arrived. Each log shows up where you choose — on your profile and/or in closed groups —, and a private account shows your profile logs only to friends.",
         "**Changed on November 29, 2026:** Reps Club became a social network for training. Profiles and posts are now visible to anyone with an account, and followers and points come in.",
       ],

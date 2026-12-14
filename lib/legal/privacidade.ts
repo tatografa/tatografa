@@ -24,7 +24,7 @@ export const PRIVACIDADE: Documento = {
         "**Perfil:** nome, @usuario, bio e foto de perfil — os três últimos, se você preencher.",
         "**Publicações:** a foto ou o vídeo, o título, a legenda, a duração, os exercícios e as séries (repetições e carga) e a data.",
         "**Rede:** quem você segue e quem segue você, suas curtidas e seus comentários, e se a sua conta é privada.",
-        "**Grupos:** os grupos de desafio que você criou ou em que entrou (nome, datas e membros) e em que grupos cada registro seu foi feito.",
+        "**Grupos:** os grupos de desafio que você criou ou em que entrou (nome, foto, datas, se é aberto ou fechado e membros), os pedidos para entrar que você fez e em que grupos cada registro seu foi feito.",
         "**Pontos:** o extrato do que você ganhou e do que foi estornado.",
       ],
     },
@@ -33,7 +33,7 @@ export const PRIVACIDADE: Documento = {
       paragrafos: [
         "**O seu perfil** (nome, @, bio, foto, quantos treinos, seguidores e seguindo) é visto por qualquer pessoa com conta no Reps Club, mesmo com a conta privada. Quem não tem conta não vê nada.",
         "**Os registros do seu perfil**, com as curtidas e os comentários, são vistos por qualquer pessoa com conta — ou, com a **conta privada** ligada, só por amigos: quem você segue e segue você de volta. Eles aparecem também no feed de quem não te segue — a conta privada tira você dali.",
-        "**O registro feito num grupo** é visto pelos membros daquele grupo, e só por eles se você não marcar também o perfil. **O grupo** (nome, datas, membros e ranking) só os membros veem. Quem tem o link de convite vê o nome, as datas, quantos membros e quem criou, antes de entrar.",
+        "**O registro feito num grupo** é visto pelos membros daquele grupo, e só por eles se você não marcar também o perfil. **O grupo:** o nome, a foto, as datas, quantos membros tem, quem criou e se é aberto ou fechado aparecem na busca de grupos para qualquer pessoa com conta. Quem são os membros e o ranking, só os membros veem. Quando você pede para entrar num grupo fechado, quem criou o grupo vê o seu pedido.",
         "**Só você vê** o seu e-mail, o seu saldo e o extrato de pontos. O ranking de um grupo mostra só os pontos dos registros feitos nele, dentro das datas do desafio.",
         "Bloqueio de pessoas ainda não existe.",
         "Não vendemos dado nenhum e não mostramos anúncio.",
@@ -98,6 +98,7 @@ export const PRIVACIDADE: Documento = {
       titulo: "Mudanças nesta política",
       paragrafos: [
         "Se mudarmos o que guardamos, para quê, com quem compartilhamos ou por quanto tempo, avisamos no app e pedimos seu aceite de novo. A data da versão está no fim desta página.",
+        "**Mudou em 14 de dezembro de 2026:** a publicação aceita vídeo; os registros do perfil aparecem também no feed de quem não te segue (a conta privada tira você dali); e os grupos aparecem na busca — nome, foto, datas, quantos membros, quem criou e se é aberto ou fechado.",
         "**Mudou em 13 de dezembro de 2026:** chegaram os grupos de desafio e a conta privada. Cada registro aparece onde você escolher — no perfil e/ou em grupos fechados —, e a conta privada mostra os registros do perfil só para amigos.",
         "**Mudou em 29 de novembro de 2026:** o Reps Club virou uma rede social de treino. O perfil e as publicações passam a ser visíveis para qualquer pessoa com conta, e entram os seguidores e os pontos.",
       ],

@@ -391,6 +391,33 @@ Provar que funciona sem o Otávio ler código:
   publicado rendendo 10, seguir pelo cartão. **Limite aceito:** MOV em HEVC do iPhone
   pode não tocar no Chrome do Android; e quem desiste depois de uma recusa deixa o
   vídeo órfão no bucket.
+- **[2026-12-14, pedido do Otávio]** **Grupo ganhou foto, busca e o tipo aberto ou
+  fechado, com pedido para entrar** (migration **0063**). Decisão do Otávio: **a busca
+  acha todos os grupos**; grupo **aberto** entra-se com um toque, **fechado** manda
+  pedido que o dono aceita ou recusa. Os que já existiam ficaram fechados (o padrão), e
+  o link de convite continua entrando direto nos dois. **A busca não abre o select de
+  `grupos`** — a linha guarda o `convite`, que é o segredo do link —: é a função estreita
+  `buscar_grupos` (security definer, até 30, `%` e `_` escapados), com a irmã
+  `resumo_do_grupo` para a página de quem não é membro (foto, nome, datas, quantos
+  membros, quem criou e o botão). Ranking, membros e registros continuam só para membros
+  (RLS de sempre). `grupo_pedidos`: vê quem pediu e o dono; desiste quem pediu; aceitar e
+  recusar só por `responder_pedido` (dono, teto de 100); um gatilho apaga o pedido de
+  quem vira membro por qualquer porta. **Foto** no bucket próprio `grupos` (2 MB,
+  reduzida a 800px no aparelho), caminho preso à pasta do grupo por `check`; lê qualquer
+  pessoa logada se um grupo aponta para o arquivo (aparece na busca), escreve e apaga só
+  o dono da pasta; apagar o grupo apaga a foto antes da linha. "Editar grupo" (dono):
+  nome, foto e tipo — **as datas não**, mudariam o ranking de quem já registrou. O
+  formulário é um só para criar e editar, com `onSubmit` + `startTransition` (regra do
+  cadastro). Termos e política dizem que nome, foto e tipo do grupo são públicos na rede
+  e que o dono vê o pedido; **a versão ficou `2026-12-14`**, porque só o Otávio tinha
+  aceitado o texto de horas antes. 26 provas no banco (11 de burla) e o fluxo com três
+  contas no navegador. **O teste achou um defeito, e é a lição da 0051 de novo:** trocar
+  ou remover a foto deixava a antiga órfã — o storage só apaga o que quem pede consegue
+  **ler**, e a foto velha deixa de ser legível no instante em que o grupo para de
+  apontar para ela. A **0064** deixa o dono ler a pasta do próprio grupo; conferido com
+  duas trocas seguidas (sobra só a atual). **Regra: bucket cuja leitura depende de uma
+  linha apontar para o arquivo precisa deixar o dono ler a própria pasta, senão apagar o
+  arquivo antigo depois do update não apaga nada.**
 - **[2026-12-14, do teste de cadastro]** **O cadastro falhou com "Não conseguimos
   enviar o e-mail agora", e a causa é a Hostinger, não o código.** O log de auth do
   Supabase traz o erro do SMTP: `553 5.7.1 <contato@repsclub.com.br>: Sender address

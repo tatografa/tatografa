@@ -35,7 +35,7 @@ const guardadas = new Map<string, { url: string; vence: number }>();
  * recusado simplesmente não volta no mapa, e a tela desenha sem a foto.
  */
 export async function urlsAssinadas(
-  bucket: "publicacoes" | "avatares",
+  bucket: "publicacoes" | "avatares" | "grupos",
   caminhos: readonly (string | null | undefined)[],
 ): Promise<Map<string, string>> {
   const unicos = Array.from(new Set(caminhos.filter((c): c is string => Boolean(c))));
@@ -65,7 +65,7 @@ export async function urlsAssinadas(
 
 /** A URL de uma foto só (o próprio avatar, no cabeçalho do perfil). */
 export async function urlAssinada(
-  bucket: "publicacoes" | "avatares",
+  bucket: "publicacoes" | "avatares" | "grupos",
   caminho: string | null,
 ): Promise<string | null> {
   if (!caminho) return null;

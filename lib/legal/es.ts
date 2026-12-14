@@ -14,7 +14,7 @@ export const TERMOS_ES: Documento = {
     {
       titulo: "Qué es Reps Club",
       paragrafos: [
-        "Un diario de entrenamiento con desafíos. Registras el entrenamiento que hiciste — la foto o el video, los ejercicios, las series —, sigues a quien entrena contigo, das me gusta, comentas y creas grupos cerrados para desafiar a tu grupo. Cada día entrenado y registrado suma puntos.",
+        "Un diario de entrenamiento con desafíos. Registras el entrenamiento que hiciste — la foto o el video, los ejercicios, las series —, sigues a quien entrena contigo, das me gusta, comentas y creas grupos de desafío — abiertos o cerrados — para desafiar a tu grupo. Cada día entrenado y registrado suma puntos.",
         `Quien opera el servicio es ${OPERADOR.nome}. Para hablar con nosotros: ${OPERADOR.contato}.`,
       ],
     },
@@ -46,7 +46,7 @@ export const TERMOS_ES: Documento = {
       titulo: "Puntos",
       paragrafos: [
         "Los puntos registran tu constancia. Hoy: **10 puntos por cada día entrenado y publicado con foto o video, y 5 más cuando la publicación lista los ejercicios**. Cuenta una publicación por día. Si borras la publicación, sus puntos salen del saldo.",
-        "**Desafíos:** el ranking de un grupo suma los puntos de los registros hechos en él, entre el inicio y el fin del desafío, con la misma regla — un día cuenta una vez. Quien crea el grupo elige las fechas, cambia el enlace de invitación, elimina miembros y puede borrar el grupo. Los desafíos no tienen premio de Reps Club; lo que acuerden los miembros queda entre ellos.",
+        "**Desafíos:** el ranking de un grupo suma los puntos de los registros hechos en él, entre el inicio y el fin del desafío, con la misma regla — un día cuenta una vez. Quien crea el grupo elige las fechas, el nombre, la foto y si es abierto (cualquiera entra desde la búsqueda) o cerrado (quien lo encuentra pide entrar, y quien lo creó acepta o rechaza); cambia el enlace de invitación, elimina miembros y puede borrar el grupo. El nombre, la foto y el tipo del grupo aparecen en la búsqueda para toda la red: elige un nombre y una foto que todos puedan ver. Los desafíos no tienen premio de Reps Club; lo que acuerden los miembros queda entre ellos.",
         "**Los puntos no son dinero.** No se compran, no se venden, no se transfieren a otra persona y no se cambian por dinero. Hoy el saldo no compra nada.",
         "Cuando los puntos puedan canjearse por productos o descuentos, eso vendrá con un reglamento propio, que dice qué se canjea, por cuánto y hasta cuándo — y se te avisará antes.",
         "Podemos cambiar la regla de puntuación, siempre avisando en la app. **Un entrenamiento inventado, una foto o un video que no es del entrenamiento, una cuenta duplicada o cualquier forma de engañar la puntuación** cancela los puntos ganados así, y puede suspender la cuenta.",
@@ -82,6 +82,7 @@ export const TERMOS_ES: Documento = {
       titulo: "Cambios en estos términos",
       paragrafos: [
         "Si cambiamos algo relevante, avisamos en la app y te pedimos que aceptes de nuevo. La fecha de la versión está al final de esta página.",
+        "**Cambió el 14 de diciembre de 2026:** la publicación acepta video, además de foto; el feed muestra también registros de quien no sigues; y los grupos ganaron foto, búsqueda y el tipo abierto o cerrado, con solicitud para entrar.",
         "**Cambió el 13 de diciembre de 2026:** llegaron los grupos de desafío, con ranking por puntos, y la cuenta privada. Cada registro aparece donde tú elijas.",
         "**Cambió el 29 de noviembre de 2026:** Reps Club dejó de ser una herramienta de entrenador y alumno y se convirtió en una red social de entrenamiento, con perfil público, seguidores y puntos.",
       ],
@@ -113,7 +114,7 @@ export const PRIVACIDADE_ES: Documento = {
         "**Perfil:** nombre, @usuario, bio y foto de perfil — los tres últimos, si los completas.",
         "**Publicaciones:** la foto o el video, el título, la descripción, la duración, los ejercicios y las series (repeticiones y peso) y la fecha.",
         "**Red:** a quién sigues y quién te sigue, tus me gusta y tus comentarios, y si tu cuenta es privada.",
-        "**Grupos:** los grupos de desafío que creaste o a los que entraste (nombre, fechas y miembros) y en qué grupos se hizo cada uno de tus registros.",
+        "**Grupos:** los grupos de desafío que creaste o a los que entraste (nombre, foto, fechas, si es abierto o cerrado y miembros), las solicitudes para entrar que hiciste y en qué grupos se hizo cada uno de tus registros.",
         "**Puntos:** el historial de lo que ganaste y de lo que se revirtió.",
       ],
     },
@@ -122,7 +123,7 @@ export const PRIVACIDADE_ES: Documento = {
       paragrafos: [
         "**Tu perfil** (nombre, @, bio, foto, cuántos entrenamientos, seguidores y seguidos) lo ve cualquier persona con cuenta en Reps Club, incluso con la cuenta privada. Quien no tiene cuenta no ve nada.",
         "**Los registros de tu perfil**, con los me gusta y los comentarios, los ve cualquier persona con cuenta — o, con la **cuenta privada** activada, solo tus amigos: a quien sigues y te sigue de vuelta. También aparecen en el feed de quien no te sigue — la cuenta privada te saca de ahí.",
-        "**El registro hecho en un grupo** lo ven los miembros de ese grupo, y solo ellos si no marcas también el perfil. **El grupo** (nombre, fechas, miembros y ranking) solo lo ven sus miembros. Quien tiene el enlace de invitación ve el nombre, las fechas, cuántos miembros hay y quién lo creó, antes de entrar.",
+        "**El registro hecho en un grupo** lo ven los miembros de ese grupo, y solo ellos si no marcas también el perfil. **El grupo:** el nombre, la foto, las fechas, cuántos miembros tiene, quién lo creó y si es abierto o cerrado aparecen en la búsqueda de grupos para cualquier persona con cuenta. Quiénes son los miembros y el ranking, solo los ven los miembros. Cuando pides entrar a un grupo cerrado, quien lo creó ve tu solicitud.",
         "**Solo tú ves** tu correo y tu saldo e historial de puntos. El ranking de un grupo muestra solo los puntos de los registros hechos en él, dentro de las fechas del desafío.",
         "El bloqueo de personas todavía no existe.",
         "No vendemos ningún dato ni mostramos anuncios.",
@@ -187,6 +188,7 @@ export const PRIVACIDADE_ES: Documento = {
       titulo: "Cambios en esta política",
       paragrafos: [
         "Si cambiamos lo que guardamos, para qué, con quién lo compartimos o por cuánto tiempo, avisamos en la app y te pedimos que aceptes de nuevo. La fecha de la versión está al final de esta página.",
+        "**Cambió el 14 de diciembre de 2026:** la publicación acepta video; los registros del perfil aparecen también en el feed de quien no te sigue (la cuenta privada te saca de ahí); y los grupos aparecen en la búsqueda — nombre, foto, fechas, cuántos miembros, quién lo creó y si es abierto o cerrado.",
         "**Cambió el 13 de diciembre de 2026:** llegaron los grupos de desafío y la cuenta privada. Cada registro aparece donde tú elijas — en el perfil y/o en grupos cerrados —, y la cuenta privada muestra los registros del perfil solo a tus amigos.",
         "**Cambió el 29 de noviembre de 2026:** Reps Club se convirtió en una red social de entrenamiento. El perfil y las publicaciones pasan a ser visibles para cualquier persona con cuenta, y se suman los seguidores y los puntos.",
       ],
