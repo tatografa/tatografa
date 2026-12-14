@@ -10,6 +10,7 @@ import { textosDaRede } from "@/lib/i18n/rede-servidor";
 import { O_QUE_MUDOU, O_QUE_NAO_MUDA, VERSAO_DOS_DOCUMENTOS } from "@/lib/legal/documentos";
 import { oQueMudouNoIdioma } from "@/lib/legal/por-idioma";
 import { aceiteEstaEmDia } from "@/lib/queries/aceite";
+import { minhasNovidades } from "@/lib/queries/novidades";
 
 /**
  * Moldura do app da rede (celular, mobile-first).
@@ -24,10 +25,11 @@ export default async function LayoutDaRede({ children }: Readonly<{ children: Re
   // O perfil e o portão dos termos não dependem um do outro — só do id, que
   // sai do token sem ida ao banco. Juntos, são uma viagem ao banco, não duas.
   const usuario = await exigirUsuario();
-  const [perfil, emDia, { idioma, t }] = await Promise.all([
+  const [perfil, emDia, { idioma, t }, novidades] = await Promise.all([
     exigirPerfil(),
     aceiteEstaEmDia(usuario.id),
     textosDaRede(),
+    minhasNovidades(),
   ]);
 
   if (!emDia) {
@@ -56,7 +58,7 @@ export default async function LayoutDaRede({ children }: Readonly<{ children: Re
         <div className="mx-auto min-h-dvh max-w-[480px] px-4 pt-[calc(16px+env(safe-area-inset-top))] pb-[calc(104px+env(safe-area-inset-bottom))]">
           {children}
         </div>
-        <BottomNav usuario={perfil.usuario} />
+        <BottomNav usuario={perfil.usuario} novidades={{ grupos: novidades.totalGrupos, perfil: novidades.seguidores }} />
       </div>
     </ProvedorDaRede>
   );

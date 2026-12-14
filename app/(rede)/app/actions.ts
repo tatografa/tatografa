@@ -144,3 +144,24 @@ export async function apagarPublicacao(publicacaoId: string): Promise<void> {
   invalidarOApp();
   redirect(`/app/u/${eu.usuario}`);
 }
+
+/**
+ * Zera o número de novidade de um grupo (0065): a pessoa abriu o grupo. Os
+ * pedidos pendentes continuam contando para o dono — são tarefa, não notícia.
+ * Invalida o app para o menu de baixo redesenhar sem o número.
+ */
+export async function marcarGrupoVisto(grupoId: string): Promise<void> {
+  await exigirPerfil();
+  if (!pareceUuid(grupoId)) return;
+  const supabase = await createClient();
+  await supabase.rpc("marcar_grupo_visto", { p_grupo: grupoId });
+  invalidarOApp();
+}
+
+/** Zera o número de seguidores novos: a pessoa abriu a própria lista de seguidores. */
+export async function marcarSeguidoresVistos(): Promise<void> {
+  await exigirPerfil();
+  const supabase = await createClient();
+  await supabase.rpc("marcar_seguidores_vistos");
+  invalidarOApp();
+}

@@ -3,12 +3,14 @@ import Link from "next/link";
 
 import { Cabecalho } from "@/components/rede/cabecalho";
 import { FotoDoGrupo } from "@/components/rede/foto-do-grupo";
+import { SeloDeNovidade } from "@/components/rede/selo-de-novidade";
 import { SituacaoDoDesafio } from "@/components/rede/situacao-do-desafio";
 import { Card, classesDeBotao } from "@/components/ui";
 import { exigirUsuario } from "@/lib/auth/session";
 import { textosDaRede } from "@/lib/i18n/rede-servidor";
 import { plural } from "@/lib/i18n/texto";
 import { buscarGrupos, meusGrupos } from "@/lib/queries/grupos";
+import { minhasNovidades } from "@/lib/queries/novidades";
 
 import { BotaoDeEntrar } from "./entrada";
 
@@ -23,10 +25,11 @@ export default async function Grupos({ searchParams }: PageProps<"/app/grupos">)
   const eu = await exigirUsuario();
   const bruto = (await searchParams).q;
   const q = (Array.isArray(bruto) ? bruto[0] : bruto ?? "").trim().slice(0, 60);
-  const [{ t, f }, grupos, encontrados] = await Promise.all([
+  const [{ t, f }, grupos, encontrados, novidades] = await Promise.all([
     textosDaRede(),
     q ? Promise.resolve([]) : meusGrupos(eu.id),
     q ? buscarGrupos(q) : Promise.resolve([]),
+    minhasNovidades(),
   ]);
   const g = t.grupos;
 
@@ -98,24 +101,29 @@ export default async function Grupos({ searchParams }: PageProps<"/app/grupos">)
             {g.meus}
           </h2>
           <ul className="space-y-3">
-            {grupos.map((m) => (
+            {grupos.map((m) => {
+              const n = novidades.grupos[m.id] ?? 0;
+              return (
               <li key={m.id}>
                 <Link
                   href={`/app/grupos/${m.id}`}
                   className="flex items-center gap-3 rounded-card border border-border-soft bg-surface p-3 shadow-cartao transition hover:border-border-strong"
                 >
                   <FotoDoGrupo foto={m.foto} className="size-14" />
-                  <span className="min-w-0">
+                  <span className="min-w-0 flex-1">
                     <span className="block truncate text-[16px] font-extrabold tracking-[-0.01em] text-ink">{m.nome}</span>
                     <SituacaoDoDesafio inicio={m.inicio} fim={m.fim} t={t} f={f} className="mt-0.5" />
                     <span className="mt-1 flex items-center gap-1.5 text-[13px] text-ink-3">
                       {m.privado ? <Lock aria-hidden size={14} /> : <Users aria-hidden size={14} />}
                       {m.privado ? g.fechado : g.aberto} · {plural(m.membros, g.membros)}
                     </span>
+                    {n > 0 ? <span className="sr-only">, {plural(n, t.nav.novidades)}</span> : null}
                   </span>
+                  <SeloDeNovidade n={n} className="shrink-0 self-start" />
                 </Link>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </section>
       ) : (

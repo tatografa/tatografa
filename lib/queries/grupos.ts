@@ -76,7 +76,7 @@ export async function lerGrupo(id: string, meuId: string): Promise<Grupo | null>
     supabase.from("grupos").select("id, nome, inicio, fim, dono_id, convite, foto_path, privado").eq("id", id).maybeSingle(),
     supabase
       .from("grupo_membros")
-      .select("perfil_id, entrou_em, pessoa:perfis(id, usuario, nome, avatar_path)")
+      .select("perfil_id, entrou_em, pessoa:perfis!grupo_membros_perfil_id_fkey(id, usuario, nome, avatar_path)")
       .eq("grupo_id", id)
       .order("entrou_em")
       .limit(100),

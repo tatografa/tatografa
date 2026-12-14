@@ -5,9 +5,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
+import { plural } from "@/lib/i18n/texto";
 import { cn } from "@/lib/utils";
 
 import { useRede } from "./provedor";
+import { SeloDeNovidade } from "./selo-de-novidade";
 
 type Rotulo = "feed" | "grupos" | "publicar" | "pontos" | "perfil";
 
@@ -39,8 +41,19 @@ const VAO = 6;
  * ou dois segundos — o "travado" do teste no celular (docs/plan/fluidez.md). O
  * toque fica guardado junto do endereço de onde saiu; quando o endereço muda,
  * quem decide volta a ser a URL. Sem efeito nem `setState` em efeito.
+ *
+ * **Os números de novidade** (0065) ficam no canto do ícone: em Grupos, a soma
+ * dos grupos (quem entrou, treino novo, pedido para entrar); em Perfil, os
+ * seguidores novos. O contorno escuro separa o selo do círculo vermelho da aba
+ * aberta, que é da mesma cor. O nome do link diz o número ao leitor de tela.
  */
-export function BottomNav({ usuario }: { usuario: string }) {
+export function BottomNav({
+  usuario,
+  novidades,
+}: {
+  usuario: string;
+  novidades: Partial<Record<Rotulo, number>>;
+}) {
   const caminho = usePathname();
   const { t } = useRede();
   const [toque, setToque] = useState<{ de: string; para: Rotulo } | null>(null);
@@ -84,11 +97,12 @@ export function BottomNav({ usuario }: { usuario: string }) {
         {abas.map(({ rotulo, href }) => {
           const Icone = ICONES[rotulo];
           const atual = rotulo === ativa;
+          const n = novidades[rotulo] ?? 0;
           return (
             <li key={rotulo}>
               <Link
                 href={href}
-                aria-label={t.nav[rotulo]}
+                aria-label={n > 0 ? `${t.nav[rotulo]}, ${plural(n, t.nav.novidades)}` : t.nav[rotulo]}
                 aria-current={atual ? "page" : undefined}
                 onClick={(e) => {
                   // Abrir em outra aba (ctrl, cmd, shift, botão do meio) não muda esta tela.
@@ -101,6 +115,7 @@ export function BottomNav({ usuario }: { usuario: string }) {
                 )}
               >
                 <Icone size={rotulo === "publicar" ? 26 : 22} strokeWidth={rotulo === "publicar" ? 2.4 : 2} aria-hidden />
+                <SeloDeNovidade n={n} className="absolute top-1 right-0.5 ring-2 ring-dark-surface" />
               </Link>
             </li>
           );

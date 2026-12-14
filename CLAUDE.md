@@ -418,6 +418,30 @@ Provar que funciona sem o Otávio ler código:
   duas trocas seguidas (sobra só a atual). **Regra: bucket cuja leitura depende de uma
   linha apontar para o arquivo precisa deixar o dono ler a própria pasta, senão apagar o
   arquivo antigo depois do update não apaga nada.**
+- **[2026-12-14, pedido do Otávio]** **Número de novidade no menu** (migrations
+  **0065–0067**). Selo vermelho (`SeloDeNovidade`, "9+" no teto) em **Grupos** — a soma
+  dos grupos — e em **Perfil** — seguidores novos —, e em cada grupo da lista e no
+  número de seguidores do meu perfil. **Novo é contra a última vez que olhei:**
+  `perfis.seguidores_vistos_em` e `grupo_membros.visto_em`, que nascem em `now()` (ninguém
+  abre o app com novidade do que já viu, nem quem acabou de entrar num grupo). Por grupo
+  conta quem entrou, os treinos postados por **outras** pessoas e — só para o dono — os
+  **pedidos pendentes**, que ficam até a resposta (pedido é tarefa, não notícia). A conta
+  é uma função só (`minhas_novidades`, invoker: cada parcela passa pelo RLS), com
+  `cache()` por requisição — o layout e a página dividem a mesma ida. **Zerar é escrita,
+  então é Server Action**: `MarcarComoVisto` (cliente) chama `marcarGrupoVisto` /
+  `marcarSeguidoresVistos` ao abrir o grupo ou a minha lista de seguidores, só quando há
+  o que zerar, e a invalidação faz o menu — que mora no layout e não redesenha numa
+  navegação — perder o número. `grupo_membros` continua sem policy de update: marcar é
+  função estreita. **Dois achados do teste:** a entrada que o próprio dono aceitou voltava
+  como novidade para ele (a **0066** guarda `aceito_por` e não a conta para quem aceitou;
+  para os outros membros continua sendo novidade); e a chave estrangeira de `aceito_por`
+  criou uma **segunda relação** `grupo_membros → perfis`, o PostgREST passou a recusar o
+  embutido sem dica (PGRST201) e **a página de todo grupo caiu em produção** — a **0067**
+  tirou a chave na hora, antes do deploy, e o código passou a dar a dica
+  (`perfis!grupo_membros_perfil_id_fkey`). **Regra: chave estrangeira nova entre duas
+  tabelas que já se ligam quebra todo embutido sem dica entre elas — procurar os
+  embutidos antes de aplicar.** 9 provas no banco e o fluxo com três contas no navegador
+  (aparece, zera ao abrir, o pedido fica até aceitar, outro membro vê a entrada).
 - **[2026-12-14, do teste de cadastro]** **O cadastro falhou com "Não conseguimos
   enviar o e-mail agora", e a causa é a Hostinger, não o código.** O log de auth do
   Supabase traz o erro do SMTP: `553 5.7.1 <contato@repsclub.com.br>: Sender address

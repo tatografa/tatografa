@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Avatar } from "@/components/avatar";
 import { CartaoDaPublicacao } from "@/components/rede/cartao-da-publicacao";
 import { FotoDoGrupo } from "@/components/rede/foto-do-grupo";
+import { MarcarComoVisto } from "@/components/rede/marcar-como-visto";
 import { LinkDeVoltar } from "@/components/rede/link-de-voltar";
 import { SituacaoDoDesafio } from "@/components/rede/situacao-do-desafio";
 import { Card, classesDeBotao } from "@/components/ui";
@@ -16,6 +17,7 @@ import { iniciaisDe } from "@/lib/domain/nome";
 import { textosDaRede } from "@/lib/i18n/rede-servidor";
 import { plural, preencher } from "@/lib/i18n/texto";
 import { lerGrupo, resumoDoGrupo } from "@/lib/queries/grupos";
+import { minhasNovidades } from "@/lib/queries/novidades";
 import { lerPublicacoes } from "@/lib/queries/rede";
 import { cn } from "@/lib/utils";
 
@@ -33,11 +35,12 @@ export default async function GrupoPagina({ params }: PageProps<"/app/grupos/[id
   const eu = await exigirUsuario();
   const { id } = await params;
   if (!pareceUuid(id)) notFound();
-  const [{ t, f }, grupo, registros, origem] = await Promise.all([
+  const [{ t, f }, grupo, registros, origem, novidades] = await Promise.all([
     textosDaRede(),
     lerGrupo(id, eu.id),
     lerPublicacoes({ grupo: id }, eu.id),
     getSiteOrigin(),
+    minhasNovidades(),
   ]);
   if (!grupo) {
     const resumo = await resumoDoGrupo(id);
@@ -69,6 +72,8 @@ export default async function GrupoPagina({ params }: PageProps<"/app/grupos/[id
 
   return (
     <main className="space-y-5">
+      {/* Abriu o grupo: o que era novo deixa de ser (os pedidos continuam até a resposta). */}
+      {novidades.grupos[grupo.id] ? <MarcarComoVisto alvo={{ grupo: grupo.id }} /> : null}
       <div>
         <LinkDeVoltar href="/app/grupos">← {t.grupos.voltar}</LinkDeVoltar>
         <div className="mt-2 flex items-start gap-4">

@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 import { Cabecalho } from "@/components/rede/cabecalho";
 import { LinhaDePessoa } from "@/components/rede/linha-de-pessoa";
 import { LinkDeVoltar } from "@/components/rede/link-de-voltar";
+import { MarcarComoVisto } from "@/components/rede/marcar-como-visto";
 import { exigirUsuario } from "@/lib/auth/session";
 import { textosDaRede } from "@/lib/i18n/rede-servidor";
 import { preencher } from "@/lib/i18n/texto";
+import { minhasNovidades } from "@/lib/queries/novidades";
 import { idsQueSigo, lerConexoes, lerPerfil } from "@/lib/queries/rede";
 
 /**
@@ -23,13 +25,20 @@ export default async function Conexoes({ params }: PageProps<"/app/u/[usuario]/[
   const perfil = await lerPerfil(decodeURIComponent(usuario), eu.id);
   if (!perfil) notFound();
 
-  const [gente, sigo] = await Promise.all([lerConexoes(perfil.id, lista), idsQueSigo(eu.id)]);
+  const [gente, sigo, novidades] = await Promise.all([
+    lerConexoes(perfil.id, lista),
+    idsQueSigo(eu.id),
+    minhasNovidades(),
+  ]);
+  // A minha lista de seguidores aberta: os seguidores novos já foram vistos.
+  const zerar = lista === "seguidores" && perfil.id === eu.id && novidades.seguidores > 0;
   const seguidos = new Set(sigo);
   const titulo = lista === "seguidores" ? t.perfil.listaSeguidores : t.perfil.listaSeguindo;
   const vazio = lista === "seguidores" ? t.perfil.semSeguidores : t.perfil.semSeguindo;
 
   return (
     <main>
+      {zerar ? <MarcarComoVisto alvo="seguidores" /> : null}
       <LinkDeVoltar href={`/app/u/${perfil.usuario}`}>
         {preencher(t.perfil.voltarAoPerfil, { usuario: perfil.usuario })}
       </LinkDeVoltar>

@@ -5,11 +5,13 @@ import { notFound } from "next/navigation";
 import { Avatar } from "@/components/avatar";
 import { BotaoSeguir } from "@/components/rede/botao-seguir";
 import { CartaoDaPublicacao } from "@/components/rede/cartao-da-publicacao";
+import { SeloDeNovidade } from "@/components/rede/selo-de-novidade";
 import { classesDeBotao } from "@/components/ui";
 import { exigirUsuario } from "@/lib/auth/session";
 import { iniciaisDe } from "@/lib/domain/nome";
 import { textosDaRede } from "@/lib/i18n/rede-servidor";
-import { forma, preencher } from "@/lib/i18n/texto";
+import { forma, plural, preencher } from "@/lib/i18n/texto";
+import { minhasNovidades } from "@/lib/queries/novidades";
 import { lerPerfil, lerPublicacoes } from "@/lib/queries/rede";
 
 /**
@@ -24,9 +26,10 @@ export default async function PerfilPublico({ params }: PageProps<"/app/u/[usuar
   const alvo = decodeURIComponent(usuario);
   // Cabeçalho e publicações ao mesmo tempo: as publicações filtram pelo @ na
   // própria consulta e não esperam o id do dono.
-  const [perfil, publicacoes] = await Promise.all([
+  const [perfil, publicacoes, novidades] = await Promise.all([
     lerPerfil(alvo, eu.id),
     lerPublicacoes({ usuario: alvo }, eu.id),
+    minhasNovidades(),
   ]);
   if (!perfil) notFound();
 
@@ -38,13 +41,15 @@ export default async function PerfilPublico({ params }: PageProps<"/app/u/[usuar
 
   // Seguidores e seguindo abrem a lista de quem é; treinos já estão logo abaixo.
   const numeros = [
-    { n: perfil.treinos, rotulo: forma(perfil.treinos, t.perfil.treinos), href: null },
+    { n: perfil.treinos, rotulo: forma(perfil.treinos, t.perfil.treinos), href: null, novos: 0 },
     {
       n: perfil.seguidores,
       rotulo: forma(perfil.seguidores, t.perfil.seguidores),
       href: `/app/u/${perfil.usuario}/seguidores`,
+      // Só no meu perfil: os seguidores novos (0065), zerados ao abrir a lista.
+      novos: meu ? novidades.seguidores : 0,
     },
-    { n: perfil.seguindo, rotulo: t.perfil.seguindoN, href: `/app/u/${perfil.usuario}/seguindo` },
+    { n: perfil.seguindo, rotulo: t.perfil.seguindoN, href: `/app/u/${perfil.usuario}/seguindo`, novos: 0 },
   ];
 
   return (
@@ -59,11 +64,15 @@ export default async function PerfilPublico({ params }: PageProps<"/app/u/[usuar
           {/* Lista e não <dl>: o número e o rótulo são lidos juntos ("1 seguidor"),
               e é esse o nome do link — com o rótulo escondido, o link se chamaria "1". */}
           <ul className="grid flex-1 grid-cols-3 text-center">
-            {numeros.map(({ n, rotulo, href }) => {
+            {numeros.map(({ n, rotulo, href, novos }) => {
               const conteudo = (
                 <>
-                  <span className="block text-[19px] font-extrabold text-ink tabular-nums">{f.numero(n)}</span>{" "}
+                  <span className="relative inline-block text-[19px] font-extrabold text-ink tabular-nums">
+                    {f.numero(n)}
+                    <SeloDeNovidade n={novos} className="absolute -top-1.5 left-full ml-1" />
+                  </span>{" "}
                   <span className="block text-[12.5px] text-ink-3">{rotulo}</span>
+                  {novos > 0 ? <span className="sr-only">, {plural(novos, t.perfil.novos)}</span> : null}
                 </>
               );
               return (

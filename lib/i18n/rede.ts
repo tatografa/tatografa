@@ -21,6 +21,7 @@ export type TextosDaRede = {
     pontos: string;
     perfil: string;
     grupos: string;
+    novidades: Plural;
   };
   offline: string;
   carregando: string;
@@ -167,6 +168,7 @@ export type TextosDaRede = {
     privada: string;
     privadaTitulo: string;
     privadaApoio: string;
+    novos: Plural;
   };
   editar: {
     titulo: string;
@@ -322,6 +324,7 @@ const pt: TextosDaRede = {
     pontos: "Pontos",
     perfil: "Perfil",
     grupos: "Grupos",
+    novidades: { um: "{n} novidade", outros: "{n} novidades" },
   },
   carregando: "Carregando…",
   offline: "Sem conexão. O que você já abriu continua aqui; postar espera o sinal voltar.",
@@ -477,6 +480,7 @@ const pt: TextosDaRede = {
     privada: "Conta privada",
     privadaTitulo: "Esta conta é privada",
     privadaApoio: "Os registros aparecem para amigos: quem segue @{usuario} e é seguido de volta.",
+    novos: { um: "{n} novo", outros: "{n} novos" },
   },
   editar: {
     titulo: "Editar perfil",
@@ -632,6 +636,7 @@ const en: TextosDaRede = {
     pontos: "Points",
     perfil: "Profile",
     grupos: "Groups",
+    novidades: { um: "{n} new update", outros: "{n} new updates" },
   },
   carregando: "Loading…",
   offline: "You're offline. What you've opened stays here; posting waits for the signal.",
@@ -787,6 +792,7 @@ const en: TextosDaRede = {
     privada: "Private account",
     privadaTitulo: "This account is private",
     privadaApoio: "Workouts show up for friends: people who follow @{usuario} and are followed back.",
+    novos: { um: "{n} new", outros: "{n} new" },
   },
   editar: {
     titulo: "Edit profile",
@@ -942,6 +948,7 @@ const es: TextosDaRede = {
     pontos: "Puntos",
     perfil: "Perfil",
     grupos: "Grupos",
+    novidades: { um: "{n} novedad", outros: "{n} novedades" },
   },
   carregando: "Cargando…",
   offline: "Sin conexión. Lo que ya abriste sigue aquí; publicar espera a que vuelva la señal.",
@@ -1097,6 +1104,7 @@ const es: TextosDaRede = {
     privada: "Cuenta privada",
     privadaTitulo: "Esta cuenta es privada",
     privadaApoio: "Los registros aparecen para amigos: quien sigue a @{usuario} y es seguido de vuelta.",
+    novos: { um: "{n} nuevo", outros: "{n} nuevos" },
   },
   editar: {
     titulo: "Editar perfil",

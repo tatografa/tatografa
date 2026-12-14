@@ -378,20 +378,26 @@ export type Database = {
       }
       grupo_membros: {
         Row: {
+          aceito_por: string | null
           entrou_em: string
           grupo_id: string
           perfil_id: string
+          visto_em: string
         }
         ComputedFields: never
         Insert: {
+          aceito_por?: string | null
           entrou_em?: string
           grupo_id: string
           perfil_id: string
+          visto_em?: string
         }
         Update: {
+          aceito_por?: string | null
           entrou_em?: string
           grupo_id?: string
           perfil_id?: string
+          visto_em?: string
         }
         Relationships: [
           {
@@ -643,6 +649,7 @@ export type Database = {
           id: string
           nome: string
           privado: boolean
+          seguidores_vistos_em: string
           usuario: string
         }
         ComputedFields: never
@@ -653,6 +660,7 @@ export type Database = {
           id: string
           nome: string
           privado?: boolean
+          seguidores_vistos_em?: string
           usuario: string
         }
         Update: {
@@ -662,6 +670,7 @@ export type Database = {
           id?: string
           nome?: string
           privado?: boolean
+          seguidores_vistos_em?: string
           usuario?: string
         }
         Relationships: []
@@ -1497,6 +1506,18 @@ export type Database = {
           ja_sou_membro: boolean
           membros: number
           nome: string
+        }[]
+      }
+      marcar_grupo_visto: { Args: { p_grupo: string }; Returns: undefined }
+      marcar_seguidores_vistos: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      minhas_novidades: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          grupo_id: string
+          n: number
         }[]
       }
       nomes_no_feed: {
