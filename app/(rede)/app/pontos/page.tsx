@@ -63,7 +63,7 @@ export default async function Pontos() {
               <li key={l.id} className="flex items-center justify-between gap-3 px-4 py-3">
                 <span className="min-w-0">
                   <span className="block truncate text-[14px] font-semibold text-ink">
-                    {l.titulo && l.publicacaoId && l.motivo === "treino" ? (
+                    {l.titulo && l.publicacaoId && l.motivo !== "estorno" ? (
                       <Link href={`/app/p/${l.publicacaoId}`} className="hover:underline">
                         {l.titulo}
                       </Link>
@@ -72,7 +72,7 @@ export default async function Pontos() {
                     )}
                   </span>
                   <span className="block text-[12.5px] text-ink-4">
-                    {l.motivo === "estorno" ? t.pontos.motivoEstorno : t.pontos.motivoTreino} · {f.quando(l.criadoEm)}
+                    {l.motivo === "estorno" ? t.pontos.motivoEstorno : l.motivo === "ajuste" ? t.pontos.motivoAjuste : t.pontos.motivoTreino} · {f.quando(l.criadoEm)}
                   </span>
                 </span>
                 <span

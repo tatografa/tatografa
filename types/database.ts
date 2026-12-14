@@ -1407,6 +1407,7 @@ export type Database = {
         Returns: string
       }
       duplicar_treino: { Args: { p_workout_id: string }; Returns: string }
+      editar_treino: { Args: { p: Json; p_id: string }; Returns: Json }
       entrar_na_lista:
         | { Args: { p_email: string }; Returns: undefined }
         | { Args: { p_email: string; p_perfil: string }; Returns: undefined }

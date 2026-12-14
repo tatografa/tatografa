@@ -352,6 +352,21 @@ Provar que funciona sem o Otávio ler código:
   postando" e os botões "Encontrar pessoas" e "Postar meu primeiro treino",
   pedido do Otávio): mostra só os registros. Achar gente é a lupa do cabeçalho;
   postar é o + do menu. Saiu junto `sugestoesParaSeguir`, que só o quadro usava.
+- **[2026-12-14, pedido do Otávio]** **Editar e excluir a publicação, com os pontos
+  recalculados** (migration **0061**). Reverte a decisão de 29/11 ("sem edição no M5").
+  O **⋮** no detalhe (só do dono) abre **Ações → Editar / Excluir**; Excluir é a
+  confirmação de sempre (estorno). A edição usa o **mesmo formulário de publicar**,
+  pré-preenchido (prop `inicial`), com a foto em três caminhos (`foto_acao`: manter,
+  trocar, remover — a atual é lida do banco, não do cliente; a antiga sai do bucket só
+  depois de a função aceitar). **`editar_treino` (security definer) recalcula os pontos no
+  dia original** e lança a diferença como linha **`ajuste`** no extrato (+ ou −), ao lado
+  de `treino` e `estorno` — o extrato continua só-cresce, nenhuma linha é reescrita. A
+  regra é a mesma do publicar e olha os OUTROS registros do dia (um dia pontua uma vez):
+  ganhar foto pode voltar a pontuar, perder foto/exercícios abaixa; a 2ª do dia editada
+  não fura o teto. 19 provas no banco (editar alheia, foto inexistente, sem destino, grupo
+  alheio recusados; delta +5/−5/±15, saldo fecha) e o fluxo com duas contas no navegador.
+  **Regra: escrita que recalcula pontos lança o delta como `ajuste`, nunca reescreve
+  `treino`/`estorno`.** `/app/p/[id]/editar` nasceu com `loading.tsx`.
 - **[2026-12-14, do teste de cadastro]** **O cadastro falhou com "Não conseguimos
   enviar o e-mail agora", e a causa é a Hostinger, não o código.** O log de auth do
   Supabase traz o erro do SMTP: `553 5.7.1 <contato@repsclub.com.br>: Sender address

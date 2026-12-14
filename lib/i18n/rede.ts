@@ -76,6 +76,9 @@ export type TextosDaRede = {
     apagarTitulo: string;
     apagarApoio: string;
     apagarConfirmar: string;
+    acoes: string;
+    editar: string;
+    excluir: string;
     noGrupo: string;
     cancelar: string;
     exercicios: Plural;
@@ -94,6 +97,10 @@ export type TextosDaRede = {
     fotoAjuda: string;
     trocarFoto: string;
     tirarFoto: string;
+    removerFoto: string;
+    tituloEditar: string;
+    botaoEditar: string;
+    salvando: string;
     nomeDoTreino: string;
     nomePlaceholder: string;
     duracao: string;
@@ -211,6 +218,7 @@ export type TextosDaRede = {
     extratoVazio: string;
     motivoTreino: string;
     motivoEstorno: string;
+    motivoAjuste: string;
     publicacaoApagada: string;
     emBreveTitulo: string;
     emBreveApoio: string;
@@ -348,6 +356,9 @@ const pt: TextosDaRede = {
     apagarTitulo: "Apagar esta publicação?",
     apagarApoio: "A foto, os exercícios, as curtidas e os comentários somem. Os pontos que ela rendeu voltam no extrato.",
     apagarConfirmar: "Apagar",
+    acoes: "Ações",
+    editar: "Editar",
+    excluir: "Excluir",
     noGrupo: "Registrado no grupo {nome}",
     cancelar: "Cancelar",
     exercicios: { um: "1 exercício", outros: "{n} exercícios" },
@@ -366,6 +377,10 @@ const pt: TextosDaRede = {
     fotoAjuda: "É a foto que vale pontos.",
     trocarFoto: "Trocar foto",
     tirarFoto: "Tirar ou escolher foto",
+    removerFoto: "Remover foto",
+    tituloEditar: "Editar treino",
+    botaoEditar: "Salvar",
+    salvando: "Salvando…",
     nomeDoTreino: "Nome do treino",
     nomePlaceholder: "Peito e tríceps",
     duracao: "Duração (minutos)",
@@ -483,6 +498,7 @@ const pt: TextosDaRede = {
     extratoVazio: "Seu primeiro treino postado com foto aparece aqui.",
     motivoTreino: "Treino",
     motivoEstorno: "Estorno",
+    motivoAjuste: "Ajuste",
     publicacaoApagada: "Publicação apagada",
     emBreveTitulo: "Em breve: trocar pontos",
     emBreveApoio: "Seus pontos vão virar produtos fitness e desconto no cartão Reps. Tudo o que você junta agora conta.",
@@ -620,6 +636,9 @@ const en: TextosDaRede = {
     apagarTitulo: "Delete this post?",
     apagarApoio: "The photo, exercises, likes and comments go away. The points it earned are reversed in your history.",
     apagarConfirmar: "Delete",
+    acoes: "Actions",
+    editar: "Edit",
+    excluir: "Delete",
     noGrupo: "Logged in the group {nome}",
     cancelar: "Cancel",
     exercicios: { um: "1 exercise", outros: "{n} exercises" },
@@ -638,6 +657,10 @@ const en: TextosDaRede = {
     fotoAjuda: "The photo is what earns points.",
     trocarFoto: "Change photo",
     tirarFoto: "Take or choose a photo",
+    removerFoto: "Remove photo",
+    tituloEditar: "Edit workout",
+    botaoEditar: "Save",
+    salvando: "Saving…",
     nomeDoTreino: "Workout name",
     nomePlaceholder: "Chest and triceps",
     duracao: "Duration (minutes)",
@@ -755,6 +778,7 @@ const en: TextosDaRede = {
     extratoVazio: "Your first workout posted with a photo shows up here.",
     motivoTreino: "Workout",
     motivoEstorno: "Reversal",
+    motivoAjuste: "Adjustment",
     publicacaoApagada: "Deleted post",
     emBreveTitulo: "Coming soon: redeem points",
     emBreveApoio: "Your points will turn into fitness products and discounts on the Reps card. Everything you earn now counts.",
@@ -892,6 +916,9 @@ const es: TextosDaRede = {
     apagarTitulo: "¿Borrar esta publicación?",
     apagarApoio: "La foto, los ejercicios, los me gusta y los comentarios desaparecen. Los puntos que sumó se revierten en tu historial.",
     apagarConfirmar: "Borrar",
+    acoes: "Acciones",
+    editar: "Editar",
+    excluir: "Eliminar",
     noGrupo: "Registrado en el grupo {nome}",
     cancelar: "Cancelar",
     exercicios: { um: "1 ejercicio", outros: "{n} ejercicios" },
@@ -910,6 +937,10 @@ const es: TextosDaRede = {
     fotoAjuda: "La foto es lo que suma puntos.",
     trocarFoto: "Cambiar foto",
     tirarFoto: "Tomar o elegir foto",
+    removerFoto: "Quitar foto",
+    tituloEditar: "Editar entrenamiento",
+    botaoEditar: "Guardar",
+    salvando: "Guardando…",
     nomeDoTreino: "Nombre del entrenamiento",
     nomePlaceholder: "Pecho y tríceps",
     duracao: "Duración (minutos)",
@@ -1027,6 +1058,7 @@ const es: TextosDaRede = {
     extratoVazio: "Tu primer entrenamiento publicado con foto aparece aquí.",
     motivoTreino: "Entrenamiento",
     motivoEstorno: "Reversión",
+    motivoAjuste: "Ajuste",
     publicacaoApagada: "Publicación borrada",
     emBreveTitulo: "Próximamente: canjear puntos",
     emBreveApoio: "Tus puntos se convertirán en productos fitness y descuentos en la tarjeta Reps. Todo lo que sumas ahora cuenta.",

@@ -326,7 +326,7 @@ export type Conversa = {
 export type LinhaDoExtrato = {
   id: string;
   quantidade: number;
-  motivo: "treino" | "estorno";
+  motivo: "treino" | "estorno" | "ajuste";
   criadoEm: string;
   publicacaoId: string | null;
   /** Nulo quando a publicação foi apagada (o estorno aponta para ela). */
@@ -356,7 +356,7 @@ export async function lerPontos(meuId: string): Promise<{ saldo: number; extrato
     extrato: linhas.slice(0, 100).map((l) => ({
       id: l.id,
       quantidade: l.quantidade,
-      motivo: l.motivo === "estorno" ? "estorno" : "treino",
+      motivo: l.motivo === "estorno" ? "estorno" : l.motivo === "ajuste" ? "ajuste" : "treino",
       criadoEm: l.created_at,
       publicacaoId: l.publicacao_id,
       titulo: l.publicacao_id ? titulos.get(l.publicacao_id) ?? null : null,

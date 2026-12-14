@@ -17,6 +17,17 @@ const INICIAL: EstadoDaPublicacao = {};
 type SerieEditavel = { repeticoes: string; cargaKg: string };
 type ExercicioEditavel = { chave: number; nome: string; series: SerieEditavel[] };
 
+/** O que a edição pré-preenche. A publicação em branco não passa nada disto. */
+export type Preenchimento = {
+  titulo: string;
+  legenda: string;
+  duracao: string;
+  fotoUrl: string | null;
+  exercicios: { nome: string; series: { repeticoes: string; cargaKg: string }[] }[];
+  noPerfil: boolean;
+  gruposMarcados: string[];
+};
+
 /** "62,5" e "62.5" valem o mesmo; vazio é "não informado", não zero. */
 function numero(texto: string, inteiro: boolean): number | null {
   const limpo = texto.trim().replace(",", ".");
@@ -28,12 +39,16 @@ function numero(texto: string, inteiro: boolean): number | null {
 let proximaChave = 1;
 
 /**
- * O formulário de postar treino.
+ * O formulário de postar treino — e, com `inicial`/`publicacaoId`, o de editar.
  *
  * **A foto vai no `FormData` montado aqui, não num campo do formulário** — a
  * lição de 08/10: o arquivo que conta é o reduzido por `prepararFoto`, e um
  * `<input type=file>` mandaria o original. O envio é cancelado e refeito com a
  * foto certa dentro.
+ *
+ * Na edição a foto tem três caminhos, ditos ao servidor por `foto_acao`: manter
+ * a que já está, trocar por uma nova ou remover. A prévia começa na foto atual
+ * (URL assinada); trocar ou remover sai no campo.
  *
  * Os exercícios são estado da tela e vão como JSON num campo só: a lista muda
  * de tamanho, e campos com índice no nome são onde a ordem se perde.
@@ -43,30 +58,45 @@ export function FormularioDePublicar({
   grupos,
   grupoMarcado,
   contaPrivada,
+  acao = publicar,
+  inicial,
+  publicacaoId,
 }: {
   sugestoes: string[];
   grupos: { id: string; nome: string }[];
   grupoMarcado: string | null;
   contaPrivada: boolean;
+  acao?: (anterior: EstadoDaPublicacao, formData: FormData) => Promise<EstadoDaPublicacao>;
+  inicial?: Preenchimento;
+  publicacaoId?: string;
 }) {
   const { t } = useRede();
   const p = t.publicar;
-  const [estado, acao, publicando] = useActionState(publicar, INICIAL);
+  const editando = Boolean(inicial);
+  const [estado, enviarAcao, enviando] = useActionState(acao, INICIAL);
   const [, iniciar] = useTransition();
 
+  // Foto nova escolhida nesta tela (blob). Na edição, `previa` pode ser a foto
+  // atual (URL assinada) sem haver blob novo.
   const [foto, setFoto] = useState<File | null>(null);
-  const [previa, setPrevia] = useState<string | null>(null);
+  const [previa, setPrevia] = useState<string | null>(inicial?.fotoUrl ?? null);
   const [erroDaFoto, setErroDaFoto] = useState(false);
-  const [exercicios, setExercicios] = useState<ExercicioEditavel[]>([]);
+  const [exercicios, setExercicios] = useState<ExercicioEditavel[]>(() =>
+    (inicial?.exercicios ?? []).map((ex) => ({ chave: proximaChave++, nome: ex.nome, series: ex.series.map((s) => ({ ...s })) })),
+  );
   const seletor = useRef<HTMLInputElement>(null);
   // O erro do nome some quando a pessoa volta a digitar: aviso que fica na tela
   // depois de corrigido faz parecer que a correção não valeu.
   const [tituloMexido, setTituloMexido] = useState(false);
   const idDaLista = useId();
 
-  useEffect(() => () => {
-    if (previa) URL.revokeObjectURL(previa);
-  }, [previa]);
+  useEffect(
+    () => () => {
+      // Só a prévia local (blob:) precisa ser liberada; a URL assinada não.
+      if (previa?.startsWith("blob:")) URL.revokeObjectURL(previa);
+    },
+    [previa],
+  );
 
   async function escolherFoto(arquivo: File | undefined) {
     if (!arquivo) return;
@@ -74,14 +104,26 @@ export function FormularioDePublicar({
     try {
       const pronta = await prepararFoto(arquivo);
       setFoto(pronta);
-      setPrevia(URL.createObjectURL(pronta));
+      setPrevia((anterior) => {
+        if (anterior?.startsWith("blob:")) URL.revokeObjectURL(anterior);
+        return URL.createObjectURL(pronta);
+      });
     } catch {
       setErroDaFoto(true);
     }
   }
 
+  function removerFoto() {
+    setFoto(null);
+    setPrevia((anterior) => {
+      if (anterior?.startsWith("blob:")) URL.revokeObjectURL(anterior);
+      return null;
+    });
+  }
+
   const comNome = exercicios.filter((e) => e.nome.trim());
-  const previstos = pontosPrevistos(foto !== null, comNome.length);
+  const temFoto = previa !== null;
+  const previstos = pontosPrevistos(temFoto, comNome.length);
 
   function alterar(chave: number, mudar: (e: ExercicioEditavel) => ExercicioEditavel) {
     setExercicios((lista) => lista.map((e) => (e.chave === chave ? mudar(e) : e)));
@@ -91,7 +133,14 @@ export function FormularioDePublicar({
     evento.preventDefault();
     setTituloMexido(false);
     const dados = new FormData(evento.currentTarget);
-    if (foto) dados.set("foto", foto);
+    if (foto) {
+      dados.set("foto", foto);
+      dados.set("foto_acao", "trocar");
+    } else if (!temFoto) {
+      dados.set("foto_acao", "remover");
+    } else {
+      dados.set("foto_acao", "manter");
+    }
     dados.set(
       "exercicios",
       JSON.stringify(
@@ -103,11 +152,12 @@ export function FormularioDePublicar({
         })),
       ),
     );
-    iniciar(() => acao(dados));
+    iniciar(() => enviarAcao(dados));
   }
 
   return (
     <form onSubmit={enviar} noValidate className="space-y-5">
+      {publicacaoId ? <input type="hidden" name="publicacao" value={publicacaoId} /> : null}
       <section aria-labelledby="titulo-foto">
         <h2 id="titulo-foto" className="eyebrow mb-1.5 text-ink-3">
           {p.foto}
@@ -123,11 +173,18 @@ export function FormularioDePublicar({
         />
         {previa ? (
           <div className="overflow-hidden rounded-card border border-border-soft">
-            {/* eslint-disable-next-line @next/next/no-img-element -- prévia local (blob:) */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- prévia local (blob:) ou URL assinada */}
             <img src={previa} alt="" className="aspect-[4/5] w-full object-cover" />
-            <Button type="button" variant="ghost" block onClick={() => seletor.current?.click()}>
-              {p.trocarFoto}
-            </Button>
+            <div className="flex divide-x divide-border-soft">
+              <Button type="button" variant="ghost" block onClick={() => seletor.current?.click()}>
+                {p.trocarFoto}
+              </Button>
+              {editando ? (
+                <Button type="button" variant="ghost" block onClick={removerFoto}>
+                  {p.removerFoto}
+                </Button>
+              ) : null}
+            </div>
           </div>
         ) : (
           <button
@@ -151,7 +208,8 @@ export function FormularioDePublicar({
         name="titulo"
         label={p.nomeDoTreino}
         placeholder={p.nomePlaceholder}
-                maxLength={60}
+        defaultValue={inicial?.titulo}
+        maxLength={60}
         required
         onChange={() => setTituloMexido(true)}
         error={tituloMexido ? undefined : estado.erroDoTitulo}
@@ -165,6 +223,7 @@ export function FormularioDePublicar({
         inputMode="numeric"
         min={1}
         max={600}
+        defaultValue={inicial?.duracao}
       />
 
       <section aria-labelledby="titulo-exercicios" className="space-y-3">
@@ -293,6 +352,7 @@ export function FormularioDePublicar({
         name="legenda"
         label={p.legenda}
         placeholder={p.legendaPlaceholder}
+        defaultValue={inicial?.legenda}
         maxLength={500}
         rows={3}
       />
@@ -307,7 +367,7 @@ export function FormularioDePublicar({
           <legend className="eyebrow mb-1">{p.destino}</legend>
           <p className="text-[13px] text-ink-3">{p.destinoAjuda}</p>
           <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-[12px] border border-border bg-surface px-3 py-2.5">
-            <input type="checkbox" name="no_perfil" defaultChecked className="size-5 accent-brand" />
+            <input type="checkbox" name="no_perfil" defaultChecked={inicial?.noPerfil ?? true} className="size-5 accent-brand" />
             <span className="min-w-0">
               <span className="block text-[15px] font-semibold text-ink">{p.noPerfil}</span>
               <span className="block text-[13px] text-ink-3">{contaPrivada ? p.noPerfilPrivado : p.noPerfilPublico}</span>
@@ -322,7 +382,7 @@ export function FormularioDePublicar({
                 type="checkbox"
                 name="grupos"
                 value={g.id}
-                defaultChecked={g.id === grupoMarcado}
+                defaultChecked={inicial ? inicial.gruposMarcados.includes(g.id) : g.id === grupoMarcado}
                 className="size-5 accent-brand"
               />
               <span className="min-w-0">
@@ -333,7 +393,7 @@ export function FormularioDePublicar({
           ))}
         </fieldset>
       ) : (
-        <input type="hidden" name="no_perfil" value="on" />
+        <input type="hidden" name="no_perfil" value={inicial && !inicial.noPerfil ? "" : "on"} />
       )}
 
       {estado.erro ? (
@@ -346,8 +406,8 @@ export function FormularioDePublicar({
         <p className="text-center text-[13px] text-ink-3">
           {previstos ? preencher(p.previsao, { n: previstos }) : p.previsaoSemFoto}
         </p>
-        <Button type="submit" size="lg" block disabled={publicando}>
-          {publicando ? p.publicando : p.botao}
+        <Button type="submit" size="lg" block disabled={enviando}>
+          {enviando ? (editando ? p.salvando : p.publicando) : editando ? p.botaoEditar : p.botao}
         </Button>
       </div>
     </form>
