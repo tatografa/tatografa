@@ -1,0 +1,17 @@
+{
+  "costco": {
+    "filename": "costco.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Costco_Wholesale_logo_2010-10-26.svg",
+    "license": "Public domain (trademarked)"
+  },
+  "lidl": {
+    "filename": "lidl.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lidl-Logo.svg",
+    "license": "Public domain (trademarked)"
+  },
+  "walmart": {
+    "filename": "walmart.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Walmart_logo_(2008).svg",
+    "license": "Public domain (trademarked)"
+  }
+}

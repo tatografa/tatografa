@@ -21,6 +21,9 @@ import { TOTAL_FRAMES_AITRENDS } from "./aitrends/data";
 import { EconomistReels } from "./economist/EconomistReels";
 import { TOTAL_FRAMES_ECONOMIST } from "./economist/data";
 import { EconomistThumbnail } from "./economist/EconomistThumbnail";
+import { Xmas5Reels } from "./xmas5/Xmas5Reels";
+import { TOTAL_FRAMES_XMAS5 } from "./xmas5/data";
+import { Xmas5Thumbnail } from "./xmas5/Xmas5Thumbnail";
 
 const GREEN = "#76B900";
 const RED = "#ff3b3b";
@@ -402,6 +405,17 @@ export const RemotionRoot: React.FC = () => {
       {/* Thumbnail dedicada: The Economist · World Ahead 2027 (logo real + capa real da edição) */}
       <Composition id="ThumbEconomist" component={EconomistThumbnail} durationInFrames={1} fps={1} width={1080} height={1920} />
       <Composition id="ThumbEconomistWide" component={EconomistThumbnail} durationInFrames={1} fps={1} width={1280} height={720} />
+
+      <Composition
+        id="Xmas5Top5"
+        component={Xmas5Reels}
+        durationInFrames={TOTAL_FRAMES_XMAS5}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+      <Composition id="ThumbXmas5" component={Xmas5Thumbnail} durationInFrames={1} fps={1} width={1080} height={1920} />
+      <Composition id="ThumbXmas5Wide" component={Xmas5Thumbnail} durationInFrames={1} fps={1} width={1280} height={720} />
 
       {/* Thumbnails — vertical 1080x1920 (capa de Shorts/Reels) */}
       {THUMBS.map(({ id, ...props }) => (
