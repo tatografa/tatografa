@@ -1,44 +1,18 @@
-import { Search } from "lucide-react";
-import Link from "next/link";
-
-import { Cabecalho } from "@/components/rede/cabecalho";
-import { CartaoDaPublicacao } from "@/components/rede/cartao-da-publicacao";
+import { FeedEmTelaCheia } from "@/components/rede/feed-em-tela-cheia";
 import { exigirUsuario } from "@/lib/auth/session";
 import { textosDaRede } from "@/lib/i18n/rede-servidor";
 import { lerFeed } from "@/lib/queries/rede";
 
 /**
- * O feed: quem eu sigo, eu e os meus grupos. Só os registros — o quadro de
- * boas-vindas (a frase, "Quem está postando" e os botões) saiu a pedido do
- * Otávio (13/12). Achar gente é a lupa do cabeçalho; postar é o + do menu.
+ * O feed, em tela cheia (17/12): cada registro ocupa a tela e o próximo vem
+ * arrastando para cima. Duas abas, pela URL — "Para você" (o padrão: o que o
+ * RLS deixa ver, com quem eu sigo na frente) e "Seguindo" (`?aba=seguindo`:
+ * só o meu, o de quem eu sigo e o dos meus grupos). Na URL e não em estado:
+ * o voltar do navegador volta à aba certa e o link se cola numa conversa.
  */
-export default async function Feed() {
+export default async function Feed({ searchParams }: PageProps<"/app">) {
   const eu = await exigirUsuario();
-  const { t, f } = await textosDaRede();
-  const publicacoes = await lerFeed(eu.id);
-
-  return (
-    <main>
-      <Cabecalho
-        titulo={t.feed.titulo}
-        marca
-        acao={
-          <Link
-            href="/app/explorar"
-            aria-label={t.nav.explorar}
-            className="flex size-11 items-center justify-center rounded-full text-ink-2 transition hover:bg-canvas-sunken hover:text-ink"
-          >
-            <Search aria-hidden size={22} />
-          </Link>
-        }
-      />
-
-      <div className="space-y-4">
-        {publicacoes.map((p, i) => (
-          <CartaoDaPublicacao key={p.id} p={p} t={t} f={f} prioridade={i === 0} />
-        ))}
-      </div>
-      {publicacoes.length ? <p className="mt-6 text-center text-[13px] text-ink-4">{t.feed.fimDoFeed}</p> : null}
-    </main>
-  );
+  const aba = (await searchParams).aba === "seguindo" ? "seguindo" : "paraVoce";
+  const [{ t, f }, publicacoes] = await Promise.all([textosDaRede(), lerFeed(eu.id, aba)]);
+  return <FeedEmTelaCheia publicacoes={publicacoes} aba={aba} t={t} f={f} />;
 }

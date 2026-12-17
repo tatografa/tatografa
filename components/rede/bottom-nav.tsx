@@ -21,20 +21,22 @@ const ICONES: Record<Rotulo, typeof House> = {
   perfil: User,
 };
 
-/** Lado do botão e o espaço entre eles: o passo do círculo que desliza. */
-const LADO = 52;
-const VAO = 6;
-
 /**
- * O menu de baixo: a pílula escura do protótipo A6, agora com cinco itens e o
- * "Postar treino" no meio — é a ação pela qual a rede existe. Desde os desafios
- * (0058) a segunda aba é **Grupos**; buscar pessoas virou a lupa do feed.
+ * O menu de baixo: **uma barra escura presa à borda, de ponta a ponta**, no
+ * estilo do TikTok (17/12). Até então era a pílula flutuante do protótipo A6,
+ * 24px acima da borda — e com o feed em tela cheia ela cobria a legenda e o
+ * treino de cada publicação. A barra devolve esse espaço e é a mesma em todo
+ * o app, para o menu não mudar de forma ao trocar de aba.
  *
- * **O vermelho é a aba aberta, e só ela** (decisão de 09/10): um círculo que
- * desliza até ela. Os nomes vão no `aria-label`, que é o que o leitor de tela
- * anuncia. A aba ativa é a de prefixo mais longo, porque `/app` (o feed) casa
- * com toda rota do app; o perfil acende também no perfil público da própria
- * pessoa, que é onde "Perfil" leva.
+ * Cinco itens, com o nome escrito embaixo do ícone (na pílula ele só ia no
+ * `aria-label`). O "Postar treino" no meio é um botão claro sem nome escrito —
+ * é a ação pela qual a rede existe, e o leitor de tela o anuncia pelo
+ * `aria-label`. Desde os desafios (0058) a segunda aba é **Grupos**.
+ *
+ * **O vermelho é a aba aberta, e só ela** (decisão de 09/10): um traço que
+ * desliza no alto da barra até ela, e o ícone dela fica branco e mais grosso.
+ * A aba ativa é a de prefixo mais longo, porque `/app` (o feed) casa com toda
+ * rota do app; o perfil acende também no perfil público da própria pessoa.
  *
  * **A aba acende no toque**, não quando a tela nova chega: a URL só muda no fim
  * da navegação, e esperar por ela deixava o toque sem resposta nenhuma por um
@@ -44,8 +46,10 @@ const VAO = 6;
  *
  * **Os números de novidade** (0065) ficam no canto do ícone: em Grupos, a soma
  * dos grupos (quem entrou, treino novo, pedido para entrar); em Perfil, os
- * seguidores novos. O contorno escuro separa o selo do círculo vermelho da aba
- * aberta, que é da mesma cor. O nome do link diz o número ao leitor de tela.
+ * seguidores novos. O nome do link diz o número ao leitor de tela.
+ *
+ * Altura: 56px mais a área segura de baixo. O layout do app e o feed em tela
+ * cheia contam com esse número.
  */
 export function BottomNav({
   usuario,
@@ -84,15 +88,17 @@ export function BottomNav({
   return (
     <nav
       aria-label={t.nav.rotulo}
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-20 flex justify-center pb-[calc(24px+env(safe-area-inset-bottom))]"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-dark-border bg-dark-bg pb-[env(safe-area-inset-bottom)]"
     >
-      <ul className="pointer-events-auto relative flex gap-1.5 rounded-full bg-dark-surface p-1.5 shadow-menu">
+      <ul className="relative mx-auto grid h-14 max-w-[480px] grid-cols-5">
         {indice >= 0 ? (
           <li
             aria-hidden
-            className="absolute top-1.5 left-1.5 size-[52px] rounded-full bg-brand transition-transform duration-400 ease-[cubic-bezier(0.2,0.8,0.2,1)]"
-            style={{ transform: `translateX(${indice * (LADO + VAO)}px)` }}
-          />
+            className="absolute top-0 left-0 flex h-[3px] w-1/5 justify-center transition-transform duration-400 ease-[cubic-bezier(0.2,0.8,0.2,1)]"
+            style={{ transform: `translateX(${indice * 100}%)` }}
+          >
+            <span className="h-full w-8 rounded-b-full bg-brand-on-dark" />
+          </li>
         ) : null}
         {abas.map(({ rotulo, href }) => {
           const Icone = ICONES[rotulo];
@@ -110,12 +116,23 @@ export function BottomNav({
                   setToque({ de: caminho, para: rotulo });
                 }}
                 className={cn(
-                  "relative z-10 flex size-[52px] items-center justify-center rounded-full transition-colors duration-250 focus-visible:outline-surface",
-                  atual ? "text-white" : "text-dark-muted hover:text-dark-text",
+                  "flex h-full flex-col items-center justify-center gap-0.5 text-[10.5px] font-semibold transition-colors duration-250 focus-visible:outline-dark-text",
+                  atual ? "text-dark-text" : "text-dark-muted hover:text-dark-text",
                 )}
               >
-                <Icone size={rotulo === "publicar" ? 26 : 22} strokeWidth={rotulo === "publicar" ? 2.4 : 2} aria-hidden />
-                <SeloDeNovidade n={n} className="absolute top-1 right-0.5 ring-2 ring-dark-surface" />
+                {rotulo === "publicar" ? (
+                  <span className="flex h-8 w-12 items-center justify-center rounded-[10px] bg-dark-text text-dark-bg">
+                    <Icone size={22} strokeWidth={2.8} aria-hidden />
+                  </span>
+                ) : (
+                  <>
+                    <span className="relative">
+                      <Icone size={23} strokeWidth={atual ? 2.5 : 2} aria-hidden />
+                      <SeloDeNovidade n={n} className="absolute -top-1.5 -right-2.5 ring-2 ring-dark-bg" />
+                    </span>
+                    <span aria-hidden>{t.nav[rotulo]}</span>
+                  </>
+                )}
               </Link>
             </li>
           );

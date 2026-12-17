@@ -21,7 +21,16 @@ type ComentarioNaTela = Comentario & { quando: string };
  * a conversa e o campo ficam no mesmo lugar, e a pessoa não sai do feed para
  * comentar. A folha só é montada quando abre, e busca a conversa nessa hora.
  */
-export function BotaoDosComentarios({ publicacaoId, total }: { publicacaoId: string; total: number }) {
+export function BotaoDosComentarios({
+  publicacaoId,
+  total,
+  trilho = false,
+}: {
+  publicacaoId: string;
+  total: number;
+  /** O feed em tela cheia: ícone grande sobre a foto e o número embaixo (ver `BotaoCurtir`). */
+  trilho?: boolean;
+}) {
   const { t } = useRede();
   const [aberto, setAberto] = useState(false);
   // A conversa mora aqui, e não na folha: reabrir mostra na hora a última que
@@ -48,10 +57,24 @@ export function BotaoDosComentarios({ publicacaoId, total }: { publicacaoId: str
           carregar();
         }}
         aria-haspopup="dialog"
-        className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-[13.5px] font-semibold text-ink-2 transition hover:bg-canvas-sunken"
+        aria-label={trilho ? plural(total, t.publicacao.comentarios) : undefined}
+        className={
+          trilho
+            ? "flex min-w-11 flex-col items-center gap-0.5 text-[12.5px] font-semibold text-dark-text"
+            : "inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-[13.5px] font-semibold text-ink-2 transition hover:bg-canvas-sunken"
+        }
       >
-        <MessageCircle aria-hidden size={20} className="text-ink-3" />
-        <span className="tabular-nums">{plural(total, t.publicacao.comentarios)}</span>
+        {trilho ? (
+          <>
+            <MessageCircle aria-hidden size={32} className="fill-dark-bg/20 drop-shadow" />
+            <span className="tabular-nums drop-shadow">{total}</span>
+          </>
+        ) : (
+          <>
+            <MessageCircle aria-hidden size={20} className="text-ink-3" />
+            <span className="tabular-nums">{plural(total, t.publicacao.comentarios)}</span>
+          </>
+        )}
       </button>
       {aberto ? (
         <FolhaDeComentarios

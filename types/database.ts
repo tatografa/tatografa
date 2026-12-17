@@ -1496,6 +1496,12 @@ export type Database = {
           id: string
         }[]
       }
+      feed_seguindo_ids: {
+        Args: { p_limite?: number }
+        Returns: {
+          id: string
+        }[]
+      }
       grupo_por_convite: {
         Args: { p_convite: string }
         Returns: {

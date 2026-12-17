@@ -442,6 +442,35 @@ Provar que funciona sem o Otávio ler código:
   tabelas que já se ligam quebra todo embutido sem dica entre elas — procurar os
   embutidos antes de aplicar.** 9 provas no banco e o fluxo com três contas no navegador
   (aparece, zera ao abrir, o pedido fica até aceitar, outro membro vê a entrada).
+- **[2026-12-17, pedido do Otávio]** **O feed virou tela cheia, no estilo do TikTok, e o
+  menu de baixo virou uma barra presa à borda** (fase 1 da avaliação "Feed em tela
+  cheia"). *Feed:* cada registro ocupa a tela e o próximo vem arrastando para cima — a
+  rolagem é do próprio feed (`snap-mandatory`), não da janela, presa entre o topo e a
+  barra; no computador vira uma coluna de 480px no centro (`FeedEmTelaCheia`). **O treino
+  vai por cima da mídia, desenhado pela tela** (nome, duração, pontos e os 3 exercícios
+  com a série mais pesada), não gravado na imagem: traduz, o leitor de tela lê e a edição
+  aparece na hora. Foto deitada não é cortada: vai inteira por cima de uma cópia dela
+  desfocada (cortar em 9:16 corta a cabeça de quem posa). **Post sem foto ganha um
+  cartão gerado**, com o nome do treino grande e até 6 exercícios. À direita, o
+  **trilho**: avatar com o "+" de seguir pendurado (vira ✓), curtir e comentar com o
+  número embaixo — variantes `trilho`/`mais` dos botões de sempre, com o número no rótulo
+  acessível. **Vídeo toca sozinho só quando está na tela**, sem som e em loop
+  (`VideoDoFeed`, 60% visível), um por vez; tocar pausa, o alto-falante liga o som, e
+  quem pediu menos movimento ao sistema não vê nada começar sozinho. Duas abas pela URL:
+  **"Para você"** (o `feed_ids` de sempre) e **"Seguindo"** (`?aba=seguindo`, migration
+  **0068**, `feed_seguindo_ids`: só o meu, o de quem eu sigo e o dos meus grupos, do mais
+  novo para o mais velho — função nova ao lado da antiga, porque mudar a assinatura exige
+  `drop function`). A última tela diz que acabou e leva a Explorar e a Grupos.
+  *Barra:* escura, de ponta a ponta, **56px + área segura**, a mesma no app inteiro;
+  ícone com o nome escrito embaixo e o "+" no meio como botão claro. **O vermelho
+  continua sendo só a aba aberta** (09/10): um traço que desliza no alto da barra. A
+  pílula flutuante saiu porque cobriria a legenda e o treino de cada publicação. O layout
+  reserva 80px embaixo (era 104). Perfil, grupo, explorar e o detalhe continuam com o
+  cartão de antes. **Fases seguintes** (na avaliação): carrossel com ficha e placar do
+  desafio, escolha do selo, vídeo mais leve, exportar para Stories e a trilha do Spotify
+  por link — **a biblioteca do Spotify não entra**: o modo de desenvolvimento atende 5
+  contas, a cota ampliada pede empresa com 250 mil usuários ativos, e as regras proíbem
+  tocar música junto com foto ou vídeo.
 - **[2026-12-14, do teste de cadastro]** **O cadastro falhou com "Não conseguimos
   enviar o e-mail agora", e a causa é a Hostinger, não o código.** O log de auth do
   Supabase traz o erro do SMTP: `553 5.7.1 <contato@repsclub.com.br>: Sender address

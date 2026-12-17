@@ -88,14 +88,22 @@ function Pessoa() {
 
 /** Feed: a marca e dois cartões. */
 export function FeedEsqueleto() {
+  // A forma do feed em tela cheia: fundo escuro, as abas no alto, o treino
+  // embaixo e o trilho de ações à direita.
   return (
-    <Tela>
-      <div className="mb-4 flex min-h-11 items-center">
-        <Bloco className="h-6 w-28" />
+    <Tela className="fixed inset-x-0 top-0 bottom-[calc(56px+env(safe-area-inset-bottom))] mx-auto w-full max-w-[480px] bg-dark-bg">
+      <div className="flex justify-center gap-5 pt-[calc(16px+env(safe-area-inset-top))]">
+        <span className="h-4 w-16 animate-pulse rounded-full bg-dark-elev" />
+        <span className="h-4 w-16 animate-pulse rounded-full bg-dark-elev" />
       </div>
-      <div className="space-y-4">
-        <CartaoEsqueleto />
-        <CartaoEsqueleto />
+      <div className="absolute right-3 bottom-4 flex flex-col items-center gap-5">
+        <span className="size-12 animate-pulse rounded-full bg-dark-elev" />
+        <span className="size-8 animate-pulse rounded-full bg-dark-elev" />
+        <span className="size-8 animate-pulse rounded-full bg-dark-elev" />
+      </div>
+      <div className="absolute bottom-4 left-4 right-[76px] space-y-2">
+        <span className="block h-4 w-32 animate-pulse rounded-full bg-dark-elev" />
+        <span className="block h-28 w-full animate-pulse rounded-[16px] bg-dark-elev" />
       </div>
     </Tela>
   );

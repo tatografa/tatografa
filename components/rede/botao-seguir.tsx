@@ -20,12 +20,18 @@ export function BotaoSeguir({
   sigo,
   tamanho = "md",
   pilula = false,
+  mais = false,
   nome,
 }: {
   perfilId: string;
   sigo: boolean;
   tamanho?: "sm" | "md";
   pilula?: boolean;
+  /**
+   * O feed em tela cheia: o círculo pequeno pendurado embaixo do avatar, "+"
+   * para seguir e "✓" depois de seguir — como no TikTok.
+   */
+  mais?: boolean;
   /** O @ de quem se segue, para o rótulo acessível dizer quem (o cartão tem vários). */
   nome?: string;
 }) {
@@ -39,6 +45,29 @@ export function BotaoSeguir({
       otimista(!seguindo);
       await seguir(perfilId, !seguindo);
     });
+
+  if (mais) {
+    return (
+      <button
+        type="button"
+        aria-label={nome ? `${rotulo} @${nome}` : rotulo}
+        aria-pressed={seguindo}
+        onClick={alternar}
+        // 44px de alvo de toque em volta de um círculo de 22: o círculo é o que se vê.
+        className="flex size-11 items-center justify-center"
+      >
+        <span
+          className={
+            seguindo
+              ? "flex size-[22px] items-center justify-center rounded-full bg-dark-text text-brand"
+              : "flex size-[22px] items-center justify-center rounded-full bg-brand text-white"
+          }
+        >
+          {seguindo ? <Check aria-hidden size={14} strokeWidth={3} /> : <Plus aria-hidden size={14} strokeWidth={3} />}
+        </span>
+      </button>
+    );
+  }
 
   if (pilula) {
     return (

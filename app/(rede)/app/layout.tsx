@@ -51,11 +51,11 @@ export default async function LayoutDaRede({ children }: Readonly<{ children: Re
     <ProvedorDaRede idioma={idioma} textos={t}>
       <div lang={langDe(idioma)} className="min-h-dvh bg-canvas">
         <AvisoDeOffline />
-        {/* 104px embaixo: a pílula do menu (64), a distância dela à borda (24) e folga.
+        {/* 80px embaixo: a barra do menu (56) e folga (24); o feed em tela cheia tem a moldura dele.
             Em cima, a altura da barra de status: instalado na tela inicial o app roda
             em tela cheia (`black-translucent` + `viewport-fit=cover`, app/layout.tsx), e
             sem isto o título de cada tela ficava embaixo do relógio do iPhone. */}
-        <div className="mx-auto min-h-dvh max-w-[480px] px-4 pt-[calc(16px+env(safe-area-inset-top))] pb-[calc(104px+env(safe-area-inset-bottom))]">
+        <div className="mx-auto min-h-dvh max-w-[480px] px-4 pt-[calc(16px+env(safe-area-inset-top))] pb-[calc(80px+env(safe-area-inset-bottom))]">
           {children}
         </div>
         <BottomNav usuario={perfil.usuario} novidades={{ grupos: novidades.totalGrupos, perfil: novidades.seguidores }} />

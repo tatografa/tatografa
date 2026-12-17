@@ -168,12 +168,17 @@ export const idsQueSigo = cache(async function idsQueSigo(meuId: string): Promis
  * O feed: o que eu posso ver da rede inteira, com a preferência para o meu, o
  * de quem eu sigo e o dos meus grupos.
  */
-export async function lerFeed(meuId: string): Promise<CartaoDaPublicacao[]> {
-  // Quem escolhe é o banco (`feed_ids`, 0062): os registros de perfil que o
-  // RLS deixa ver, mais os dos meus grupos; os "conectados" (meus, de quem eu
-  // sigo, dos meus grupos) contam como dois dias mais novos na ordenação.
+export async function lerFeed(
+  meuId: string,
+  aba: "paraVoce" | "seguindo" = "paraVoce",
+): Promise<CartaoDaPublicacao[]> {
+  // Quem escolhe é o banco. "Para você" (`feed_ids`, 0062): os registros de
+  // perfil que o RLS deixa ver, mais os dos meus grupos; os "conectados"
+  // (meus, de quem eu sigo, dos meus grupos) contam como dois dias mais novos
+  // na ordenação. "Seguindo" (`feed_seguindo_ids`, 0068): só os conectados,
+  // do mais novo para o mais velho.
   const supabase = await createClient();
-  const { data, error } = await supabase.rpc("feed_ids", { p_limite: 30 });
+  const { data, error } = await supabase.rpc(aba === "seguindo" ? "feed_seguindo_ids" : "feed_ids", { p_limite: 30 });
   if (error) throw error;
   return lerPublicacoes({ ids: (data ?? []).map((l) => l.id) }, meuId);
 }

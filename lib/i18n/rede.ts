@@ -48,6 +48,22 @@ export type TextosDaRede = {
   feed: {
     titulo: string;
     fimDoFeed: string;
+    abas: string;
+    paraVoce: string;
+    seguindo: string;
+    lista: string;
+    fimApoio: string;
+    encontrarPessoas: string;
+    verGrupos: string;
+    seguindoVazio: string;
+    seguindoVazioApoio: string;
+    verTreino: string;
+    semFoto: string;
+    ligarSom: string;
+    desligarSom: string;
+    tocar: string;
+    pausar: string;
+    perfilDe: string;
   };
   publicacao: {
     curtir: string;
@@ -360,6 +376,22 @@ const pt: TextosDaRede = {
   feed: {
     titulo: "Feed",
     fimDoFeed: "Isso é tudo por enquanto.",
+    abas: "O que mostrar no feed",
+    paraVoce: "Para você",
+    seguindo: "Seguindo",
+    lista: "Publicações. Arraste para cima para ver a próxima.",
+    fimApoio: "Ache mais gente para seguir ou entre num desafio.",
+    encontrarPessoas: "Encontrar pessoas",
+    verGrupos: "Ver desafios",
+    seguindoVazio: "Ninguém que você segue postou ainda",
+    seguindoVazioApoio: "Aqui aparecem os seus treinos, os de quem você segue e os dos seus grupos.",
+    verTreino: "Ver o treino completo",
+    semFoto: "Treino sem foto",
+    ligarSom: "Ligar o som",
+    desligarSom: "Desligar o som",
+    tocar: "Tocar o vídeo",
+    pausar: "Pausar o vídeo",
+    perfilDe: "Perfil de {nome}",
   },
   publicacao: {
     curtir: "Curtir",
@@ -672,6 +704,22 @@ const en: TextosDaRede = {
   feed: {
     titulo: "Feed",
     fimDoFeed: "That's all for now.",
+    abas: "What to show in the feed",
+    paraVoce: "For you",
+    seguindo: "Following",
+    lista: "Posts. Swipe up to see the next one.",
+    fimApoio: "Find more people to follow or join a challenge.",
+    encontrarPessoas: "Find people",
+    verGrupos: "See challenges",
+    seguindoVazio: "Nobody you follow has posted yet",
+    seguindoVazioApoio: "Your workouts, those of people you follow and those of your groups show up here.",
+    verTreino: "See the full workout",
+    semFoto: "Workout without a photo",
+    ligarSom: "Turn sound on",
+    desligarSom: "Turn sound off",
+    tocar: "Play the video",
+    pausar: "Pause the video",
+    perfilDe: "{nome}'s profile",
   },
   publicacao: {
     curtir: "Like",
@@ -984,6 +1032,22 @@ const es: TextosDaRede = {
   feed: {
     titulo: "Feed",
     fimDoFeed: "Eso es todo por ahora.",
+    abas: "Qué mostrar en el feed",
+    paraVoce: "Para ti",
+    seguindo: "Siguiendo",
+    lista: "Publicaciones. Desliza hacia arriba para ver la siguiente.",
+    fimApoio: "Encuentra más gente a quien seguir o únete a un desafío.",
+    encontrarPessoas: "Encontrar personas",
+    verGrupos: "Ver desafíos",
+    seguindoVazio: "Nadie a quien sigues ha publicado todavía",
+    seguindoVazioApoio: "Aquí aparecen tus entrenamientos, los de quienes sigues y los de tus grupos.",
+    verTreino: "Ver el entrenamiento completo",
+    semFoto: "Entrenamiento sin foto",
+    ligarSom: "Activar el sonido",
+    desligarSom: "Silenciar",
+    tocar: "Reproducir el video",
+    pausar: "Pausar el video",
+    perfilDe: "Perfil de {nome}",
   },
   publicacao: {
     curtir: "Me gusta",
