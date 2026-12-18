@@ -1,7 +1,6 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
 
 import { exigirPerfil } from "@/lib/auth/session";
 import { pareceUuid } from "@/lib/domain/id";
@@ -141,8 +140,9 @@ export async function apagarPublicacao(publicacaoId: string): Promise<void> {
     .select("foto_path")
     .maybeSingle();
   if (data?.foto_path) await supabase.storage.from("publicacoes").remove([data.foto_path]);
+  // Sem redirecionar: apaga-se do feed ou do perfil, e a tela redesenha ali
+  // mesmo, sem a publicação.
   invalidarOApp();
-  redirect(`/app/u/${eu.usuario}`);
 }
 
 /**

@@ -384,3 +384,17 @@ export async function lerPontos(meuId: string): Promise<{ saldo: number; extrato
     })),
   };
 }
+
+/**
+ * O @ de quem publicou — para o endereço antigo `/app/p/<id>` levar ao perfil
+ * da pessoa. Passa pelo RLS: publicação que a pessoa não pode ver devolve nulo.
+ */
+export async function usuarioDoAutor(publicacaoId: string): Promise<string | null> {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("publicacoes")
+    .select("autor:perfis!publicacoes_perfil_id_fkey(usuario)")
+    .eq("id", publicacaoId)
+    .maybeSingle();
+  return data?.autor?.usuario ?? null;
+}

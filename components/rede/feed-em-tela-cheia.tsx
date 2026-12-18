@@ -10,6 +10,8 @@ import { plural, preencher } from "@/lib/i18n/texto";
 import type { CartaoDaPublicacao as Dados } from "@/lib/queries/rede";
 import { cn } from "@/lib/utils";
 
+import { AcoesDaPublicacao } from "./acoes-da-publicacao";
+import { AvisoDePontos } from "./aviso-de-pontos";
 import { BotaoCurtir } from "./botao-curtir";
 import { BotaoSeguir } from "./botao-seguir";
 import { CarrosselDoTreino } from "./carrossel-do-treino";
@@ -45,17 +47,21 @@ const EXERCICIOS_SEM_FOTO = 6;
 export function FeedEmTelaCheia({
   publicacoes,
   aba,
+  pontosRecentes,
   t,
   f,
 }: {
   publicacoes: Dados[];
   aba: AbaDoFeed;
+  /** Quanto a publicação que acabou de sair rendeu (`/app?pontos=N`). */
+  pontosRecentes: number | null;
   t: TextosDaRede;
   f: Formatos;
 }) {
   return (
     <main data-tela-cheia className="fixed inset-x-0 top-0 bottom-[calc(56px+env(safe-area-inset-bottom)-var(--folga-ios,0px))] mx-auto w-full max-w-[480px] bg-dark-bg text-dark-text">
       <h1 className="sr-only">{t.feed.titulo}</h1>
+      {pontosRecentes !== null ? <AvisoDePontos n={pontosRecentes} /> : null}
       <div
         tabIndex={0}
         aria-label={t.feed.lista}
@@ -115,7 +121,6 @@ function TelaDaPublicacao({
     p.exercicios.length ? plural(p.exercicios.length, t.publicacao.exercicios) : null,
     series ? plural(series, t.publicacao.series) : null,
   ].filter(Boolean);
-  const detalhe = `/app/p/${p.id}`;
   const pontos = p.pontos ? (
     <span className="mt-0.5 shrink-0 rounded-pill bg-brand px-2 py-0.5 font-mono text-[11px] font-bold tracking-[0.04em]">
       {preencher(t.publicacao.rendeu, { n: p.pontos })}
@@ -149,11 +154,10 @@ function TelaDaPublicacao({
       </div>
     ) : (
       // Foto em pé preenche a tela; deitada vai inteira, por cima de uma cópia
-      // desfocada que preenche as bordas (`FotoDoFeed`). O toque abre a
-      // publicação; o link de verdade, com nome, é o do resumo.
-      <Link href={detalhe} tabIndex={-1} aria-hidden className="absolute inset-0 bg-dark-bg">
+      // desfocada que preenche as bordas (`FotoDoFeed`).
+      <div className="absolute inset-0 bg-dark-bg">
         <FotoDoFeed src={p.fotoUrl} prioridade={prioridade} />
-      </Link>
+      </div>
     )
   ) : null;
 
@@ -195,23 +199,23 @@ function TelaDaPublicacao({
             )}
           </>
         }
-        ficha={<FichaDoTreino p={p} t={t} f={f} meta={meta} pontos={pontos} detalhe={detalhe} />}
+        ficha={<FichaDoTreino p={p} t={t} f={f} meta={meta} pontos={pontos} />}
       />
     );
   } else if (midia) {
-    // Foto ou vídeo sem exercício: só a capa, e o resumo leva à publicação.
+    // Foto ou vídeo sem exercício: só a capa, com o nome do treino.
     conteudo = (
       <>
         {midia}
         {sombra}
         {rodape(
-          <Link href={detalhe} className="block rounded-[14px] bg-dark-bg/55 px-3 py-2 backdrop-blur-md">
+          <div className="rounded-[14px] bg-dark-bg/55 px-3 py-2 backdrop-blur-md">
             <span className="flex items-start justify-between gap-2">
               <span className="min-w-0 truncate text-[15px] font-extrabold tracking-[-0.01em]">{p.titulo}</span>
               {pontos}
             </span>
             {meta.length ? <span className="block text-[12.5px] text-dark-text/75">{meta.join(" · ")}</span> : null}
-          </Link>,
+          </div>,
         )}
       </>
     );
@@ -219,9 +223,7 @@ function TelaDaPublicacao({
     // Sem foto: o cartão gerado já é o treino, em letra grande.
     conteudo = (
       <>
-        <Link
-          href={detalhe}
-          aria-label={`${p.titulo}. ${t.feed.verTreino}`}
+        <div
           className="absolute inset-0 flex flex-col justify-center bg-radial-[at_20%_10%] from-brand-on-dark via-brand to-dark-bg px-5 pt-[calc(64px+env(safe-area-inset-top))] pr-[84px] pb-[150px]"
         >
           <span className="text-[13px] font-semibold text-dark-text/80">{t.feed.semFoto}</span>
@@ -232,7 +234,7 @@ function TelaDaPublicacao({
             </span>
           ) : null}
           <ListaDeExercicios p={p} t={t} f={f} max={EXERCICIOS_SEM_FOTO} grande />
-        </Link>
+        </div>
         {rodape(null)}
       </>
     );
@@ -261,6 +263,8 @@ function TelaDaPublicacao({
         </div>
         <BotaoCurtir publicacaoId={p.id} curtiEu={p.curtiEu} curtidas={p.curtidas} trilho />
         <BotaoDosComentarios publicacaoId={p.id} total={p.comentarios} trilho />
+        {/* Editar e excluir moram aqui desde que a página da publicação saiu (18/12). */}
+        {p.minha ? <AcoesDaPublicacao publicacaoId={p.id} escuro /> : null}
       </div>
     </article>
   );
@@ -323,14 +327,12 @@ function FichaDoTreino({
   f,
   meta,
   pontos,
-  detalhe,
 }: {
   p: Dados;
   t: TextosDaRede;
   f: Formatos;
   meta: (string | null)[];
   pontos: React.ReactNode;
-  detalhe: string;
 }) {
   return (
     <div className="absolute inset-0 bg-dark-bg">
@@ -367,14 +369,6 @@ function FichaDoTreino({
             </li>
           ))}
         </ol>
-
-        <Link
-          href={detalhe}
-          className="mt-4 inline-flex min-h-11 items-center gap-1 text-[14px] font-semibold text-dark-text/85 hover:text-dark-text"
-        >
-          {t.feed.abrirPublicacao}
-          <ChevronRight aria-hidden size={16} />
-        </Link>
       </div>
     </div>
   );

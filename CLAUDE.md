@@ -503,6 +503,19 @@ Provar que funciona sem o Otávio ler código:
   virava branco por cima da foto; `html:has([data-tela-cheia])` pinta o fundo de escuro
   enquanto o feed (ou o esqueleto dele) está na tela. **Regra: tela escura de ponta a
   ponta leva `data-tela-cheia`.**
+- **[2026-12-18, pedido do Otávio]** **A página de uma publicação só saiu: a publicação
+  vive no feed e no perfil.** `/app/p/<id>` virou **redirecionamento para o perfil de
+  quem postou** (`usuarioDoAutor`, pelo RLS: o que não se pode ver cai no "não
+  encontrado") — há link salvo e WhatsApp apontando para lá; `/app/p/<id>/editar`
+  continua, é a edição. O que morava na página foi para onde a publicação aparece: o
+  **⋮ de Editar / Excluir** (`AcoesDaPublicacao`, em `components/rede/`) fica no
+  **trilho do feed** (variante `escuro`) e no **cabeçalho do cartão** do perfil e do
+  grupo, no lugar do "Seguir"; o **"Publicado! +N pontos"** virou um aviso no feed
+  (`/app?pontos=N`, `AvisoDePontos`, que tira o `?pontos` da barra de endereço na hora).
+  Publicar e editar voltam ao feed; excluir não redireciona, a tela redesenha sem a
+  publicação. Sem página para onde levar um "+N", o **cartão mostra todos os
+  exercícios**; a foto, o título e o extrato de pontos deixaram de ser links. A ficha do
+  carrossel perdeu o "Abrir a publicação".
 - **[2026-12-14, do teste de cadastro]** **O cadastro falhou com "Não conseguimos
   enviar o e-mail agora", e a causa é a Hostinger, não o código.** O log de auth do
   Supabase traz o erro do SMTP: `553 5.7.1 <contato@repsclub.com.br>: Sender address

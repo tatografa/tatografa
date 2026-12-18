@@ -9,12 +9,10 @@ import type { TextosDaRede } from "@/lib/i18n/rede";
 import { plural, preencher } from "@/lib/i18n/texto";
 import type { CartaoDaPublicacao as Dados } from "@/lib/queries/rede";
 
+import { AcoesDaPublicacao } from "./acoes-da-publicacao";
 import { BotaoCurtir } from "./botao-curtir";
 import { BotaoSeguir } from "./botao-seguir";
 import { BotaoDosComentarios } from "./comentarios";
-
-/** Quantos exercícios o cartão do feed mostra antes do "+N". O detalhe mostra todos. */
-const EXERCICIOS_NO_CARTAO = 3;
 
 /**
  * Uma publicação no feed, no perfil e no explorar. Componente servidor: só o
@@ -29,15 +27,12 @@ export function CartaoDaPublicacao({
   p,
   t,
   f,
-  completo = false,
   prioridade = false,
   mostrarSeguir = true,
 }: {
   p: Dados;
   t: TextosDaRede;
   f: Formatos;
-  /** Na página da publicação: todos os exercícios e todas as séries. */
-  completo?: boolean;
   /**
    * O primeiro cartão da tela: a foto dele é a maior coisa acima da dobra, e
    * esperar o carregamento preguiçoso atrasa justamente o que se vê primeiro.
@@ -47,11 +42,13 @@ export function CartaoDaPublicacao({
   /**
    * O botão "Seguindo"/"+ Seguir" ao lado do autor. Sai no perfil da própria
    * pessoa, onde o cabeçalho já tem o botão e repetir em cada cartão é ruído.
+   * Na publicação da própria pessoa o lugar é do ⋮ (Editar / Excluir).
    */
   mostrarSeguir?: boolean;
 }) {
-  const exercicios = completo ? p.exercicios : p.exercicios.slice(0, EXERCICIOS_NO_CARTAO);
-  const resto = p.exercicios.length - exercicios.length;
+  // Todos os exercícios: desde 18/12 não há página da publicação para onde
+  // levar um "+N" — o cartão é a publicação inteira fora do feed.
+  const exercicios = p.exercicios;
   const series = totalDeSeries(p.exercicios);
   const meta = [
     p.duracaoMin ? f.duracao(p.duracaoMin) : null,
@@ -75,7 +72,9 @@ export function CartaoDaPublicacao({
             </span>
           </span>
         </Link>
-        {mostrarSeguir && !p.minha ? (
+        {p.minha ? (
+          <AcoesDaPublicacao publicacaoId={p.id} />
+        ) : mostrarSeguir ? (
           <BotaoSeguir perfilId={p.autor.id} sigo={p.sigoAutor} pilula nome={p.autor.usuario} />
         ) : null}
       </header>
@@ -102,7 +101,7 @@ export function CartaoDaPublicacao({
         </ul>
       ) : null}
 
-      <Link href={`/app/p/${p.id}`} className="block px-4 pt-3 pb-3">
+      <div className="px-4 pt-3 pb-3">
         <div className="flex items-start justify-between gap-3">
           <h2 className="min-w-0 text-[17px] font-extrabold tracking-[-0.01em] text-ink">{p.titulo}</h2>
           {p.pontos ? (
@@ -112,7 +111,7 @@ export function CartaoDaPublicacao({
           ) : null}
         </div>
         {meta.length ? <p className="mt-0.5 text-[13px] text-ink-3">{meta.join(" · ")}</p> : null}
-      </Link>
+      </div>
 
       {p.fotoUrl && p.video ? (
         // O vídeo fica fora do link: os controles dele (tocar, som, tela
@@ -129,7 +128,7 @@ export function CartaoDaPublicacao({
           />
         </div>
       ) : p.fotoUrl ? (
-        <Link href={`/app/p/${p.id}`} className="block bg-canvas-sunken">
+        <div className="bg-canvas-sunken">
           {/* eslint-disable-next-line @next/next/no-img-element -- URL assinada de bucket privado */}
           <img
             src={p.fotoUrl}
@@ -139,7 +138,7 @@ export function CartaoDaPublicacao({
             fetchPriority={prioridade ? "high" : "auto"}
             decoding="async"
           />
-        </Link>
+        </div>
       ) : null}
 
       {exercicios.length ? (
@@ -161,32 +160,9 @@ export function CartaoDaPublicacao({
                       .join(" · ")}
                   </span>
                 </div>
-                {completo && e.series.length ? (
-                  <ol className="mt-1.5 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-[13px] text-ink-2 tabular-nums">
-                    {e.series.map((s, j) => (
-                      <li key={j} className="contents">
-                        <span className="text-ink-4">
-                          {t.publicacao.serie} {j + 1}
-                        </span>
-                        <span>
-                          {[s.cargaKg != null ? f.carga(s.cargaKg) : null, s.repeticoes != null ? `${s.repeticoes} ${t.publicacao.reps}` : null]
-                            .filter(Boolean)
-                            .join(" × ") || "—"}
-                        </span>
-                      </li>
-                    ))}
-                  </ol>
-                ) : null}
               </li>
             );
           })}
-          {resto > 0 ? (
-            <li className="py-2.5">
-              <Link href={`/app/p/${p.id}`} className="text-[13px] font-semibold text-ink-3 hover:text-ink">
-                +{plural(resto, t.publicacao.exercicios)}
-              </Link>
-            </li>
-          ) : null}
         </ul>
       ) : null}
 

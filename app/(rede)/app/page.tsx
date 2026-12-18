@@ -12,7 +12,18 @@ import { lerFeed } from "@/lib/queries/rede";
  */
 export default async function Feed({ searchParams }: PageProps<"/app">) {
   const eu = await exigirUsuario();
-  const aba = (await searchParams).aba === "seguindo" ? "seguindo" : "paraVoce";
+  const busca = await searchParams;
+  const aba = busca.aba === "seguindo" ? "seguindo" : "paraVoce";
+  // Logo depois de publicar: quanto rendeu (era a página da publicação que dizia).
+  const pontos = typeof busca.pontos === "string" ? Number(busca.pontos) : NaN;
   const [{ t, f }, publicacoes] = await Promise.all([textosDaRede(), lerFeed(eu.id, aba)]);
-  return <FeedEmTelaCheia publicacoes={publicacoes} aba={aba} t={t} f={f} />;
+  return (
+    <FeedEmTelaCheia
+      publicacoes={publicacoes}
+      aba={aba}
+      pontosRecentes={Number.isInteger(pontos) && pontos >= 0 && pontos <= 100 ? pontos : null}
+      t={t}
+      f={f}
+    />
+  );
 }

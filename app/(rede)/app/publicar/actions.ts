@@ -212,7 +212,9 @@ export async function publicar(_anterior: EstadoDaPublicacao, formData: FormData
   // O feed, o perfil e os pontos guardados no navegador (staleTimes) não podem
   // voltar sem a publicação nova.
   revalidatePath("/app", "layout");
-  redirect(`/app/p/${resultado.id}?pontos=${resultado.pontos}`);
+  // De volta ao feed, onde a publicação nova vem primeiro; `?pontos=` faz o
+  // feed dizer quanto ela rendeu (`AvisoDePontos`).
+  redirect(`/app?pontos=${resultado.pontos}`);
 }
 
 /**
@@ -286,5 +288,5 @@ export async function editarPublicacao(_anterior: EstadoDaPublicacao, formData: 
   }
 
   revalidatePath("/app", "layout");
-  redirect(`/app/p/${id}`);
+  redirect("/app");
 }

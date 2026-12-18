@@ -57,7 +57,6 @@ export type TextosDaRede = {
     verGrupos: string;
     seguindoVazio: string;
     seguindoVazioApoio: string;
-    verTreino: string;
     semFoto: string;
     ligarSom: string;
     desligarSom: string;
@@ -70,7 +69,6 @@ export type TextosDaRede = {
     paginaMidia: string;
     paginaFicha: string;
     emGrupos: Plural;
-    abrirPublicacao: string;
   };
   publicacao: {
     curtir: string;
@@ -392,7 +390,6 @@ const pt: TextosDaRede = {
     verGrupos: "Ver desafios",
     seguindoVazio: "Ninguém que você segue postou ainda",
     seguindoVazioApoio: "Aqui aparecem os seus treinos, os de quem você segue e os dos seus grupos.",
-    verTreino: "Ver o treino completo",
     semFoto: "Treino sem foto",
     ligarSom: "Ligar o som",
     desligarSom: "Desligar o som",
@@ -405,7 +402,6 @@ const pt: TextosDaRede = {
     paginaMidia: "Foto ou vídeo",
     paginaFicha: "Ficha do treino",
     emGrupos: { um: "Registrado em {n} grupo", outros: "Registrado em {n} grupos" },
-    abrirPublicacao: "Abrir a publicação",
   },
   publicacao: {
     curtir: "Curtir",
@@ -727,7 +723,6 @@ const en: TextosDaRede = {
     verGrupos: "See challenges",
     seguindoVazio: "Nobody you follow has posted yet",
     seguindoVazioApoio: "Your workouts, those of people you follow and those of your groups show up here.",
-    verTreino: "See the full workout",
     semFoto: "Workout without a photo",
     ligarSom: "Turn sound on",
     desligarSom: "Turn sound off",
@@ -740,7 +735,6 @@ const en: TextosDaRede = {
     paginaMidia: "Photo or video",
     paginaFicha: "Workout log",
     emGrupos: { um: "Logged in {n} group", outros: "Logged in {n} groups" },
-    abrirPublicacao: "Open the post",
   },
   publicacao: {
     curtir: "Like",
@@ -1062,7 +1056,6 @@ const es: TextosDaRede = {
     verGrupos: "Ver desafíos",
     seguindoVazio: "Nadie a quien sigues ha publicado todavía",
     seguindoVazioApoio: "Aquí aparecen tus entrenamientos, los de quienes sigues y los de tus grupos.",
-    verTreino: "Ver el entrenamiento completo",
     semFoto: "Entrenamiento sin foto",
     ligarSom: "Activar el sonido",
     desligarSom: "Silenciar",
@@ -1075,7 +1068,6 @@ const es: TextosDaRede = {
     paginaMidia: "Foto o video",
     paginaFicha: "Ficha del entrenamiento",
     emGrupos: { um: "Registrado en {n} grupo", outros: "Registrado en {n} grupos" },
-    abrirPublicacao: "Abrir la publicación",
   },
   publicacao: {
     curtir: "Me gusta",

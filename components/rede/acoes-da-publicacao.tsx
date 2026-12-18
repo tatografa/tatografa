@@ -5,15 +5,22 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 
 import { apagarPublicacao } from "@/app/(rede)/app/actions";
-import { useRede } from "@/components/rede/provedor";
 import { Button, Dialog, classesDeBotao } from "@/components/ui";
+import { cn } from "@/lib/utils";
+
+import { useRede } from "./provedor";
 
 /**
  * O ⋮ da publicação (só do dono), no padrão do Instagram: abre um menu com
  * Editar e Excluir. Excluir pede confirmação e diz o que some — inclusive os
  * pontos, que o banco estorna.
+ *
+ * Desde 18/12 não existe mais a página de uma publicação só (pedido do
+ * Otávio: a publicação vive no feed e no perfil), então o ⋮ mora onde ela
+ * aparece: no trilho do feed em tela cheia (`escuro`) e no cabeçalho do
+ * cartão do perfil e do grupo.
  */
-export function AcoesDaPublicacao({ publicacaoId }: { publicacaoId: string }) {
+export function AcoesDaPublicacao({ publicacaoId, escuro = false }: { publicacaoId: string; escuro?: boolean }) {
   const { t } = useRede();
   const [menu, setMenu] = useState(false);
   const [confirmar, setConfirmar] = useState(false);
@@ -26,9 +33,12 @@ export function AcoesDaPublicacao({ publicacaoId }: { publicacaoId: string }) {
         aria-label={t.publicacao.acoes}
         aria-haspopup="dialog"
         onClick={() => setMenu(true)}
-        className="flex size-11 shrink-0 items-center justify-center rounded-full text-ink-2 transition hover:bg-canvas-sunken hover:text-ink"
+        className={cn(
+          "flex size-11 shrink-0 items-center justify-center rounded-full transition",
+          escuro ? "text-dark-text drop-shadow" : "text-ink-2 hover:bg-canvas-sunken hover:text-ink",
+        )}
       >
-        <MoreVertical aria-hidden size={22} />
+        <MoreVertical aria-hidden size={escuro ? 28 : 22} />
       </button>
 
       <Dialog aberto={menu} aoFechar={() => setMenu(false)} titulo={t.publicacao.acoes}>
