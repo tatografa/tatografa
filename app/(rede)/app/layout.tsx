@@ -1,3 +1,4 @@
+import { AjusteDaTela } from "@/components/rede/ajuste-da-tela";
 import { AvisoDeOffline } from "@/components/rede/aviso-de-offline";
 import { BottomNav } from "@/components/rede/bottom-nav";
 import { ProvedorDaRede } from "@/components/rede/provedor";
@@ -50,6 +51,7 @@ export default async function LayoutDaRede({ children }: Readonly<{ children: Re
   return (
     <ProvedorDaRede idioma={idioma} textos={t}>
       <div lang={langDe(idioma)} className="min-h-dvh bg-canvas">
+        <AjusteDaTela />
         <AvisoDeOffline />
         {/* 80px embaixo: a barra do menu (56) e folga (24); o feed em tela cheia tem a moldura dele.
             Em cima, a altura da barra de status: instalado na tela inicial o app roda

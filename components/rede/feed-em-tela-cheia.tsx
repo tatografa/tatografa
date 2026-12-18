@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 import { BotaoCurtir } from "./botao-curtir";
 import { BotaoSeguir } from "./botao-seguir";
 import { BotaoDosComentarios } from "./comentarios";
+import { FotoDoFeed } from "./foto-do-feed";
 import { VideoDoFeed } from "./video-do-feed";
 
 export type AbaDoFeed = "paraVoce" | "seguindo";
@@ -48,7 +49,7 @@ export function FeedEmTelaCheia({
   f: Formatos;
 }) {
   return (
-    <main className="fixed inset-x-0 top-0 bottom-[calc(56px+env(safe-area-inset-bottom))] mx-auto w-full max-w-[480px] bg-dark-bg text-dark-text">
+    <main className="fixed inset-x-0 top-0 bottom-[calc(56px+env(safe-area-inset-bottom)-var(--folga-ios,0px))] mx-auto w-full max-w-[480px] bg-dark-bg text-dark-text">
       <h1 className="sr-only">{t.feed.titulo}</h1>
       <div
         tabIndex={0}
@@ -120,28 +121,11 @@ function TelaDaPublicacao({
           <VideoDoFeed src={p.fotoUrl} />
         </div>
       ) : p.fotoUrl ? (
-        // A foto inteira, sem corte (foto deitada cortada em 9:16 perde a cabeça
-        // de quem posa), por cima de uma cópia dela ampliada e desfocada que
-        // preenche as bordas. As duas são o mesmo endereço: baixa uma vez só.
-        // O toque abre a publicação; o link de verdade, com nome, é o do treino.
+        // Foto em pé preenche a tela; deitada vai inteira, por cima de uma cópia
+        // desfocada que preenche as bordas (`FotoDoFeed`). O toque abre a
+        // publicação; o link de verdade, com nome, é o do treino.
         <Link href={detalhe} tabIndex={-1} aria-hidden className="absolute inset-0 bg-dark-bg">
-          {/* eslint-disable-next-line @next/next/no-img-element -- URL assinada de bucket privado */}
-          <img
-            src={p.fotoUrl}
-            alt=""
-            className="absolute inset-0 size-full scale-110 object-cover opacity-50 blur-2xl"
-            loading={prioridade ? "eager" : "lazy"}
-            decoding="async"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element -- URL assinada de bucket privado */}
-          <img
-            src={p.fotoUrl}
-            alt=""
-            className="absolute inset-0 size-full object-contain"
-            loading={prioridade ? "eager" : "lazy"}
-            fetchPriority={prioridade ? "high" : "auto"}
-            decoding="async"
-          />
+          <FotoDoFeed src={p.fotoUrl} prioridade={prioridade} />
         </Link>
       ) : (
         <Link

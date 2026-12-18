@@ -471,6 +471,22 @@ Provar que funciona sem o Otávio ler código:
   por link — **a biblioteca do Spotify não entra**: o modo de desenvolvimento atende 5
   contas, a cota ampliada pede empresa com 250 mil usuários ativos, e as regras proíbem
   tocar música junto com foto ou vídeo.
+- **[2026-12-18, do teste no iPhone]** **Duas faixas no feed em tela cheia, e só uma era
+  defeito.** *Defeito:* às vezes o app instalado abre com a tela de layout mais curta que
+  a tela real pela altura da barra de status (59pt com Dynamic Island) — tudo que é
+  `fixed; bottom: 0` (a barra do menu e o feed) ficava suspenso, com o fundo claro
+  aparecendo embaixo. É do WebKit com `black-translucent` + `viewport-fit=cover`
+  (bugs 237961 e 236445), vem e vai, e o Chromium daqui não reproduz. `AjusteDaTela`
+  (no layout do app) **mede o sintoma**: uma sonda fixa no pé diz onde o navegador
+  acha que é o fundo, e a diferença para a altura real do aparelho vira
+  `--folga-ios`, que a barra e o feed descontam. Só no app instalado, só em telefone e
+  só até 90px; fora do defeito vale 0. **Regra: elemento novo preso ao pé da tela
+  desconta `var(--folga-ios,0px)`.** *Escolha minha que parecia defeito:* a foto ia
+  inteira (`contain`), e a foto em pé do celular (3:4) numa tela quase 9:20 deixava
+  faixas desfocadas em cima e embaixo. Agora **foto e vídeo em pé preenchem a tela**
+  (`cover`, corta um pouco dos lados) e **deitados vão inteiros** sobre a cópia
+  desfocada; quem decide é o tamanho real do arquivo ao carregar (`marcarForma`, um
+  `data-forma` no elemento, sem estado do React).
 - **[2026-12-14, do teste de cadastro]** **O cadastro falhou com "Não conseguimos
   enviar o e-mail agora", e a causa é a Hostinger, não o código.** O log de auth do
   Supabase traz o erro do SMTP: `553 5.7.1 <contato@repsclub.com.br>: Sender address

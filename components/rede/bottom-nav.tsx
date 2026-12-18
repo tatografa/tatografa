@@ -49,7 +49,8 @@ const ICONES: Record<Rotulo, typeof House> = {
  * seguidores novos. O nome do link diz o número ao leitor de tela.
  *
  * Altura: 56px mais a área segura de baixo. O layout do app e o feed em tela
- * cheia contam com esse número.
+ * cheia contam com esse número. O `--folga-ios` desconta o defeito do iPhone
+ * que às vezes suspende o que é fixo no pé da tela (`AjusteDaTela`).
  */
 export function BottomNav({
   usuario,
@@ -88,7 +89,7 @@ export function BottomNav({
   return (
     <nav
       aria-label={t.nav.rotulo}
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-dark-border bg-dark-bg pb-[env(safe-area-inset-bottom)]"
+      className="fixed inset-x-0 bottom-[calc(var(--folga-ios,0px)*-1)] z-30 border-t border-dark-border bg-dark-bg pb-[env(safe-area-inset-bottom)]"
     >
       <ul className="relative mx-auto grid h-14 max-w-[480px] grid-cols-5">
         {indice >= 0 ? (
