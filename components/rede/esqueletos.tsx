@@ -25,10 +25,19 @@ function Bloco({ className }: { className?: string }) {
 }
 
 /** A moldura comum: anuncia "Carregando…" uma vez e marca a região como ocupada. */
-function Tela({ children, className }: { children: React.ReactNode; className?: string }) {
+function Tela({
+  children,
+  className,
+  telaCheia = false,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  /** O feed em tela cheia: o fundo da página fica escuro junto (ver `globals.css`). */
+  telaCheia?: boolean;
+}) {
   const { t } = useRede();
   return (
-    <main aria-busy="true" className={className}>
+    <main aria-busy="true" data-tela-cheia={telaCheia || undefined} className={className}>
       <p role="status" className="sr-only">
         {t.carregando}
       </p>
@@ -91,7 +100,7 @@ export function FeedEsqueleto() {
   // A forma do feed em tela cheia: fundo escuro, as abas no alto, o treino
   // embaixo e o trilho de ações à direita.
   return (
-    <Tela className="fixed inset-x-0 top-0 bottom-[calc(56px+env(safe-area-inset-bottom)-var(--folga-ios,0px))] mx-auto w-full max-w-[480px] bg-dark-bg">
+    <Tela telaCheia className="fixed inset-x-0 top-0 bottom-[calc(56px+env(safe-area-inset-bottom)-var(--folga-ios,0px))] mx-auto w-full max-w-[480px] bg-dark-bg">
       <div className="flex justify-center gap-5 pt-[calc(16px+env(safe-area-inset-top))]">
         <span className="h-4 w-16 animate-pulse rounded-full bg-dark-elev" />
         <span className="h-4 w-16 animate-pulse rounded-full bg-dark-elev" />

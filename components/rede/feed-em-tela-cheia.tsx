@@ -1,4 +1,4 @@
-import { Search, Users } from "lucide-react";
+import { ChevronRight, ChevronUp, Search, Users } from "lucide-react";
 import Link from "next/link";
 
 import { Avatar } from "@/components/avatar";
@@ -12,14 +12,14 @@ import { cn } from "@/lib/utils";
 
 import { BotaoCurtir } from "./botao-curtir";
 import { BotaoSeguir } from "./botao-seguir";
+import { CarrosselDoTreino } from "./carrossel-do-treino";
 import { BotaoDosComentarios } from "./comentarios";
 import { FotoDoFeed } from "./foto-do-feed";
 import { VideoDoFeed } from "./video-do-feed";
 
 export type AbaDoFeed = "paraVoce" | "seguindo";
 
-/** Quantos exercícios vão por cima da foto. O cartão gerado (sem foto) tem a tela inteira e mostra mais. */
-const EXERCICIOS_NA_FOTO = 3;
+/** Quantos exercícios o cartão gerado (sem foto) mostra. Com foto, a ficha é a 2ª página do carrossel. */
 const EXERCICIOS_SEM_FOTO = 6;
 
 /**
@@ -30,12 +30,17 @@ const EXERCICIOS_SEM_FOTO = 6;
  * uma coluna de até 480px no centro.
  *
  * Componente servidor. Cliente só o que reage ao toque: curtir, comentar,
- * seguir e o vídeo (que toca sozinho só quando está na tela).
+ * seguir, o vídeo (que toca sozinho só quando está na tela) e o carrossel.
  *
- * **O treino vai por cima da mídia, desenhado pela tela** — nome, duração,
- * pontos e os exercícios mais pesados —, não gravado na imagem: assim ele se
- * traduz, o leitor de tela lê e uma edição aparece na hora. Quem posta sem foto
- * ganha um cartão gerado com o treino em letra grande, em vez de uma tabela.
+ * **Foto ou vídeo com treino vira carrossel** (18/12): a capa é a mídia limpa,
+ * com o nome do treino numa linha que leva à ficha, e a segunda página é a
+ * ficha série a série. O treino é desenhado pela tela, não gravado na imagem:
+ * assim ele se traduz, o leitor de tela lê e uma edição aparece na hora. Quem
+ * posta sem foto ganha um cartão gerado com o treino em letra grande.
+ *
+ * `data-tela-cheia` pinta o fundo da página de escuro enquanto o feed está na
+ * tela (`globals.css`): o iOS tinge a faixa atrás do relógio com a cor de
+ * fundo da página, e o cinza-claro do app virava uma névoa branca no topo.
  */
 export function FeedEmTelaCheia({
   publicacoes,
@@ -49,7 +54,7 @@ export function FeedEmTelaCheia({
   f: Formatos;
 }) {
   return (
-    <main className="fixed inset-x-0 top-0 bottom-[calc(56px+env(safe-area-inset-bottom)-var(--folga-ios,0px))] mx-auto w-full max-w-[480px] bg-dark-bg text-dark-text">
+    <main data-tela-cheia className="fixed inset-x-0 top-0 bottom-[calc(56px+env(safe-area-inset-bottom)-var(--folga-ios,0px))] mx-auto w-full max-w-[480px] bg-dark-bg text-dark-text">
       <h1 className="sr-only">{t.feed.titulo}</h1>
       <div
         tabIndex={0}
@@ -110,24 +115,110 @@ function TelaDaPublicacao({
     p.exercicios.length ? plural(p.exercicios.length, t.publicacao.exercicios) : null,
     series ? plural(series, t.publicacao.series) : null,
   ].filter(Boolean);
-  const temMidia = Boolean(p.fotoUrl);
   const detalhe = `/app/p/${p.id}`;
+  const pontos = p.pontos ? (
+    <span className="mt-0.5 shrink-0 rounded-pill bg-brand px-2 py-0.5 font-mono text-[11px] font-bold tracking-[0.04em]">
+      {preencher(t.publicacao.rendeu, { n: p.pontos })}
+    </span>
+  ) : null;
 
-  return (
-    <article aria-label={`${p.autor.nome}: ${p.titulo}`} className="relative h-full snap-start snap-always overflow-hidden">
-      {/* A mídia, ou o cartão gerado quando não há foto. */}
-      {p.fotoUrl && p.video ? (
-        <div className="absolute inset-0 bg-dark-bg">
-          <VideoDoFeed src={p.fotoUrl} />
-        </div>
-      ) : p.fotoUrl ? (
-        // Foto em pé preenche a tela; deitada vai inteira, por cima de uma cópia
-        // desfocada que preenche as bordas (`FotoDoFeed`). O toque abre a
-        // publicação; o link de verdade, com nome, é o do treino.
-        <Link href={detalhe} tabIndex={-1} aria-hidden className="absolute inset-0 bg-dark-bg">
-          <FotoDoFeed src={p.fotoUrl} prioridade={prioridade} />
+  // Quem postou, os grupos e a legenda: embaixo, à esquerda do trilho.
+  const rodape = (resumo: React.ReactNode) => (
+    <div className="absolute inset-x-0 bottom-0 z-10 space-y-2 pr-[76px] pb-4 pl-4">
+      <GruposDoRegistro grupos={p.grupos} t={t} />
+      <p className="text-[14px] drop-shadow">
+        <Link href={`/app/u/${p.autor.usuario}`} className="font-bold">
+          {p.autor.nome}
         </Link>
-      ) : (
+        <span className="text-dark-text/75"> · {f.quando(p.criadaEm)}</span>
+      </p>
+      {resumo}
+      {p.legenda ? <p className="line-clamp-2 text-[14px] leading-snug whitespace-pre-line drop-shadow">{p.legenda}</p> : null}
+    </div>
+  );
+
+  // Sombra embaixo: o texto branco precisa de contraste sobre qualquer foto.
+  const sombra = (
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-dark-bg/85 via-dark-bg/35 to-transparent" />
+  );
+
+  const midia = p.fotoUrl ? (
+    p.video ? (
+      <div className="absolute inset-0 bg-dark-bg">
+        <VideoDoFeed src={p.fotoUrl} />
+      </div>
+    ) : (
+      // Foto em pé preenche a tela; deitada vai inteira, por cima de uma cópia
+      // desfocada que preenche as bordas (`FotoDoFeed`). O toque abre a
+      // publicação; o link de verdade, com nome, é o do resumo.
+      <Link href={detalhe} tabIndex={-1} aria-hidden className="absolute inset-0 bg-dark-bg">
+        <FotoDoFeed src={p.fotoUrl} prioridade={prioridade} />
+      </Link>
+    )
+  ) : null;
+
+  let conteudo: React.ReactNode;
+  if (midia && p.exercicios.length) {
+    // Foto ou vídeo com treino: carrossel. A capa fica limpa — o nome do treino
+    // numa linha, que leva à ficha —, e a ficha é a segunda página.
+    conteudo = (
+      <CarrosselDoTreino
+        capa={
+          <>
+            {midia}
+            {sombra}
+            {rodape(
+              <button
+                type="button"
+                data-ir-ficha
+                className="flex w-full items-center gap-3 rounded-[14px] bg-dark-bg/55 px-3 py-2 text-left backdrop-blur-md"
+              >
+                {/* Os pontos vão na linha de baixo, em texto: a pílula ao lado do nome
+                    cortava o nome do treino na largura do celular. */}
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[15px] font-extrabold tracking-[-0.01em]">{p.titulo}</span>
+                  <span className="block truncate text-[12.5px] text-dark-text/75">
+                    {meta.join(" · ")}
+                    {p.pontos ? (
+                      <span className="font-bold text-brand-on-dark">
+                        {meta.length ? " · " : ""}
+                        {preencher(t.publicacao.rendeu, { n: p.pontos })}
+                      </span>
+                    ) : null}
+                  </span>
+                </span>
+                <span className="flex shrink-0 items-center gap-0.5 text-[13px] font-semibold">
+                  {t.feed.verFicha}
+                  <ChevronRight aria-hidden size={16} strokeWidth={2.5} />
+                </span>
+              </button>,
+            )}
+          </>
+        }
+        ficha={<FichaDoTreino p={p} t={t} f={f} meta={meta} pontos={pontos} detalhe={detalhe} />}
+      />
+    );
+  } else if (midia) {
+    // Foto ou vídeo sem exercício: só a capa, e o resumo leva à publicação.
+    conteudo = (
+      <>
+        {midia}
+        {sombra}
+        {rodape(
+          <Link href={detalhe} className="block rounded-[14px] bg-dark-bg/55 px-3 py-2 backdrop-blur-md">
+            <span className="flex items-start justify-between gap-2">
+              <span className="min-w-0 truncate text-[15px] font-extrabold tracking-[-0.01em]">{p.titulo}</span>
+              {pontos}
+            </span>
+            {meta.length ? <span className="block text-[12.5px] text-dark-text/75">{meta.join(" · ")}</span> : null}
+          </Link>,
+        )}
+      </>
+    );
+  } else {
+    // Sem foto: o cartão gerado já é o treino, em letra grande.
+    conteudo = (
+      <>
         <Link
           href={detalhe}
           aria-label={`${p.titulo}. ${t.feed.verTreino}`}
@@ -142,59 +233,17 @@ function TelaDaPublicacao({
           ) : null}
           <ListaDeExercicios p={p} t={t} f={f} max={EXERCICIOS_SEM_FOTO} grande />
         </Link>
-      )}
+        {rodape(null)}
+      </>
+    );
+  }
 
-      {/* Sombra embaixo: o texto branco precisa de contraste sobre qualquer foto.
-          O cartão gerado já escurece embaixo, e a sombra apagaria a lista dele. */}
-      {temMidia ? (
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-dark-bg/90 via-dark-bg/45 to-transparent" />
-      ) : null}
+  return (
+    <article aria-label={`${p.autor.nome}: ${p.titulo}`} className="relative h-full snap-start snap-always overflow-hidden">
+      {conteudo}
 
-      <div className="absolute inset-x-0 bottom-0 z-10 space-y-2 pr-[76px] pb-4 pl-4">
-        {p.grupos.length ? (
-          <ul className="flex flex-wrap gap-1.5">
-            {p.grupos.map((g) => (
-              <li key={g.id}>
-                <Link
-                  href={`/app/grupos/${g.id}`}
-                  aria-label={preencher(t.publicacao.noGrupo, { nome: g.nome })}
-                  className="inline-flex min-h-8 max-w-full items-center gap-1.5 rounded-pill bg-dark-bg/55 px-2.5 text-[12.5px] font-semibold text-dark-text backdrop-blur-sm"
-                >
-                  <Users aria-hidden size={14} className="shrink-0" />
-                  <span className="truncate">{g.nome}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-
-        <p className="text-[14px] drop-shadow">
-          <Link href={`/app/u/${p.autor.usuario}`} className="font-bold">
-            {p.autor.nome}
-          </Link>
-          <span className="text-dark-text/75"> · {f.quando(p.criadaEm)}</span>
-        </p>
-
-        {temMidia ? (
-          <Link href={detalhe} className="block rounded-[16px] bg-dark-bg/60 px-3 py-2.5 backdrop-blur-md">
-            <span className="flex items-start justify-between gap-3">
-              <span className="min-w-0 text-[16px] font-extrabold tracking-[-0.01em]">{p.titulo}</span>
-              {p.pontos ? (
-                <span className="mt-0.5 shrink-0 rounded-pill bg-brand px-2 py-0.5 font-mono text-[11px] font-bold tracking-[0.04em]">
-                  {preencher(t.publicacao.rendeu, { n: p.pontos })}
-                </span>
-              ) : null}
-            </span>
-            {meta.length ? <span className="block text-[12.5px] text-dark-text/75">{meta.join(" · ")}</span> : null}
-            <ListaDeExercicios p={p} t={t} f={f} max={EXERCICIOS_NA_FOTO} />
-            <span className="sr-only">{t.feed.verTreino}</span>
-          </Link>
-        ) : null}
-
-        {p.legenda ? <p className="line-clamp-2 text-[14px] leading-snug whitespace-pre-line drop-shadow">{p.legenda}</p> : null}
-      </div>
-
-      {/* O trilho da direita: quem postou (e seguir), curtir e comentar. */}
+      {/* O trilho da direita: quem postou (e seguir), curtir e comentar. Fica
+          parado por cima das duas páginas do carrossel. */}
       <div className="absolute right-2 bottom-4 z-10 flex flex-col items-center gap-3">
         <div className="relative mb-4">
           <Link href={`/app/u/${p.autor.usuario}`} aria-label={preencher(t.feed.perfilDe, { nome: p.autor.nome })} className="block">
@@ -214,6 +263,120 @@ function TelaDaPublicacao({
         <BotaoDosComentarios publicacaoId={p.id} total={p.comentarios} trilho />
       </div>
     </article>
+  );
+}
+
+/**
+ * Os grupos em que o registro entrou, numa pílula só. Com um grupo, a pílula
+ * é o link para ele. Com mais, mostra o primeiro e "+N", e o toque abre a
+ * lista por cima (`<details>`: sem JavaScript, Esc e o leitor de tela de
+ * graça) — duas ou três pílulas empilhadas cobriam a foto (18/12).
+ */
+function GruposDoRegistro({ grupos, t }: { grupos: Dados["grupos"]; t: TextosDaRede }) {
+  if (!grupos.length) return null;
+  const pilula =
+    "inline-flex min-h-8 max-w-full items-center gap-1.5 rounded-pill bg-dark-bg/55 px-2.5 text-[12.5px] font-semibold text-dark-text backdrop-blur-sm";
+  if (grupos.length === 1) {
+    const [g] = grupos;
+    return (
+      <Link href={`/app/grupos/${g.id}`} aria-label={preencher(t.publicacao.noGrupo, { nome: g.nome })} className={pilula}>
+        <Users aria-hidden size={14} className="shrink-0" />
+        <span className="truncate">{g.nome}</span>
+      </Link>
+    );
+  }
+  return (
+    <details className="group relative w-fit max-w-full">
+      <summary className={cn(pilula, "cursor-pointer list-none [&::-webkit-details-marker]:hidden")}>
+        <Users aria-hidden size={14} className="shrink-0" />
+        <span className="sr-only">{plural(grupos.length, t.feed.emGrupos)}:</span>
+        <span className="max-w-[160px] truncate">{grupos[0].nome}</span>
+        <span className="rounded-pill bg-dark-text/15 px-1.5 tabular-nums">+{grupos.length - 1}</span>
+        <ChevronUp aria-hidden size={14} className="shrink-0 transition group-open:rotate-180" />
+      </summary>
+      <ul className="absolute bottom-full left-0 z-20 mb-2 w-max max-w-[260px] rounded-[14px] bg-dark-elev p-1 shadow-menu">
+        {grupos.map((g) => (
+          <li key={g.id}>
+            <Link
+              href={`/app/grupos/${g.id}`}
+              className="flex min-h-11 items-center gap-2 rounded-[10px] px-3 text-[14px] font-semibold text-dark-text hover:bg-dark-text/10"
+            >
+              <Users aria-hidden size={15} className="shrink-0 text-dark-muted" />
+              <span className="truncate">{g.nome}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
+/**
+ * A segunda página do carrossel: o treino série a série. A foto continua ali
+ * atrás, desfocada e escura, para a ficha não parecer outra publicação. Se o
+ * treino for longo, a ficha rola por dentro; no fim dela, o arrasto segue
+ * para a publicação seguinte.
+ */
+function FichaDoTreino({
+  p,
+  t,
+  f,
+  meta,
+  pontos,
+  detalhe,
+}: {
+  p: Dados;
+  t: TextosDaRede;
+  f: Formatos;
+  meta: (string | null)[];
+  pontos: React.ReactNode;
+  detalhe: string;
+}) {
+  return (
+    <div className="absolute inset-0 bg-dark-bg">
+      {p.fotoUrl && !p.video ? (
+        // eslint-disable-next-line @next/next/no-img-element -- URL assinada de bucket privado
+        <img src={p.fotoUrl} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-25 blur-2xl" loading="lazy" />
+      ) : null}
+      <div className="relative h-full overflow-y-auto pt-[calc(84px+env(safe-area-inset-top))] pr-[76px] pb-6 pl-4 [scrollbar-width:none]">
+        <p className="text-[13px] font-semibold text-dark-text/70">{t.feed.ficha}</p>
+        <div className="mt-1 flex items-start gap-2">
+          <h3 className="min-w-0 text-[24px] leading-tight font-extrabold tracking-[-0.02em] break-words">{p.titulo}</h3>
+          {pontos}
+        </div>
+        {meta.length ? <p className="mt-1 text-[13px] text-dark-text/75">{meta.join(" · ")}</p> : null}
+
+        <ol className="mt-5 space-y-2">
+          {p.exercicios.map((e, i) => (
+            <li key={i} className="rounded-[14px] bg-dark-text/[0.07] px-3 py-2.5">
+              <p className="text-[14.5px] font-semibold">{e.nome}</p>
+              {e.series.length ? (
+                <ol className="mt-1.5 flex flex-wrap gap-1.5">
+                  {e.series.map((s, j) => (
+                    <li key={j} className="rounded-[8px] bg-dark-text/10 px-2 py-0.5 text-[13px] tabular-nums">
+                      <span className="sr-only">
+                        {t.publicacao.serie} {j + 1}:{" "}
+                      </span>
+                      {[s.cargaKg != null ? f.carga(s.cargaKg) : null, s.repeticoes != null ? `${s.repeticoes} ${t.publicacao.reps}` : null]
+                        .filter(Boolean)
+                        .join(" × ") || "—"}
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+            </li>
+          ))}
+        </ol>
+
+        <Link
+          href={detalhe}
+          className="mt-4 inline-flex min-h-11 items-center gap-1 text-[14px] font-semibold text-dark-text/85 hover:text-dark-text"
+        >
+          {t.feed.abrirPublicacao}
+          <ChevronRight aria-hidden size={16} />
+        </Link>
+      </div>
+    </div>
   );
 }
 

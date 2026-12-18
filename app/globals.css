@@ -153,6 +153,17 @@
     font-family: var(--font-sans);
   }
 
+  /*
+   * O feed em tela cheia é escuro de ponta a ponta, e o fundo da página tem de
+   * acompanhar: no app instalado o iOS tinge a faixa atrás do relógio (e a de
+   * baixo) com a cor de fundo da página, e o cinza-claro virava uma névoa
+   * branca por cima da foto (18/12).
+   */
+  html:has([data-tela-cheia]),
+  html:has([data-tela-cheia]) body {
+    background-color: var(--color-dark-bg);
+  }
+
   /* Foco visível em tudo que recebe teclado — requisito de acessibilidade. */
   :focus-visible {
     outline: 2px solid var(--color-brand);

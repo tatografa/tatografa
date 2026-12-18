@@ -487,6 +487,22 @@ Provar que funciona sem o Otávio ler código:
   (`cover`, corta um pouco dos lados) e **deitados vão inteiros** sobre a cópia
   desfocada; quem decide é o tamanho real do arquivo ao carregar (`marcarForma`, um
   `data-forma` no elemento, sem estado do React).
+- **[2026-12-18, pedido do Otávio]** **Foto ou vídeo com treino virou carrossel, os grupos
+  viraram uma pílula só, e a névoa branca do topo saiu.** *Carrossel*
+  (`CarrosselDoTreino`): a capa é a mídia limpa — quem postou, a legenda e o nome do
+  treino numa linha com "Ver treino ›" (os pontos vão nessa linha, em texto: a pílula
+  ao lado cortava o nome) — e a segunda página é a **ficha série a série**, com a foto
+  desfocada atrás. Arrastar para o lado troca de página, para cima troca de
+  publicação; duas bolinhas no alto dizem a página e levam a ela; o vídeo pausa
+  sozinho na ficha. O "Ver treino" é botão do componente servidor com `data-ir-ficha`,
+  e o clique sobe até o carrossel. Post sem foto continua o cartão gerado (já é o
+  treino); foto sem exercício fica sem carrossel. *Grupos* (`GruposDoRegistro`): um
+  grupo é a pílula de sempre; dois ou mais viram "primeiro grupo +N", e o toque abre a
+  lista por cima (`<details>`, sem JavaScript). *Névoa:* no app instalado o iOS tinge a
+  faixa atrás do relógio com a **cor de fundo da página**, e o cinza-claro do app
+  virava branco por cima da foto; `html:has([data-tela-cheia])` pinta o fundo de escuro
+  enquanto o feed (ou o esqueleto dele) está na tela. **Regra: tela escura de ponta a
+  ponta leva `data-tela-cheia`.**
 - **[2026-12-14, do teste de cadastro]** **O cadastro falhou com "Não conseguimos
   enviar o e-mail agora", e a causa é a Hostinger, não o código.** O log de auth do
   Supabase traz o erro do SMTP: `553 5.7.1 <contato@repsclub.com.br>: Sender address

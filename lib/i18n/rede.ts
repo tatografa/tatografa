@@ -64,6 +64,13 @@ export type TextosDaRede = {
     tocar: string;
     pausar: string;
     perfilDe: string;
+    verFicha: string;
+    ficha: string;
+    paginas: string;
+    paginaMidia: string;
+    paginaFicha: string;
+    emGrupos: Plural;
+    abrirPublicacao: string;
   };
   publicacao: {
     curtir: string;
@@ -392,6 +399,13 @@ const pt: TextosDaRede = {
     tocar: "Tocar o vídeo",
     pausar: "Pausar o vídeo",
     perfilDe: "Perfil de {nome}",
+    verFicha: "Ver treino",
+    ficha: "Ficha do treino",
+    paginas: "Páginas da publicação",
+    paginaMidia: "Foto ou vídeo",
+    paginaFicha: "Ficha do treino",
+    emGrupos: { um: "Registrado em {n} grupo", outros: "Registrado em {n} grupos" },
+    abrirPublicacao: "Abrir a publicação",
   },
   publicacao: {
     curtir: "Curtir",
@@ -720,6 +734,13 @@ const en: TextosDaRede = {
     tocar: "Play the video",
     pausar: "Pause the video",
     perfilDe: "{nome}'s profile",
+    verFicha: "See workout",
+    ficha: "Workout log",
+    paginas: "Post pages",
+    paginaMidia: "Photo or video",
+    paginaFicha: "Workout log",
+    emGrupos: { um: "Logged in {n} group", outros: "Logged in {n} groups" },
+    abrirPublicacao: "Open the post",
   },
   publicacao: {
     curtir: "Like",
@@ -1048,6 +1069,13 @@ const es: TextosDaRede = {
     tocar: "Reproducir el video",
     pausar: "Pausar el video",
     perfilDe: "Perfil de {nome}",
+    verFicha: "Ver entrenamiento",
+    ficha: "Ficha del entrenamiento",
+    paginas: "Páginas de la publicación",
+    paginaMidia: "Foto o video",
+    paginaFicha: "Ficha del entrenamiento",
+    emGrupos: { um: "Registrado en {n} grupo", outros: "Registrado en {n} grupos" },
+    abrirPublicacao: "Abrir la publicación",
   },
   publicacao: {
     curtir: "Me gusta",
