@@ -1549,6 +1549,17 @@ export type Database = {
         }[]
       }
       publicar_treino: { Args: { p: Json }; Returns: Json }
+      placares_dos_grupos: {
+        Args: { p_grupos: string[] }
+        Returns: {
+          dias: number
+          grupo_id: string
+          nome: string
+          perfil_id: string
+          pontos: number
+          usuario: string
+        }[]
+      }
       ranking_do_grupo: {
         Args: { p_grupo: string }
         Returns: {

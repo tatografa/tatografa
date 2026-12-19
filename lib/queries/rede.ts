@@ -41,16 +41,22 @@ export type CartaoDaPublicacao = {
   sigoAutor: boolean;
   /** Está no perfil do autor (além de, ou em vez de, grupos). */
   noPerfil: boolean;
-  /** Os grupos onde foi registrado — só os de que quem olha é membro (RLS). */
-  grupos: { id: string; nome: string }[];
+  /**
+   * Os grupos onde foi registrado — só os de que quem olha é membro (RLS). As
+   * datas do desafio vão junto para o placar do carrossel (0069).
+   */
+  grupos: GrupoDoRegistro[];
 };
+
+/** Um desafio em que a publicação entrou: o nome e as datas. */
+export type GrupoDoRegistro = { id: string; nome: string; inicio: string; fim: string };
 
 /** As colunas de uma pessoa, embutidas onde ela aparece (autor, comentário). */
 type PerfilEmbutido = { id: string; usuario: string; nome: string; avatar_path: string | null };
 
 const BASE = `id, perfil_id, titulo, legenda, foto_path, duracao_min, created_at, fonte, pontos_ganhos, no_perfil,
   publicacao_exercicios(nome, posicao, publicacao_series(posicao, repeticoes, carga_kg)),
-  publicacao_grupos(grupo:grupos(id, nome)),
+  publicacao_grupos(grupo:grupos(id, nome, inicio, fim)),
   curtidas(count), comentarios(count)` as const;
 
 const COLUNAS = `${BASE}, autor:perfis!publicacoes_perfil_id_fkey(id, usuario, nome, avatar_path)` as const;
@@ -149,7 +155,7 @@ export async function lerPublicacoes(
     noPerfil: l.no_perfil,
     grupos: l.publicacao_grupos
       .map((pg) => pg.grupo)
-      .filter((g): g is { id: string; nome: string } => Boolean(g)),
+      .filter((g): g is GrupoDoRegistro => Boolean(g)),
   }));
 }
 

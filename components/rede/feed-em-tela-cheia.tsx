@@ -7,6 +7,7 @@ import { resumoDasSeries, totalDeSeries } from "@/lib/domain/publicacao";
 import type { Formatos } from "@/lib/i18n/formatos";
 import type { TextosDaRede } from "@/lib/i18n/rede";
 import { plural, preencher } from "@/lib/i18n/texto";
+import type { LinhaDoPlacar } from "@/lib/queries/grupos";
 import type { CartaoDaPublicacao as Dados } from "@/lib/queries/rede";
 import { cn } from "@/lib/utils";
 
@@ -14,9 +15,10 @@ import { AcoesDaPublicacao } from "./acoes-da-publicacao";
 import { AvisoDePontos } from "./aviso-de-pontos";
 import { BotaoCurtir } from "./botao-curtir";
 import { BotaoSeguir } from "./botao-seguir";
-import { CarrosselDoTreino } from "./carrossel-do-treino";
+import { CarrosselDoTreino, type PaginaDoCarrossel } from "./carrossel-do-treino";
 import { BotaoDosComentarios } from "./comentarios";
 import { FotoDoFeed } from "./foto-do-feed";
+import { PlacarDoDesafio } from "./placar-do-desafio";
 import { VideoDoFeed } from "./video-do-feed";
 
 export type AbaDoFeed = "paraVoce" | "seguindo";
@@ -48,10 +50,13 @@ export function FeedEmTelaCheia({
   publicacoes,
   aba,
   pontosRecentes,
+  placares,
   t,
   f,
 }: {
   publicacoes: Dados[];
+  /** Os rankings dos desafios em que as publicações entraram (`placaresDosGrupos`). */
+  placares: Map<string, LinhaDoPlacar[]>;
   aba: AbaDoFeed;
   /** Quanto a publicação que acabou de sair rendeu (`/app?pontos=N`). */
   pontosRecentes: number | null;
@@ -68,7 +73,7 @@ export function FeedEmTelaCheia({
         className="h-full snap-y snap-mandatory overflow-y-auto overscroll-y-contain [scrollbar-width:none] focus-visible:outline-none [&::-webkit-scrollbar]:hidden"
       >
         {publicacoes.map((p, i) => (
-          <TelaDaPublicacao key={p.id} p={p} t={t} f={f} prioridade={i < 2} />
+          <TelaDaPublicacao key={p.id} p={p} placares={placares} t={t} f={f} prioridade={i < 2} />
         ))}
         <FimDoFeed aba={aba} vazio={!publicacoes.length} t={t} />
       </div>
@@ -106,11 +111,13 @@ export function FeedEmTelaCheia({
 
 function TelaDaPublicacao({
   p,
+  placares,
   t,
   f,
   prioridade,
 }: {
   p: Dados;
+  placares: Map<string, LinhaDoPlacar[]>;
   t: TextosDaRede;
   f: Formatos;
   prioridade: boolean;
@@ -161,71 +168,60 @@ function TelaDaPublicacao({
     )
   ) : null;
 
-  let conteudo: React.ReactNode;
-  if (midia && p.exercicios.length) {
-    // Foto ou vídeo com treino: carrossel. A capa fica limpa — o nome do treino
-    // numa linha, que leva à ficha —, e a ficha é a segunda página.
-    conteudo = (
-      <CarrosselDoTreino
-        capa={
-          <>
-            {midia}
-            {sombra}
-            {rodape(
-              <button
-                type="button"
-                data-ir-ficha
-                className="flex w-full items-center gap-3 rounded-[14px] bg-dark-bg/55 px-3 py-2 text-left backdrop-blur-md"
-              >
-                {/* Os pontos vão na linha de baixo, em texto: a pílula ao lado do nome
-                    cortava o nome do treino na largura do celular. */}
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[15px] font-extrabold tracking-[-0.01em]">{p.titulo}</span>
-                  <span className="block truncate text-[12.5px] text-dark-text/75">
-                    {meta.join(" · ")}
-                    {p.pontos ? (
-                      <span className="font-bold text-brand-on-dark">
-                        {meta.length ? " · " : ""}
-                        {preencher(t.publicacao.rendeu, { n: p.pontos })}
-                      </span>
-                    ) : null}
-                  </span>
-                </span>
-                <span className="flex shrink-0 items-center gap-0.5 text-[13px] font-semibold">
-                  {t.feed.verFicha}
-                  <ChevronRight aria-hidden size={16} strokeWidth={2.5} />
-                </span>
-              </button>,
-            )}
-          </>
-        }
-        ficha={<FichaDoTreino p={p} t={t} f={f} meta={meta} pontos={pontos} />}
-      />
+  const temFicha = Boolean(midia && p.exercicios.length);
+  const grupoDoPlacar = p.grupos.find((g) => placares.get(g.id)?.length);
+
+  // A primeira página: a mídia limpa, ou o cartão gerado quando não há foto.
+  let capa: React.ReactNode;
+  if (midia) {
+    // O resumo do treino numa linha. Com ficha, ele é o botão que leva a ela
+    // (`data-ir-pagina`, o clique sobe até o carrossel).
+    const linha = (
+      <>
+        {/* Os pontos vão na linha de baixo, em texto: a pílula ao lado do nome
+            cortava o nome do treino na largura do celular. */}
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[15px] font-extrabold tracking-[-0.01em]">{p.titulo}</span>
+          <span className="block truncate text-[12.5px] text-dark-text/75">
+            {meta.join(" · ")}
+            {p.pontos ? (
+              <span className="font-bold text-brand-on-dark">
+                {meta.length ? " · " : ""}
+                {preencher(t.publicacao.rendeu, { n: p.pontos })}
+              </span>
+            ) : null}
+          </span>
+        </span>
+      </>
     );
-  } else if (midia) {
-    // Foto ou vídeo sem exercício: só a capa, com o nome do treino.
-    conteudo = (
+    capa = (
       <>
         {midia}
         {sombra}
         {rodape(
-          <div className="rounded-[14px] bg-dark-bg/55 px-3 py-2 backdrop-blur-md">
-            <span className="flex items-start justify-between gap-2">
-              <span className="min-w-0 truncate text-[15px] font-extrabold tracking-[-0.01em]">{p.titulo}</span>
-              {pontos}
-            </span>
-            {meta.length ? <span className="block text-[12.5px] text-dark-text/75">{meta.join(" · ")}</span> : null}
-          </div>,
+          temFicha ? (
+            <button
+              type="button"
+              data-ir-pagina="1"
+              className="flex w-full items-center gap-3 rounded-[14px] bg-dark-bg/55 px-3 py-2 text-left backdrop-blur-md"
+            >
+              {linha}
+              <span className="flex shrink-0 items-center gap-0.5 text-[13px] font-semibold">
+                {t.feed.verFicha}
+                <ChevronRight aria-hidden size={16} strokeWidth={2.5} />
+              </span>
+            </button>
+          ) : (
+            <div className="flex items-center gap-3 rounded-[14px] bg-dark-bg/55 px-3 py-2 backdrop-blur-md">{linha}</div>
+          ),
         )}
       </>
     );
   } else {
     // Sem foto: o cartão gerado já é o treino, em letra grande.
-    conteudo = (
+    capa = (
       <>
-        <div
-          className="absolute inset-0 flex flex-col justify-center bg-radial-[at_20%_10%] from-brand-on-dark via-brand to-dark-bg px-5 pt-[calc(64px+env(safe-area-inset-top))] pr-[84px] pb-[150px]"
-        >
+        <div className="absolute inset-0 flex flex-col justify-center bg-radial-[at_20%_10%] from-brand-on-dark via-brand to-dark-bg px-5 pt-[calc(64px+env(safe-area-inset-top))] pr-[84px] pb-[150px]">
           <span className="text-[13px] font-semibold text-dark-text/80">{t.feed.semFoto}</span>
           <span className="mt-1 text-[44px] leading-[1.02] font-extrabold tracking-[-0.03em] break-words">{p.titulo}</span>
           {meta.length || p.pontos ? (
@@ -239,6 +235,22 @@ function TelaDaPublicacao({
       </>
     );
   }
+
+  // As páginas seguintes: a ficha (foto ou vídeo com exercícios) e o placar
+  // do desafio (registro feito num grupo de que quem olha é membro).
+  const paginas: PaginaDoCarrossel[] = [{ rotulo: t.feed.paginaMidia, conteudo: capa }];
+  if (temFicha) {
+    paginas.push({ rotulo: t.feed.paginaFicha, conteudo: <FichaDoTreino p={p} t={t} f={f} meta={meta} pontos={pontos} /> });
+  }
+  if (grupoDoPlacar) {
+    paginas.push({
+      rotulo: t.feed.paginaPlacar,
+      conteudo: (
+        <PlacarDoDesafio autorId={p.autor.id} grupo={grupoDoPlacar} linhas={placares.get(grupoDoPlacar.id) ?? []} t={t} f={f} />
+      ),
+    });
+  }
+  const conteudo = paginas.length > 1 ? <CarrosselDoTreino paginas={paginas} /> : capa;
 
   return (
     <article aria-label={`${p.autor.nome}: ${p.titulo}`} className="relative h-full snap-start snap-always overflow-hidden">

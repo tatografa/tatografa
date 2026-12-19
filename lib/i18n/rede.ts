@@ -69,6 +69,15 @@ export type TextosDaRede = {
     paginaMidia: string;
     paginaFicha: string;
     emGrupos: Plural;
+    paginaPlacar: string;
+    posicao: string;
+    placarDe: Plural;
+    statPontos: string;
+    statDias: string;
+    statFalta: string;
+    statLider: string;
+    rankingAgora: string;
+    verDesafio: string;
   };
   publicacao: {
     curtir: string;
@@ -402,6 +411,15 @@ const pt: TextosDaRede = {
     paginaMidia: "Foto ou vídeo",
     paginaFicha: "Ficha do treino",
     emGrupos: { um: "Registrado em {n} grupo", outros: "Registrado em {n} grupos" },
+    paginaPlacar: "Placar do desafio",
+    posicao: "{n}º",
+    placarDe: { um: "de 1 no desafio", outros: "de {n} no desafio" },
+    statPontos: "pontos",
+    statDias: "dias com treino",
+    statFalta: "para o {n}º",
+    statLider: "na liderança",
+    rankingAgora: "Ranking de agora",
+    verDesafio: "Ver o desafio",
   },
   publicacao: {
     curtir: "Curtir",
@@ -735,6 +753,15 @@ const en: TextosDaRede = {
     paginaMidia: "Photo or video",
     paginaFicha: "Workout log",
     emGrupos: { um: "Logged in {n} group", outros: "Logged in {n} groups" },
+    paginaPlacar: "Challenge leaderboard",
+    posicao: "#{n}",
+    placarDe: { um: "of 1 in the challenge", outros: "of {n} in the challenge" },
+    statPontos: "points",
+    statDias: "days trained",
+    statFalta: "to reach #{n}",
+    statLider: "in the lead",
+    rankingAgora: "Current ranking",
+    verDesafio: "See the challenge",
   },
   publicacao: {
     curtir: "Like",
@@ -1068,6 +1095,15 @@ const es: TextosDaRede = {
     paginaMidia: "Foto o video",
     paginaFicha: "Ficha del entrenamiento",
     emGrupos: { um: "Registrado en {n} grupo", outros: "Registrado en {n} grupos" },
+    paginaPlacar: "Marcador del desafío",
+    posicao: "{n}.º",
+    placarDe: { um: "de 1 en el desafío", outros: "de {n} en el desafío" },
+    statPontos: "puntos",
+    statDias: "días con entrenamiento",
+    statFalta: "para el {n}.º",
+    statLider: "en la delantera",
+    rankingAgora: "Ranking actual",
+    verDesafio: "Ver el desafío",
   },
   publicacao: {
     curtir: "Me gusta",

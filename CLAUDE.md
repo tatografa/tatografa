@@ -516,6 +516,23 @@ Provar que funciona sem o Otávio ler código:
   publicação. Sem página para onde levar um "+N", o **cartão mostra todos os
   exercícios**; a foto, o título e o extrato de pontos deixaram de ser links. A ficha do
   carrossel perdeu o "Abrir a publicação".
+- **[2026-12-19, pedido do Otávio]** **Fase 2 do carrossel: o placar do desafio.** Registro
+  postado num grupo com desafio ganha uma página a mais no carrossel do feed
+  (`PlacarDoDesafio`): nome do grupo, datas e quanto falta, **a posição de quem postou** em
+  número grande ("1º", "#1", "1.º"; empate divide a posição, como no ranking), três
+  números — pontos, dias com treino e **quanto falta para a posição de cima** (ou o troféu
+  "na liderança") — e o **ranking de agora**, os 5 primeiros com barra relativa ao líder e
+  quem postou destacado (fora do top 5, entra depois de um "…"), com "Ver o desafio".
+  O placar vale **o de hoje**, não o do dia do post: é a pergunta que o carrossel responde
+  ("como está a disputa?"), e congelar o de então pediria guardar um retrato por registro.
+  Post sem foto também ganha o placar (cartão gerado → placar); foto sem exercício vira
+  capa → placar. Com vários grupos, vale o primeiro que tem ranking. **Uma ida só para o
+  feed inteiro** (migration **0069**, `placares_dos_grupos(uuid[])`, invoker, até 20
+  grupos): chama `ranking_do_grupo` de cada um, então quem não é membro não recebe
+  linha nenhuma e o placar simplesmente não aparece. `CarrosselDoTreino` virou genérico
+  (lista de páginas com rótulo), e o botão que leva a uma página é `data-ir-pagina="N"`.
+  3 provas no banco (membro vê, não membro recebe 0, `anon` recusado) e, no navegador,
+  as duas contas, as três línguas e "Ver treino" ainda indo à ficha.
 - **[2026-12-14, do teste de cadastro]** **O cadastro falhou com "Não conseguimos
   enviar o e-mail agora", e a causa é a Hostinger, não o código.** O log de auth do
   Supabase traz o erro do SMTP: `553 5.7.1 <contato@repsclub.com.br>: Sender address

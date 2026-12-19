@@ -225,3 +225,30 @@ export async function resumoDoGrupo(id: string): Promise<GrupoEncontrado | null>
   const [g] = await comFotos(data ?? []);
   return g ?? null;
 }
+
+/** Uma linha do placar de um desafio: quem, quantos pontos e quantos dias com treino. */
+export type LinhaDoPlacar = { perfilId: string; nome: string; usuario: string; pontos: number; dias: number };
+
+/**
+ * Os rankings de vários desafios numa ida só (`placares_dos_grupos`, 0069) —
+ * para o placar do carrossel do feed, que tem poucos grupos para muitas
+ * publicações. Cada lista chega ordenada por pontos e dias. Passa pelo RLS:
+ * grupo de que quem pergunta não é membro não volta.
+ */
+export async function placaresDosGrupos(ids: string[]): Promise<Map<string, LinhaDoPlacar[]>> {
+  const placares = new Map<string, LinhaDoPlacar[]>();
+  const unicos = [...new Set(ids)].slice(0, 20);
+  if (!unicos.length) return placares;
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("placares_dos_grupos", { p_grupos: unicos });
+  if (error) throw error;
+  for (const l of data ?? []) {
+    const lista = placares.get(l.grupo_id) ?? [];
+    lista.push({ perfilId: l.perfil_id, nome: l.nome, usuario: l.usuario, pontos: l.pontos, dias: l.dias });
+    placares.set(l.grupo_id, lista);
+  }
+  // A ordem do banco é por grupo; dentro dele, a do ranking — refeita aqui
+  // para não depender de como o Postgres junta as linhas.
+  for (const lista of placares.values()) lista.sort((a, b) => b.pontos - a.pontos || b.dias - a.dias);
+  return placares;
+}
