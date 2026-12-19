@@ -227,6 +227,18 @@ export async function trocarLink(grupoId: string): Promise<void> {
   invalidarOApp();
 }
 
+/**
+ * Zera o placar (0070): o ranking passa a somar só o que vier depois. O valor
+ * mandado aqui não importa — o gatilho grava `now()` —, e o RLS só deixa o dono.
+ */
+export async function zerarPlacar(grupoId: string): Promise<void> {
+  await exigirPerfil();
+  if (!pareceUuid(grupoId)) return;
+  const supabase = await createClient();
+  await supabase.from("grupos").update({ placar_zerado_em: new Date().toISOString() }).eq("id", grupoId);
+  invalidarOApp();
+}
+
 /** Apaga o grupo (só o dono). Os registros continuam com quem registrou. */
 export async function apagarGrupo(grupoId: string): Promise<void> {
   await exigirPerfil();

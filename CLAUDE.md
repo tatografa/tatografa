@@ -533,6 +533,21 @@ Provar que funciona sem o Otávio ler código:
   (lista de páginas com rótulo), e o botão que leva a uma página é `data-ir-pagina="N"`.
   3 provas no banco (membro vê, não membro recebe 0, `anon` recusado) e, no navegador,
   as duas contas, as três línguas e "Ver treino" ainda indo à ficha.
+- **[2026-12-19, pedido do Otávio]** **O dono pode zerar o placar do grupo** (migration
+  **0070**). Zerar **não apaga nada**: o grupo ganha `placar_zerado_em`, e
+  `ranking_do_grupo` passa a somar só os registros **feitos depois** (`created_at`), dentro
+  das datas e com a regra de sempre — o ranking da página e o placar do carrossel seguem
+  juntos. Os registros continuam no grupo e **o extrato de cada pessoa não muda**: ponto é
+  da pessoa, placar é do grupo. A coluna se grava pelo update que o dono já tinha, e
+  **quem decide o valor é o gatilho** (`grupos_placar_zerado_agora`): qualquer mudança vira
+  `now()` — sem ele o dono poria a data no futuro (ninguém pontua) ou voltaria para nulo,
+  desfazendo o zerar depois de os membros verem o placar limpo. Por isso **zerar não se
+  desfaz**, e a confirmação diz isso. Todo membro vê "Placar zerado · Hoje · 00h30" embaixo
+  do ranking; o botão fica só com o dono. 7 provas no banco (membro não zera, editar o
+  nome não zera, data futura vira agora, nulo não desfaz, registro novo conta) e o fluxo
+  com duas contas no navegador. **Limite aceito:** o registro feito mais cedo no mesmo dia
+  do zerar não conta, e um segundo registro naquele dia conta para o grupo mesmo sem
+  render ponto no extrato (o ranking sempre contou por dia dentro do grupo).
 - **[2026-12-14, do teste de cadastro]** **O cadastro falhou com "Não conseguimos
   enviar o e-mail agora", e a causa é a Hostinger, não o código.** O log de auth do
   Supabase traz o erro do SMTP: `553 5.7.1 <contato@repsclub.com.br>: Sender address

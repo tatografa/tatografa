@@ -460,6 +460,7 @@ export type Database = {
           id: string
           inicio: string
           nome: string
+          placar_zerado_em: string | null
           privado: boolean
         }
         ComputedFields: never
@@ -472,6 +473,7 @@ export type Database = {
           id?: string
           inicio: string
           nome: string
+          placar_zerado_em?: string | null
           privado?: boolean
         }
         Update: {
@@ -483,6 +485,7 @@ export type Database = {
           id?: string
           inicio?: string
           nome?: string
+          placar_zerado_em?: string | null
           privado?: boolean
         }
         Relationships: [

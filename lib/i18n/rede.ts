@@ -293,6 +293,10 @@ export type TextosDaRede = {
     textoDoConvite: string;
     trocarLink: string;
     trocarLinkApoio: string;
+    zerarPlacar: string;
+    zerarPlacarTitulo: string;
+    zerarPlacarApoio: string;
+    placarZerado: string;
     membrosTitulo: string;
     criou: string;
     remover: string;
@@ -635,6 +639,10 @@ const pt: TextosDaRede = {
     textoDoConvite: "Bora treinar junto? Entra no meu desafio \"{nome}\" no Reps Club:",
     trocarLink: "Trocar link",
     trocarLinkApoio: "O link antigo para de funcionar na hora.",
+    zerarPlacar: "Zerar placar",
+    zerarPlacarTitulo: "Zerar o placar do desafio?",
+    zerarPlacarApoio: "O ranking recomeça do zero para todos e passa a contar só os registros feitos depois de agora. Nenhum registro é apagado, e os pontos de cada pessoa no extrato dela não mudam. Não dá para desfazer.",
+    placarZerado: "Placar zerado · {quando}. Só contam os registros feitos depois.",
     membrosTitulo: "Membros",
     criou: "criou o desafio",
     remover: "Remover",
@@ -977,6 +985,10 @@ const en: TextosDaRede = {
     textoDoConvite: "Want to train together? Join my challenge \"{nome}\" on Reps Club:",
     trocarLink: "Change link",
     trocarLinkApoio: "The old link stops working right away.",
+    zerarPlacar: "Reset scores",
+    zerarPlacarTitulo: "Reset the challenge scores?",
+    zerarPlacarApoio: "The ranking starts over from zero for everyone and only counts workouts logged from now on. No workout is deleted, and each person's points in their own history stay the same. This can't be undone.",
+    placarZerado: "Scores reset · {quando}. Only workouts logged after that count.",
     membrosTitulo: "Members",
     criou: "created the challenge",
     remover: "Remove",
@@ -1319,6 +1331,10 @@ const es: TextosDaRede = {
     textoDoConvite: "¿Entrenamos juntos? Entra a mi desafío \"{nome}\" en Reps Club:",
     trocarLink: "Cambiar enlace",
     trocarLinkApoio: "El enlace anterior deja de funcionar al instante.",
+    zerarPlacar: "Reiniciar puntuación",
+    zerarPlacarTitulo: "¿Reiniciar la puntuación del desafío?",
+    zerarPlacarApoio: "El ranking vuelve a cero para todos y solo cuenta los registros hechos a partir de ahora. Ningún registro se borra, y los puntos de cada persona en su historial no cambian. No se puede deshacer.",
+    placarZerado: "Puntuación reiniciada · {quando}. Solo cuentan los registros hechos después.",
     membrosTitulo: "Miembros",
     criou: "creó el desafío",
     remover: "Quitar",

@@ -22,7 +22,7 @@ import { lerPublicacoes } from "@/lib/queries/rede";
 import { cn } from "@/lib/utils";
 
 import { BotaoDeEntrar, PedidosParaEntrar } from "../entrada";
-import { ConvidarParaOGrupo, MembrosDoGrupo, SairOuApagar } from "./controles";
+import { ConvidarParaOGrupo, MembrosDoGrupo, SairOuApagar, ZerarPlacar } from "./controles";
 
 /**
  * Um desafio: o ranking (o motivo de abrir a tela), o convite, os registros
@@ -143,7 +143,17 @@ export default async function GrupoPagina({ params }: PageProps<"/app/grupos/[id
             })}
           </ol>
         </Card>
+        {grupo.placarZeradoEm ? (
+          <p className="mt-2 text-[12.5px] leading-relaxed font-semibold text-ink-2">
+            {preencher(t.grupos.placarZerado, { quando: f.quando(grupo.placarZeradoEm) })}
+          </p>
+        ) : null}
         <p className="mt-2 text-[12.5px] leading-relaxed text-ink-3">{t.grupos.rankingApoio}</p>
+        {grupo.souDono ? (
+          <div className="mt-1">
+            <ZerarPlacar grupoId={grupo.id} />
+          </div>
+        ) : null}
       </section>
 
       <ConvidarParaOGrupo

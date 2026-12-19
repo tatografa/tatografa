@@ -59,6 +59,8 @@ export type Grupo = ResumoDoGrupo & {
   donoId: string;
   /** O caminho da foto no bucket (a edição troca ou apaga o arquivo). */
   fotoPath: string | null;
+  /** Quando o dono zerou o placar (0070): o ranking só soma o que veio depois. */
+  placarZeradoEm: string | null;
   lista: MembroDoGrupo[];
   ranking: LinhaDoRanking[];
   /** Quem pediu para entrar — só o dono recebe linhas (RLS de `grupo_pedidos`). */
@@ -73,7 +75,7 @@ export type Grupo = ResumoDoGrupo & {
 export async function lerGrupo(id: string, meuId: string): Promise<Grupo | null> {
   const supabase = await createClient();
   const [grupo, membros, ranking, pedidos] = await Promise.all([
-    supabase.from("grupos").select("id, nome, inicio, fim, dono_id, convite, foto_path, privado").eq("id", id).maybeSingle(),
+    supabase.from("grupos").select("id, nome, inicio, fim, dono_id, convite, foto_path, privado, placar_zerado_em").eq("id", id).maybeSingle(),
     supabase
       .from("grupo_membros")
       .select("perfil_id, entrou_em, pessoa:perfis!grupo_membros_perfil_id_fkey(id, usuario, nome, avatar_path)")
@@ -120,6 +122,7 @@ export async function lerGrupo(id: string, meuId: string): Promise<Grupo | null>
     donoId: g.dono_id,
     foto: g.foto_path ? fotoDoGrupo.get(g.foto_path) ?? null : null,
     fotoPath: g.foto_path,
+    placarZeradoEm: g.placar_zerado_em,
     privado: g.privado,
     lista,
     pedidos: pedintes.map((p) => ({

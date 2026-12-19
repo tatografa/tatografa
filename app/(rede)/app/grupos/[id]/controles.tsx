@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy, RefreshCw, Share2 } from "lucide-react";
+import { Check, Copy, RefreshCw, RotateCcw, Share2 } from "lucide-react";
 import Link from "next/link";
 import { useState, useTransition } from "react";
 
@@ -12,7 +12,7 @@ import { preencher } from "@/lib/i18n/texto";
 import { useMontado } from "@/lib/usar-montado";
 import type { MembroDoGrupo } from "@/lib/queries/grupos";
 
-import { apagarGrupo, removerMembro, sairDoGrupo, trocarLink } from "../actions";
+import { apagarGrupo, removerMembro, sairDoGrupo, trocarLink, zerarPlacar } from "../actions";
 
 /**
  * O convite: copiar o link e, no celular, abrir a folha de compartilhar do
@@ -211,6 +211,44 @@ export function SairOuApagar({ grupoId, souDono }: { grupoId: string; souDono: b
             onClick={() => iniciar(() => (souDono ? apagarGrupo(grupoId) : sairDoGrupo(grupoId)))}
           >
             {rotulo}
+          </Button>
+        </div>
+      </Dialog>
+    </>
+  );
+}
+
+/**
+ * Zerar o placar (só o dono). Confirmação que diz o que NÃO acontece: nenhum
+ * registro some e o extrato de cada pessoa fica igual — só o ranking recomeça.
+ */
+export function ZerarPlacar({ grupoId }: { grupoId: string }) {
+  const { t } = useRede();
+  const [aberto, setAberto] = useState(false);
+  const [zerando, iniciar] = useTransition();
+
+  return (
+    <>
+      <Button type="button" variant="ghost" size="md" onClick={() => setAberto(true)}>
+        <RotateCcw aria-hidden size={16} /> {t.grupos.zerarPlacar}
+      </Button>
+      <Dialog aberto={aberto} aoFechar={() => setAberto(false)} titulo={t.grupos.zerarPlacarTitulo} descricao={t.grupos.zerarPlacarApoio}>
+        <div className="flex justify-end gap-2">
+          <Button type="button" variant="secondary" onClick={() => setAberto(false)}>
+            {t.grupos.cancelar}
+          </Button>
+          <Button
+            type="button"
+            variant="danger"
+            disabled={zerando}
+            onClick={() =>
+              iniciar(async () => {
+                await zerarPlacar(grupoId);
+                setAberto(false);
+              })
+            }
+          >
+            {t.grupos.zerarPlacar}
           </Button>
         </div>
       </Dialog>
